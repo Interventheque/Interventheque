@@ -617,3 +617,4 @@ a { color: var(--vert); }
   .alignement > div { grid-template-columns: 1fr; gap: 2px; }
   .atelier-autres h2 { font-size: 22px; }
 }
+.etapes[hidden] { display: none; }
