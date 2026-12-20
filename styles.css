@@ -570,14 +570,14 @@ a { color: var(--vert); }
 
 /* Page d’un atelier */
 .atelier { max-width: 760px; }
-.atelier__source { font-weight: 600; color: var(--vert); }
+.atelier__source { font-size: 14px; color: var(--texte-2); }
 .atelier__licence { font-size: 14px; color: var(--texte-2); }
 .atelier__licence a { color: var(--vert); font-weight: 600; }
 .atelier__apercu {
   max-width: 560px;
   display: block;
   margin-top: 6px;
-  padding: 10px 10px 0;
+  padding: 10px;
   background: var(--carte);
   border: 1px solid rgba(23, 33, 28, .10);
   border-radius: 16px;
@@ -602,13 +602,12 @@ a { color: var(--vert); }
 .alignement dt { font-weight: 700; }
 .alignement dd { margin: 0; }
 .atelier-animer__materiel { margin-top: 16px; }
-.etapes { list-style: none; margin: 8px 0 0; padding: 0; counter-reset: etape; display: flex; flex-direction: column; }
-.etapes > li { counter-increment: etape; position: relative; padding: 14px 0 14px 44px; border-top: 1px solid var(--doux); }
-.etapes > li::before { content: counter(etape); position: absolute; left: 0; top: 14px; width: 30px; height: 30px; border-radius: 50%; background: var(--doux); color: var(--vert); font-family: var(--titres); display: grid; place-items: center; }
-.etapes h3 { font-family: var(--titres); font-weight: 400; font-size: 19px; letter-spacing: 0; text-transform: none; color: var(--encre); margin: 2px 0 6px; }
+.alignement { margin-top: 14px; }
+.etapes { margin: 8px 0 0; padding-left: 1.4em; display: flex; flex-direction: column; gap: 14px; }
+.etapes > li::marker { font-family: var(--titres); color: var(--vert); }
+.etapes > li { padding-left: 4px; }
+.etapes h3 { font-family: var(--titres); font-weight: 400; font-size: 19px; letter-spacing: 0; text-transform: none; color: var(--encre); margin: 0 0 4px; }
 .etapes__duree { display: block; font-family: var(--texte); font-size: 13px; font-weight: 600; color: var(--texte-2); margin-top: 2px; }
-.etapes p + p { margin-top: 6px; }
-.etapes__astuce { font-size: 15px; color: var(--texte-2); }
 .atelier-autres { padding-bottom: 36px; }
 .atelier-autres h2 { font-size: 26px; }
 @media (max-width: 640px) {
