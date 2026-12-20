@@ -1,0 +1,38 @@
+// Menu déroulant « Thèmes » : s'ouvre au clic ou au clavier, se ferme avec Échap ou en cliquant ailleurs.
+document.querySelectorAll('.menu__deroulant').forEach(function (bloc) {
+  var bouton = bloc.querySelector('.menu__bouton');
+  var liste = bloc.querySelector('.sous-menu');
+  var liens = liste.querySelectorAll('a');
+
+  function ouvrir(focusPremier) {
+    bouton.setAttribute('aria-expanded', 'true');
+    liste.hidden = false;
+    if (focusPremier) liens[0].focus();
+  }
+  function fermer(focusBouton) {
+    bouton.setAttribute('aria-expanded', 'false');
+    liste.hidden = true;
+    if (focusBouton) bouton.focus();
+  }
+
+  bouton.addEventListener('click', function () {
+    if (bouton.getAttribute('aria-expanded') === 'true') fermer(false); else ouvrir(false);
+  });
+  bouton.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowDown') { e.preventDefault(); ouvrir(true); }
+  });
+  liste.addEventListener('keydown', function (e) {
+    var i = Array.prototype.indexOf.call(liens, document.activeElement);
+    if (e.key === 'ArrowDown') { e.preventDefault(); liens[(i + 1) % liens.length].focus(); }
+    if (e.key === 'ArrowUp') { e.preventDefault(); liens[(i - 1 + liens.length) % liens.length].focus(); }
+  });
+  bloc.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && !liste.hidden) { fermer(true); }
+  });
+  bloc.addEventListener('focusout', function (e) {
+    if (!bloc.contains(e.relatedTarget)) fermer(false);
+  });
+  document.addEventListener('click', function (e) {
+    if (!bloc.contains(e.target)) fermer(false);
+  });
+});
