@@ -30,7 +30,12 @@
     --sauge: #A8B5A0;
     --pied: #1B5B3E;
   }
-  .carte__visuel { background: #E6EAF0; } /* bleu pâle de l’essai C */
+  /* Bleu pâle de l’essai C, en couleur secondaire discrète */
+  :root { --bleu-pale: #EEF1F6; --bleu: #E2E7EE; }
+  .carte__visuel { background: var(--bleu); }
+  .nouveautes { background: var(--bleu-pale); padding-block: 40px; margin-bottom: 36px; }
+  .menu__liens .sous-menu a:hover { background: var(--bleu-pale); }
+  .recherche__champ:focus-within { background: #fff; box-shadow: 0 0 0 3px var(--bleu); }
   .surtitre { color: #5E7356; }
   /* Essai de couleurs : page de test, non liée dans le menu. */
   body { background: var(--fond); }
