@@ -119,7 +119,7 @@ a { color: var(--vert); }
   gap: 26px;
   flex-wrap: wrap;
 }
-.menu__liens { display: flex; gap: 26px; }
+.menu__liens { display: flex; align-items: center; gap: 26px; }
 .menu__liens a {
   color: var(--encre);
   font-size: 15px;
