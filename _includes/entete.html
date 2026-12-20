@@ -4,7 +4,10 @@
       <a class="entete__logo" href="./" aria-label="Interventhèque, accueil">
         <img src="assets/interventheque-logo.svg?v=2" alt="Interventhèque" width="1488" height="292">
       </a>
-      <nav class="menu" aria-label="Menu principal">
+      <button class="menu-mobile" type="button" aria-expanded="false" aria-controls="menu-principal" aria-label="Menu">
+        <span class="menu-mobile__barres" aria-hidden="true"><span></span><span></span><span></span></span>
+      </button>
+      <nav class="menu" id="menu-principal" aria-label="Menu principal">
         <ul class="menu__liens">
           <li><a href="bientot.html">Ateliers</a></li>
           <li class="menu__deroulant">

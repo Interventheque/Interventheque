@@ -270,6 +270,33 @@ a { color: var(--vert); }
 .bandeau h2 { font-size: 26px; margin-bottom: 6px; }
 .bandeau p { font-size: 16px; opacity: .92; }
 
+/* Bouton du menu sur téléphone (caché sur ordinateur) */
+.menu-mobile {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  margin-right: -10px;
+  background: none;
+  border: 0;
+  border-radius: 10px;
+  color: var(--encre);
+  cursor: pointer;
+}
+.menu-mobile:hover { background: var(--doux); }
+.menu-mobile__barres { display: flex; flex-direction: column; gap: 5px; width: 22px; }
+.menu-mobile__barres span {
+  display: block;
+  height: 2px;
+  border-radius: 2px;
+  background: currentColor;
+  transition: transform .2s ease, opacity .2s ease;
+}
+.menu-ouvert .menu-mobile__barres span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.menu-ouvert .menu-mobile__barres span:nth-child(2) { opacity: 0; }
+.menu-ouvert .menu-mobile__barres span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
 /* Menu déroulant « Thèmes » */
 .menu__deroulant { position: relative; }
 .menu__bouton {
@@ -428,8 +455,33 @@ a { color: var(--vert); }
 @media (max-width: 640px) {
   .entete__rangee { padding-block: 18px; }
   .entete__logo img { height: 28px; }
+  .js .menu-mobile { display: inline-flex; }
+  .js .menu { display: none; }
+  .js .menu-ouvert .menu {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 14px;
+    width: 100%;
+    padding: 8px 0 6px;
+    border-top: 1px solid rgba(23, 33, 28, .12);
+  }
   .menu { width: 100%; justify-content: space-between; gap: 12px 20px; }
   .menu__liens { gap: 20px; }
+  .js .menu-ouvert .menu__liens { flex-direction: column; align-items: stretch; gap: 0; }
+  .js .menu-ouvert .menu__liens > li { display: block; }
+  .js .menu-ouvert .menu__liens > li > a,
+  .js .menu-ouvert .menu__bouton { width: 100%; height: 48px; font-size: 17px; justify-content: space-between; }
+  .js .menu-ouvert .sous-menu {
+    position: static;
+    min-width: 0;
+    box-shadow: none;
+    border: 0;
+    background: transparent;
+    padding: 0 0 6px 14px;
+  }
+  .js .menu-ouvert .sous-menu a { font-size: 16px; padding: 10px 0; }
+  .js .menu-ouvert .menu > .bouton { width: 100%; padding-block: 14px; font-size: 16px; }
 
   .accueil { padding-block: 32px 32px; }
   .recherche { flex-direction: column; }

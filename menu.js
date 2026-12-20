@@ -1,3 +1,25 @@
+// Signale que JavaScript fonctionne : le menu de téléphone peut alors se replier.
+document.documentElement.classList.add('js');
+
+// Menu à trois lignes sur téléphone : ouvre ou ferme le menu sous l'en-tête.
+(function () {
+  var entete = document.querySelector('.entete');
+  var bouton = document.querySelector('.menu-mobile');
+  if (!entete || !bouton) return;
+  function fermer(focusBouton) {
+    entete.classList.remove('menu-ouvert');
+    bouton.setAttribute('aria-expanded', 'false');
+    if (focusBouton) bouton.focus();
+  }
+  bouton.addEventListener('click', function () {
+    var ouvert = entete.classList.toggle('menu-ouvert');
+    bouton.setAttribute('aria-expanded', ouvert ? 'true' : 'false');
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && entete.classList.contains('menu-ouvert')) fermer(true);
+  });
+})();
+
 // Menu déroulant « Thèmes » : s'ouvre au clic ou au clavier, se ferme avec Échap ou en cliquant ailleurs.
 document.querySelectorAll('.menu__deroulant').forEach(function (bloc) {
   var bouton = bloc.querySelector('.menu__bouton');
