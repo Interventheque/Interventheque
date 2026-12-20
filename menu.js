@@ -99,6 +99,10 @@ document.querySelectorAll('.bouton-depli').forEach(function (bouton) {
   function marquer() {
     var actif = null;
     for (var i = 0; i < sections.length; i++) { if (visibles.has(sections[i])) { actif = i; break; } }
+    // Au bas de la page, le dernier sous-thème visible ressort même s'il ne peut plus monter plus haut.
+    var dernier = sections[sections.length - 1];
+    if (dernier && window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4 &&
+        dernier.getBoundingClientRect().top < window.innerHeight) actif = sections.length - 1;
     if (actif === null) return;
     liens.forEach(function (a, i) {
       if (i === actif) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
@@ -111,4 +115,5 @@ document.querySelectorAll('.bouton-depli').forEach(function (bouton) {
     marquer();
   }, { rootMargin: '-' + marge + 'px 0px -55% 0px' });
   sections.forEach(function (s) { if (s) obs.observe(s); });
+  window.addEventListener('scroll', marquer, { passive: true });
 })();
