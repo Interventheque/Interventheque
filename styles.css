@@ -120,12 +120,19 @@ a { color: var(--vert); }
   flex-wrap: wrap;
 }
 .menu__liens { display: flex; align-items: center; gap: 26px; }
-.menu__liens a {
-  color: var(--encre);
+.menu__liens > li { display: flex; align-items: center; }
+.menu__liens > li > a,
+.menu__bouton {
+  display: inline-flex;
+  align-items: center;
+  height: 36px;
+  padding: 0;
+  font-family: var(--texte);
   font-size: 15px;
   font-weight: 500;
+  line-height: 1;
+  color: var(--encre);
   text-decoration: none;
-  padding-block: 6px;
 }
 .menu__liens a:hover { color: var(--vert); text-decoration: underline; text-underline-offset: 4px; }
 
@@ -266,16 +273,9 @@ a { color: var(--vert); }
 /* Menu déroulant « Thèmes » */
 .menu__deroulant { position: relative; }
 .menu__bouton {
-  display: inline-flex;
-  align-items: center;
   gap: 6px;
   background: none;
   border: 0;
-  padding: 6px 0;
-  font: inherit;
-  font-size: 15px;
-  font-weight: 500;
-  color: var(--encre);
   cursor: pointer;
 }
 .menu__bouton:hover { color: var(--vert); }
