@@ -36,3 +36,17 @@ document.querySelectorAll('.menu__deroulant').forEach(function (bloc) {
     if (!bloc.contains(e.target)) fermer(false);
   });
 });
+
+// Boutons « Lire la suite » et « Voir les ateliers » : chacun ouvre ou ferme son propre panneau.
+// Sans JavaScript, les panneaux restent visibles.
+document.querySelectorAll('.bouton-depli').forEach(function (bouton) {
+  var panneau = document.getElementById(bouton.getAttribute('aria-controls'));
+  if (!panneau) return;
+  panneau.hidden = true;
+  bouton.addEventListener('click', function () {
+    var ouvert = bouton.getAttribute('aria-expanded') === 'true';
+    bouton.setAttribute('aria-expanded', ouvert ? 'false' : 'true');
+    bouton.textContent = ouvert ? bouton.dataset.ouvrir : bouton.dataset.fermer;
+    panneau.hidden = ouvert;
+  });
+});
