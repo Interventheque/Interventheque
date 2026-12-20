@@ -1,0 +1,284 @@
+---
+---
+<!doctype html>
+<html lang="fr-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Santé · Interventhèque</title>
+  <meta name="description" content="La santé en mots simples : l’activité physique, le sommeil, l’alimentation et les repas partagés, l’hygiène des mains, et les écrans et le bien-être.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#1B5B3E">
+
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="assets/favicon-16.png" sizes="16x16" type="image/png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Young+Serif&amp;family=Instrument+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css?v=31">
+</head>
+<body>
+  <a class="lien-evitement" href="#contenu">Aller au contenu</a>
+
+{% include entete.html %}
+
+  <main id="contenu">
+    <section class="theme-entete" aria-labelledby="titre-theme">
+      <div class="conteneur theme-entete__contenu">
+        <nav class="fil" aria-label="Fil d’Ariane">
+          <ol>
+            <li><a href="./">Accueil</a></li>
+            <li><span>Thèmes</span></li>
+            <li><span aria-current="page">Santé</span></li>
+          </ol>
+        </nav>
+        <div class="theme-entete__grille">
+          <div class="theme-entete__intro">
+            <p class="surtitre">Thème</p>
+            <h1 id="titre-theme">Santé</h1>
+            <p class="theme-entete__texte">La santé, c’est l’ensemble des habitudes de vie qui influencent le bien-être physique et mental. Cette page regroupe cinq sous-thèmes. Pour chacun, vous trouverez une explication et des ateliers à utiliser avec vos jeunes.</p>
+          </div>
+          <img class="theme-entete__image" src="images/emotions-illustration.webp?v=1" width="657" height="475" alt="Dessin à l’aquarelle de deux jeunes assis par terre qui discutent calmement, une tasse posée entre eux.">
+        </div>
+      </div>
+    </section>
+
+    <div class="conteneur theme-corps theme-corps--colonne">
+      <nav class="sommaire-num" aria-labelledby="titre-sommaire">
+        <h2 id="titre-sommaire" class="sommaire-num__titre">Sous-thèmes</h2>
+        <ol>
+          <li><a href="#activite-physique"><span class="sommaire-num__num" aria-hidden="true">01</span><span>L’activité physique</span></a></li>
+          <li><a href="#sommeil"><span class="sommaire-num__num" aria-hidden="true">02</span><span>Le sommeil</span></a></li>
+          <li><a href="#alimentation"><span class="sommaire-num__num" aria-hidden="true">03</span><span>L’alimentation</span></a></li>
+          <li><a href="#hygiene"><span class="sommaire-num__num" aria-hidden="true">04</span><span>L’hygiène des mains</span></a></li>
+          <li><a href="#ecrans"><span class="sommaire-num__num" aria-hidden="true">05</span><span>Les écrans</span></a></li>
+        </ol>
+      </nav>
+
+      <div class="notions">
+        <article class="notion" id="activite-physique" aria-labelledby="titre-activite-physique">
+          <h2 id="titre-activite-physique">L’activité physique</h2>
+          <p class="notion__texte">L’activité physique, c’est tout mouvement du corps produit par les muscles qui fait dépenser plus d’énergie qu’au repos<sup>1</sup>. Pour les 5 à 17 ans, l’Organisation mondiale de la santé (OMS) recommande en moyenne 60 minutes par jour d’activité physique d’intensité moyenne à élevée<sup>2</sup>. Elle recommande aussi des activités intenses et des activités qui renforcent les muscles et les os au moins trois jours par semaine<sup>2</sup>. Selon l’OMS, un peu d’activité vaut mieux que rien, et plus, c’est mieux pour la santé<sup>2</sup>.</p>
+          <div class="notion__actions">
+            <button class="bouton-depli" type="button" aria-expanded="false" aria-controls="suite-activite-physique" data-ouvrir="Lire la suite" data-fermer="Réduire">Lire la suite</button>
+            <button class="bouton-depli" type="button" aria-expanded="false" aria-controls="ateliers-activite-physique" data-ouvrir="Voir les ateliers" data-fermer="Masquer les ateliers">Voir les ateliers</button>
+          </div>
+          <div class="notion__contenu" id="suite-activite-physique">
+            <h3>Pourquoi c’est pertinent pour les jeunes</h3>
+            <p>En 2016, dans 146 pays, 81&nbsp;% des élèves de 11 à 17 ans ne bougeaient pas assez selon les recommandations<sup>3</sup>. C’était le cas de 85&nbsp;% des filles et de 78&nbsp;% des garçons<sup>3</sup>. Dans les études qui observent les jeunes, plus d’activité physique est associée à moins de détresse psychologique et à plus de bien-être<sup>4</sup>. Les programmes d’activité physique ont un petit effet positif sur la santé mentale des 6 à 18 ans, mais ces études sont peu nombreuses<sup>4</sup>. Cet effet est clair chez les adolescent·es, mais il n’est pas démontré chez les enfants<sup>4</sup>.</p>
+            <h3>Comment la développer</h3>
+            <p>L’OMS recommande aussi de réduire le temps passé à être sédentaire, comme rester assis longtemps<sup>2</sup>. En atelier, on peut intégrer du mouvement dans les activités elles-mêmes. Les adolescentes méritent une attention particulière&nbsp;: chez elles, la proportion de jeunes qui ne bougent pas assez n’a pas baissé entre 2001 et 2016, alors qu’elle a baissé chez les garçons<sup>3</sup>.</p>
+            <h3>Références</h3>
+            <ol class="references">
+              <li value="1">American Psychological Association. (s.d.). Physical activity. Dans APA dictionary of psychology. Consulté le 19 décembre 2026, à <a href="https://dictionary.apa.org/physical-activity">https://dictionary.apa.org/physical-activity</a></li>
+              <li value="2">Bull, F. C., Al-Ansari, S. S., Biddle, S., Borodulin, K., Buman, M. P., Cardon, G., … Willumsen, J. F. (2020). World Health Organization 2020 guidelines on physical activity and sedentary behaviour. British Journal of Sports Medicine, 54(24), 1451-1462. <a href="https://doi.org/10.1136/bjsports-2020-102955">https://doi.org/10.1136/bjsports-2020-102955</a></li>
+              <li value="3">Guthold, R., Stevens, G. A., Riley, L. M. et Bull, F. C. (2020). Global trends in insufficient physical activity among adolescents: A pooled analysis of 298 population-based surveys with 1·6 million participants. The Lancet Child &amp; Adolescent Health, 4(1), 23-35. <a href="https://doi.org/10.1016/S2352-4642(19)30323-2">https://doi.org/10.1016/S2352-4642(19)30323-2</a></li>
+              <li value="4">Rodriguez-Ayllon, M., Cadenas-Sánchez, C., Estévez-López, F., Muñoz, N. E., Mora-Gonzalez, J., Migueles, J. H., … Esteban-Cornejo, I. (2019). Role of physical activity and sedentary behavior in the mental health of preschoolers, children and adolescents: A systematic review and meta-analysis. Sports Medicine, 49(9), 1383-1410. <a href="https://doi.org/10.1007/s40279-019-01099-5">https://doi.org/10.1007/s40279-019-01099-5</a></li>
+            </ol>
+          </div>
+          <div class="notion__ateliers" id="ateliers-activite-physique">
+            <h3>Ateliers sur ce sous-thème</h3>
+            <ul class="grille-ateliers grille-ateliers--deux">
+              <li>
+                <article class="carte">
+                  <div class="carte__visuel"><span class="etiquette">L’activité physique</span></div>
+                  <h4 class="carte__titre">Exemple 1</h4>
+                  <p class="carte__infos"><span><svg class="ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></svg><span class="visuellement-cache">Âge : </span>6 à 9 ans</span><span><svg class="ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><span class="visuellement-cache">Durée : </span>45 min</span></p>
+                  <a class="lien lien--souligne" href="bientot.html">Voir l'atelier<span class="visuellement-cache"> : Exemple 1, L’activité physique</span></a>
+                </article>
+              </li>
+              <li>
+                <article class="carte">
+                  <div class="carte__visuel"><span class="etiquette">L’activité physique</span></div>
+                  <h4 class="carte__titre">Exemple 2</h4>
+                  <p class="carte__infos"><span><svg class="ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></svg><span class="visuellement-cache">Âge : </span>12 à 17 ans</span><span><svg class="ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><span class="visuellement-cache">Durée : </span>60 min</span></p>
+                  <a class="lien lien--souligne" href="bientot.html">Voir l'atelier<span class="visuellement-cache"> : Exemple 2, L’activité physique</span></a>
+                </article>
+              </li>
+            </ul>
+          </div>
+        </article>
+        <article class="notion" id="sommeil" aria-labelledby="titre-sommeil">
+          <h2 id="titre-sommeil">Le sommeil</h2>
+          <p class="notion__texte">L’American Academy of Sleep Medicine recommande de 9 à 12 heures de sommeil par nuit de 6 à 12 ans, et de 8 à 10 heures de 13 à 18 ans<sup>5</sup>. Selon ce groupe d’experts, dormir moins que recommandé est associé à des problèmes d’attention, de comportement et d’apprentissage, et à plus de risques de dépression<sup>5</sup>. Chez les adolescent·es, c’est aussi associé à plus de risques d’automutilation, d’idées suicidaires et de tentatives de suicide<sup>5</sup>.</p>
+          <div class="notion__actions">
+            <button class="bouton-depli" type="button" aria-expanded="false" aria-controls="suite-sommeil" data-ouvrir="Lire la suite" data-fermer="Réduire">Lire la suite</button>
+            <button class="bouton-depli" type="button" aria-expanded="false" aria-controls="ateliers-sommeil" data-ouvrir="Voir les ateliers" data-fermer="Masquer les ateliers">Voir les ateliers</button>
+          </div>
+          <div class="notion__contenu" id="suite-sommeil">
+            <h3>Pourquoi c’est pertinent pour les jeunes</h3>
+            <p>Une méta-analyse a réuni les résultats de 20 études auprès de plus de 125 000 jeunes de 6 à 19 ans<sup>6</sup>. Les jeunes qui utilisaient un appareil mobile (téléphone, tablette) au coucher avaient environ deux fois plus de chances de ne pas dormir assez<sup>6</sup>. Ils avaient aussi plus de chances de mal dormir et d’être somnolents le jour<sup>6</sup>. Même sans l’utiliser, avoir l’appareil dans la chambre la nuit était associé aux mêmes difficultés<sup>6</sup>.</p>
+            <h3>Comment la développer</h3>
+            <p>Ces études ont été faites à un seul moment&nbsp;: elles montrent des liens, pas des causes<sup>6</sup>. Les auteurs recommandent quand même que les enseignant·es, les professionnel·les de la santé et les parents travaillent ensemble pour limiter l’accès aux appareils au coucher<sup>6</sup>. Les conseils d’hygiène du sommeil, utilisés entre autres pour traiter l’insomnie, comprennent par exemple se coucher à heure fixe, éviter les siestes et réduire la caféine<sup>7</sup>.</p>
+            <h3>Références</h3>
+            <ol class="references">
+              <li value="5">Paruthi, S., Brooks, L. J., D’Ambrosio, C., Hall, W. A., Kotagal, S., Lloyd, R. M., … Wise, M. S. (2016). Recommended amount of sleep for pediatric populations: A consensus statement of the American Academy of Sleep Medicine. Journal of Clinical Sleep Medicine, 12(6), 785-786. <a href="https://doi.org/10.5664/jcsm.5866">https://doi.org/10.5664/jcsm.5866</a></li>
+              <li value="6">Carter, B., Rees, P., Hale, L., Bhattacharjee, D. et Paradkar, M. S. (2016). Association between portable screen-based media device access or use and sleep outcomes: A systematic review and meta-analysis. JAMA Pediatrics, 170(12), 1202-1208. <a href="https://doi.org/10.1001/jamapediatrics.2016.2341">https://doi.org/10.1001/jamapediatrics.2016.2341</a></li>
+              <li value="7">American Psychological Association. (s.d.). Sleep hygiene. Dans APA dictionary of psychology. Consulté le 19 décembre 2026, à <a href="https://dictionary.apa.org/sleep-hygiene">https://dictionary.apa.org/sleep-hygiene</a></li>
+            </ol>
+          </div>
+          <div class="notion__ateliers" id="ateliers-sommeil">
+            <h3>Ateliers sur ce sous-thème</h3>
+            <ul class="grille-ateliers grille-ateliers--deux">
+              <li>
+                <article class="carte">
+                  <div class="carte__visuel"><span class="etiquette">Le sommeil</span></div>
+                  <h4 class="carte__titre">Exemple 1</h4>
+                  <p class="carte__infos"><span><svg class="ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></svg><span class="visuellement-cache">Âge : </span>8 à 11 ans</span><span><svg class="ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><span class="visuellement-cache">Durée : </span>40 min</span></p>
+                  <a class="lien lien--souligne" href="bientot.html">Voir l'atelier<span class="visuellement-cache"> : Exemple 1, Le sommeil</span></a>
+                </article>
+              </li>
+              <li>
+                <article class="carte">
+                  <div class="carte__visuel"><span class="etiquette">Le sommeil</span></div>
+                  <h4 class="carte__titre">Exemple 2</h4>
+                  <p class="carte__infos"><span><svg class="ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></svg><span class="visuellement-cache">Âge : </span>12 à 17 ans</span><span><svg class="ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><span class="visuellement-cache">Durée : </span>45 min</span></p>
+                  <a class="lien lien--souligne" href="bientot.html">Voir l'atelier<span class="visuellement-cache"> : Exemple 2, Le sommeil</span></a>
+                </article>
+              </li>
+            </ul>
+          </div>
+        </article>
+        <article class="notion" id="alimentation" aria-labelledby="titre-alimentation">
+          <h2 id="titre-alimentation">L’alimentation et les repas partagés</h2>
+          <p class="notion__texte">Une méta-analyse a réuni les résultats de 17 études auprès de près de 183 000 enfants et adolescent·es<sup>8</sup>. Plus les familles mangeaient souvent ensemble, meilleure était la santé nutritionnelle des jeunes<sup>8</sup>.</p>
+          <div class="notion__actions">
+            <button class="bouton-depli" type="button" aria-expanded="false" aria-controls="suite-alimentation" data-ouvrir="Lire la suite" data-fermer="Réduire">Lire la suite</button>
+            <button class="bouton-depli" type="button" aria-expanded="false" aria-controls="ateliers-alimentation" data-ouvrir="Voir les ateliers" data-fermer="Masquer les ateliers">Voir les ateliers</button>
+          </div>
+          <div class="notion__contenu" id="suite-alimentation">
+            <h3>Pourquoi c’est pertinent pour les jeunes</h3>
+            <p>Les jeunes qui mangeaient en famille au moins trois fois par semaine avaient plus de chances d’avoir un poids dans la normale et de bonnes habitudes alimentaires que ceux qui le faisaient moins souvent<sup>8</sup>. Leurs chances d’avoir des comportements alimentaires problématiques étaient aussi plus faibles, de 35&nbsp;%<sup>8</sup>.</p>
+            <h3>Comment la développer</h3>
+            <p>Ces liens ne prouvent pas que les repas partagés en sont la cause. On peut tout de même présenter le repas partagé comme un moment agréable, en milieu de vie comme en famille, sans centrer le message sur le poids. On peut aussi éviter de parler d’aliments «&nbsp;bons&nbsp;» ou «&nbsp;mauvais&nbsp;», par cohérence avec le travail sur l’image corporelle (voir 2.5).</p>
+            <h3>Références</h3>
+            <ol class="references">
+              <li value="8">Hammons, A. J. et Fiese, B. H. (2011). Is frequency of shared family meals related to the nutritional health of children and adolescents? Pediatrics, 127(6), e1565-e1574. <a href="https://doi.org/10.1542/peds.2010-1440">https://doi.org/10.1542/peds.2010-1440</a></li>
+            </ol>
+          </div>
+          <div class="notion__ateliers" id="ateliers-alimentation">
+            <h3>Ateliers sur ce sous-thème</h3>
+            <ul class="grille-ateliers grille-ateliers--deux">
+              <li>
+                <article class="carte">
+                  <div class="carte__visuel"><span class="etiquette">L’alimentation</span></div>
+                  <h4 class="carte__titre">Exemple 1</h4>
+                  <p class="carte__infos"><span><svg class="ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></svg><span class="visuellement-cache">Âge : </span>6 à 11 ans</span><span><svg class="ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><span class="visuellement-cache">Durée : </span>50 min</span></p>
+                  <a class="lien lien--souligne" href="bientot.html">Voir l'atelier<span class="visuellement-cache"> : Exemple 1, L’alimentation et les repas partagés</span></a>
+                </article>
+              </li>
+              <li>
+                <article class="carte">
+                  <div class="carte__visuel"><span class="etiquette">L’alimentation</span></div>
+                  <h4 class="carte__titre">Exemple 2</h4>
+                  <p class="carte__infos"><span><svg class="ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></svg><span class="visuellement-cache">Âge : </span>12 à 14 ans</span><span><svg class="ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><span class="visuellement-cache">Durée : </span>45 min</span></p>
+                  <a class="lien lien--souligne" href="bientot.html">Voir l'atelier<span class="visuellement-cache"> : Exemple 2, L’alimentation et les repas partagés</span></a>
+                </article>
+              </li>
+            </ul>
+          </div>
+        </article>
+        <article class="notion" id="hygiene" aria-labelledby="titre-hygiene">
+          <h2 id="titre-hygiene">L’hygiène des mains</h2>
+          <p class="notion__texte">Se laver les mains vise à limiter la propagation des maladies<sup>9</sup>. C’est une stratégie souvent étudiée et utilisée pour réduire les absences pour maladie dans les écoles et les services de garde<sup>9</sup>. Les études portent surtout sur les infections respiratoires et digestives, comme le rhume et la gastro<sup>10</sup>.</p>
+          <div class="notion__actions">
+            <button class="bouton-depli" type="button" aria-expanded="false" aria-controls="suite-hygiene" data-ouvrir="Lire la suite" data-fermer="Réduire">Lire la suite</button>
+            <button class="bouton-depli" type="button" aria-expanded="false" aria-controls="ateliers-hygiene" data-ouvrir="Voir les ateliers" data-fermer="Masquer les ateliers">Voir les ateliers</button>
+          </div>
+          <div class="notion__contenu" id="suite-hygiene">
+            <h3>Pourquoi c’est pertinent pour les jeunes</h3>
+            <p>Une méta-analyse a réuni les résultats de 18 essais auprès d’enfants de 3 à 11 ans, à l’école et en service de garde<sup>10</sup>. Les études avaient souvent des problèmes de qualité<sup>10</sup>. Leurs résultats suggèrent que les programmes d’hygiène des mains pourraient réduire les absences et les infections respiratoires, mais l’effet sur les gastros n’est pas clair<sup>10</sup>. Une revue Cochrane a examiné le désinfectant pour les mains sans rinçage, chez les 2 à 18 ans<sup>9</sup>. Il pourrait réduire un peu les absences pour maladie (environ 13 jours d’absence sur 1 000 plutôt que 16), mais la preuve est de très faible certitude<sup>9</sup>.</p>
+            <h3>Comment la développer</h3>
+            <p>Pour les plus jeunes, l’apprentissage peut passer par la routine et l’exemple&nbsp;: des moments fixes (avant de manger, après la toilette) et du matériel facile d’accès. Comme la preuve reste modeste, mieux vaut présenter le lavage des mains comme un geste simple de prévention, sans en promettre trop.</p>
+            <h3>Références</h3>
+            <ol class="references">
+              <li value="9">Munn, Z., Tufanaru, C., Lockwood, C., Stern, C., McAneney, H. et Barker, T. H. (2020). Rinse-free hand wash for reducing absenteeism among preschool and school children. Cochrane Database of Systematic Reviews, 4, CD012566. <a href="https://doi.org/10.1002/14651858.CD012566.pub2">https://doi.org/10.1002/14651858.CD012566.pub2</a></li>
+              <li value="10">Willmott, M., Nicholson, A., Busse, H., MacArthur, G. J., Brookes, S. et Campbell, R. (2016). Effectiveness of hand hygiene interventions in reducing illness absence among children in educational settings: A systematic review and meta-analysis. Archives of Disease in Childhood, 101(1), 42-50. <a href="https://doi.org/10.1136/archdischild-2015-308875">https://doi.org/10.1136/archdischild-2015-308875</a></li>
+            </ol>
+          </div>
+          <div class="notion__ateliers" id="ateliers-hygiene">
+            <h3>Ateliers sur ce sous-thème</h3>
+            <ul class="grille-ateliers grille-ateliers--deux">
+              <li>
+                <article class="carte">
+                  <div class="carte__visuel"><span class="etiquette">L’hygiène des mains</span></div>
+                  <h4 class="carte__titre">Exemple 1</h4>
+                  <p class="carte__infos"><span><svg class="ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></svg><span class="visuellement-cache">Âge : </span>6 à 8 ans</span><span><svg class="ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><span class="visuellement-cache">Durée : </span>30 min</span></p>
+                  <a class="lien lien--souligne" href="bientot.html">Voir l'atelier<span class="visuellement-cache"> : Exemple 1, L’hygiène des mains</span></a>
+                </article>
+              </li>
+              <li>
+                <article class="carte">
+                  <div class="carte__visuel"><span class="etiquette">L’hygiène des mains</span></div>
+                  <h4 class="carte__titre">Exemple 2</h4>
+                  <p class="carte__infos"><span><svg class="ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></svg><span class="visuellement-cache">Âge : </span>8 à 11 ans</span><span><svg class="ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><span class="visuellement-cache">Durée : </span>30 min</span></p>
+                  <a class="lien lien--souligne" href="bientot.html">Voir l'atelier<span class="visuellement-cache"> : Exemple 2, L’hygiène des mains</span></a>
+                </article>
+              </li>
+            </ul>
+          </div>
+        </article>
+        <article class="notion" id="ecrans" aria-labelledby="titre-ecrans">
+          <h2 id="titre-ecrans">Les écrans et le bien-être</h2>
+          <p class="notion__texte">Les écrans suscitent beaucoup d’inquiétude. Une étude a analysé trois grandes enquêtes auprès de plus de 355 000 adolescent·es<sup>11</sup>. Le lien entre l’utilisation du numérique et le bien-être était négatif, mais petit&nbsp;: il expliquait au plus 0,4&nbsp;% des différences de bien-être entre les jeunes<sup>11</sup>. Selon les auteurs, c’est trop petit pour justifier un changement de politiques<sup>11</sup>.</p>
+          <div class="notion__actions">
+            <button class="bouton-depli" type="button" aria-expanded="false" aria-controls="suite-ecrans" data-ouvrir="Lire la suite" data-fermer="Réduire">Lire la suite</button>
+            <button class="bouton-depli" type="button" aria-expanded="false" aria-controls="ateliers-ecrans" data-ouvrir="Voir les ateliers" data-fermer="Masquer les ateliers">Voir les ateliers</button>
+          </div>
+          <div class="notion__contenu" id="suite-ecrans">
+            <h3>Pourquoi c’est pertinent pour les jeunes</h3>
+            <p>Certains usages précis semblent compter plus que le temps total. Avoir ou utiliser un appareil au coucher est associé à un sommeil plus court et de moins bonne qualité<sup>6</sup>. Regarder et publier des photos sur les réseaux sociaux est associé à une image corporelle plus négative (voir 2.5). Plus de comportements sédentaires sont aussi associés à plus de dépression, et à moins de satisfaction de vie et de bonheur<sup>4</sup>.</p>
+            <h3>Comment la développer</h3>
+            <p>Plutôt que de faire peur, on peut aider les jeunes à observer l’effet de leurs usages, par exemple sur leur détente, leur sommeil ou leur tendance à se comparer.</p>
+            <h3>Références</h3>
+            <ol class="references">
+              <li value="4">Rodriguez-Ayllon, M., Cadenas-Sánchez, C., Estévez-López, F., Muñoz, N. E., Mora-Gonzalez, J., Migueles, J. H., … Esteban-Cornejo, I. (2019). Role of physical activity and sedentary behavior in the mental health of preschoolers, children and adolescents: A systematic review and meta-analysis. Sports Medicine, 49(9), 1383-1410. <a href="https://doi.org/10.1007/s40279-019-01099-5">https://doi.org/10.1007/s40279-019-01099-5</a></li>
+              <li value="6">Carter, B., Rees, P., Hale, L., Bhattacharjee, D. et Paradkar, M. S. (2016). Association between portable screen-based media device access or use and sleep outcomes: A systematic review and meta-analysis. JAMA Pediatrics, 170(12), 1202-1208. <a href="https://doi.org/10.1001/jamapediatrics.2016.2341">https://doi.org/10.1001/jamapediatrics.2016.2341</a></li>
+              <li value="11">Orben, A. et Przybylski, A. K. (2019). The association between adolescent well-being and digital technology use. Nature Human Behaviour, 3(2), 173-182. <a href="https://doi.org/10.1038/s41562-018-0506-1">https://doi.org/10.1038/s41562-018-0506-1</a></li>
+            </ol>
+          </div>
+          <div class="notion__ateliers" id="ateliers-ecrans">
+            <h3>Ateliers sur ce sous-thème</h3>
+            <ul class="grille-ateliers grille-ateliers--deux">
+              <li>
+                <article class="carte">
+                  <div class="carte__visuel"><span class="etiquette">Les écrans</span></div>
+                  <h4 class="carte__titre">Exemple 1</h4>
+                  <p class="carte__infos"><span><svg class="ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></svg><span class="visuellement-cache">Âge : </span>10 à 13 ans</span><span><svg class="ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><span class="visuellement-cache">Durée : </span>45 min</span></p>
+                  <a class="lien lien--souligne" href="bientot.html">Voir l'atelier<span class="visuellement-cache"> : Exemple 1, Les écrans et le bien-être</span></a>
+                </article>
+              </li>
+              <li>
+                <article class="carte">
+                  <div class="carte__visuel"><span class="etiquette">Les écrans</span></div>
+                  <h4 class="carte__titre">Exemple 2</h4>
+                  <p class="carte__infos"><span><svg class="ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></svg><span class="visuellement-cache">Âge : </span>14 à 17 ans</span><span><svg class="ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><span class="visuellement-cache">Durée : </span>50 min</span></p>
+                  <a class="lien lien--souligne" href="bientot.html">Voir l'atelier<span class="visuellement-cache"> : Exemple 2, Les écrans et le bien-être</span></a>
+                </article>
+              </li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </div>
+
+    <section class="conteneur" aria-labelledby="titre-partage">
+      <div class="bandeau">
+        <div>
+          <h2 id="titre-partage">Vous avez un atelier qui fonctionne&nbsp;?</h2>
+          <p>Interventhèque mise sur l’entraide entre collègues. Partagez vos fiches ou vos idées, nous les rendrons accessibles gratuitement à toute la communauté.</p>
+        </div>
+        <a class="bouton bouton--clair" href="bientot.html">Partager un atelier</a>
+      </div>
+    </section>
+  </main>
+
+{% include pied.html %}
+
+  <script src="menu.js?v=15"></script>
+</body>
+</html>
