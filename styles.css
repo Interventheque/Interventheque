@@ -414,18 +414,8 @@ a { color: var(--vert); }
 .references { margin: 0; padding-left: 26px; display: flex; flex-direction: column; gap: 8px; font-size: 14px; color: var(--texte-2); }
 .references a { overflow-wrap: anywhere; }
 
-.liste-mini-ateliers { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 4px; }
-.mini-atelier {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  background: var(--fond);
-  border-radius: 12px;
-  padding: 14px 16px;
-}
-.mini-atelier__titre { font-family: var(--titres); font-size: 19px; }
-.mini-atelier__infos { font-size: 14px; color: var(--texte-2); }
-.mini-atelier .lien { margin-top: 4px; align-self: flex-start; }
+.grille-ateliers--deux { grid-template-columns: repeat(2, 1fr); margin-top: 4px; }
+.notion__ateliers .carte { border-color: rgba(23, 33, 28, .12); }
 
 /* Page « Bientôt » */
 .bientot { padding-block: 72px 96px; }
@@ -449,7 +439,6 @@ a { color: var(--vert); }
 .pied__logo img { height: 26px; width: auto; }
 .pied__texte { flex: 1; display: flex; flex-direction: column; gap: 10px; font-size: 14px; color: var(--texte-2); }
 .pied__texte strong { color: var(--encre); }
-.pied__mentions { font-size: 13px; }
 .pied__texte a { color: var(--vert); font-weight: 600; }
 
 /* Tablette */
@@ -504,7 +493,7 @@ a { color: var(--vert); }
   .notion { padding: 20px; }
   .notion h2 { font-size: 22px; }
   .notion__texte { font-size: 16px; }
-  .liste-mini-ateliers { grid-template-columns: 1fr; }
+  .grille-ateliers--deux { grid-template-columns: 1fr; }
   .pied__rangee { flex-direction: column; }
   .bientot { padding-block: 40px 56px; }
   .bientot__choix { grid-template-columns: 1fr; }
