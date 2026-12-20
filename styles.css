@@ -18,7 +18,9 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 
-html { -webkit-text-size-adjust: 100%; scroll-padding-top: var(--haut-entete, 90px); }
+html { -webkit-text-size-adjust: 100%; }
+/* Les ancres de la page s'arrêtent sous l'en-tête fixe. */
+main, main [id] { scroll-margin-top: calc(var(--haut-entete, 90px) + 16px); }
 
 body {
   margin: 0;
@@ -385,7 +387,6 @@ a { color: var(--vert); }
   border: 1px solid rgba(23, 33, 28, .08);
   border-radius: 16px;
   padding: 24px 26px;
-  scroll-margin-top: 16px;
 }
 .notion h2 { font-size: 25px; line-height: 1.2; margin-bottom: 10px; }
 .notion__texte { font-size: 17px; max-width: 72ch; }
