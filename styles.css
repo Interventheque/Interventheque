@@ -361,6 +361,7 @@ a { color: var(--vert); }
 .theme-entete__grille { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 300px); gap: 40px; align-items: center; }
 .theme-entete__intro { display: flex; flex-direction: column; gap: 14px; }
 .theme-entete__image { display: block; width: 100%; height: auto; }
+.theme-entete__image--portrait { width: auto; max-width: 100%; max-height: 300px; justify-self: center; }
 @media (max-width: 760px) {
   .theme-entete__grille { grid-template-columns: 1fr; gap: 24px; }
   .theme-entete__image { max-width: 300px; justify-self: center; }
