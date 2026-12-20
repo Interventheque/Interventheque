@@ -356,11 +356,12 @@ a { color: var(--vert); }
 .fil a { color: var(--vert); font-weight: 600; }
 .theme-entete h1 { font-size: clamp(40px, 7vw, 56px); line-height: 1.05; }
 .theme-entete__texte { font-size: clamp(17px, 2.2vw, 19px); max-width: 680px; color: var(--texte-2); }
-.theme-entete__grille { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 440px); gap: 40px; align-items: center; }
+.theme-entete__grille { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 300px); gap: 40px; align-items: center; }
 .theme-entete__intro { display: flex; flex-direction: column; gap: 14px; }
 .theme-entete__image { display: block; width: 100%; height: auto; }
 @media (max-width: 760px) {
   .theme-entete__grille { grid-template-columns: 1fr; gap: 24px; }
+  .theme-entete__image { max-width: 300px; justify-self: center; }
 }
 
 .theme-corps { display: flex; flex-direction: column; gap: 22px; padding-bottom: 40px; }
