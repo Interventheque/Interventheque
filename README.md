@@ -7,6 +7,7 @@ Le site est fait en HTML et CSS tout simples (palette Pousse), publié avec GitH
 - `index.html` : la page d'accueil
 - `emotions.html` : la page du thème Émotions
 - `bientot.html` : la page « Bientôt » pour les sections pas encore prêtes
+- `apropos.html` : la page À propos
 - `_includes/entete.html` : le menu du haut, commun à toutes les pages
 - `_includes/pied.html` : le pied de page, commun à toutes les pages
 - `styles.css` : les couleurs, les polices et la mise en page
