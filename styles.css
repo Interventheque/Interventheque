@@ -433,6 +433,12 @@ a { color: var(--vert); }
 .bientot h1 { font-size: clamp(32px, 6vw, 46px); line-height: 1.1; }
 .bientot__texte { font-size: clamp(17px, 2.2vw, 19px); max-width: 560px; color: var(--texte-2); }
 .bientot__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 8px; }
+.bientot__choix { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; width: 100%; max-width: 760px; margin-top: 10px; text-align: left; }
+.bientot__carte { display: flex; flex-direction: column; gap: 10px; background: var(--carte); border: 1px solid rgba(23, 33, 28, .08); border-radius: 16px; padding: 22px; }
+.bientot__carte h2 { font-size: 22px; line-height: 1.2; }
+.bientot__carte p { color: var(--texte-2); }
+.bientot__carte .bouton { align-self: flex-start; margin-top: auto; }
+.bientot__retour { margin-top: 8px; }
 .bouton--contour { background: transparent; color: var(--vert); box-shadow: inset 0 0 0 1.5px var(--vert); }
 .bouton--contour:hover { background: var(--doux); }
 
@@ -500,6 +506,9 @@ a { color: var(--vert); }
   .notion__texte { font-size: 16px; }
   .liste-mini-ateliers { grid-template-columns: 1fr; }
   .pied__rangee { flex-direction: column; }
+  .bientot { padding-block: 40px 56px; }
+  .bientot__choix { grid-template-columns: 1fr; }
+  .bientot__carte .bouton { align-self: stretch; }
 }
 
 @media (prefers-reduced-motion: reduce) {
