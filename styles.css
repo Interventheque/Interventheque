@@ -12,8 +12,8 @@
   --titres: 'Young Serif', Georgia, serif;
   --texte: 'Instrument Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
 
-  --largeur: 1080px;
-  --marge: clamp(20px, 4vw, 36px);
+  --largeur: 1280px;
+  --marge: clamp(20px, 4vw, 48px);
 }
 
 *, *::before, *::after { box-sizing: border-box; }
