@@ -1,6 +1,22 @@
 // Signale que JavaScript fonctionne : le menu de téléphone peut alors se replier.
 document.documentElement.classList.add('js');
 
+// En-tête fixe : une ombre apparaît quand on défile, et les ancres s'arrêtent sous l'en-tête.
+(function () {
+  var entete = document.querySelector('.entete');
+  if (!entete) return;
+  function majHauteur() {
+    document.documentElement.style.setProperty('--haut-entete', entete.querySelector('.entete__rangee').offsetHeight + 'px');
+  }
+  function majOmbre() {
+    entete.classList.toggle('entete--defile', window.scrollY > 4);
+  }
+  majHauteur();
+  majOmbre();
+  window.addEventListener('resize', majHauteur);
+  window.addEventListener('scroll', majOmbre, { passive: true });
+})();
+
 // Menu à trois lignes sur téléphone : ouvre ou ferme le menu sous l'en-tête.
 (function () {
   var entete = document.querySelector('.entete');
