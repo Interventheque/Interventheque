@@ -244,6 +244,7 @@ a { color: var(--vert); }
   gap: 12px;
 }
 .carte__visuel {
+  position: relative;
   height: 96px;
   border-radius: 10px;
   background: var(--doux);
@@ -251,6 +252,9 @@ a { color: var(--vert); }
   align-items: flex-end;
   padding: 10px;
 }
+/* Petite illustration décorative au centre de la zone verte d’une carte */
+.carte__vignette { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); height: 60%; width: auto; pointer-events: none; }
+.carte__visuel .etiquette { position: relative; z-index: 1; }
 .etiquette {
   font-size: 12px;
   font-weight: 600;
