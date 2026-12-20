@@ -449,11 +449,11 @@ a { color: var(--vert); }
 
 /* Page À propos */
 .apropos-entete { padding-block: 44px 28px; }
-.apropos-entete__rangee { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 32px; align-items: center; }
+.apropos-entete__rangee { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; align-items: center; }
 .apropos-entete__texte { display: flex; flex-direction: column; gap: 16px; }
 .apropos-entete h1 { font-size: clamp(36px, 6vw, 52px); line-height: 1.05; }
 .apropos-entete__texte p { font-size: clamp(17px, 2.2vw, 19px); color: var(--texte-2); }
-.apropos-illustration { aspect-ratio: 4 / 3; border-radius: 20px; background: var(--doux); }
+.apropos-illustration { display: block; width: 100%; height: auto; }
 .apropos-corps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; padding-bottom: 48px; }
 .apropos-corps section { background: var(--carte); border: 1px solid rgba(23, 33, 28, .08); border-radius: 16px; padding: 24px 26px; }
 .apropos-corps h2 { font-size: 24px; line-height: 1.2; margin-bottom: 10px; }
