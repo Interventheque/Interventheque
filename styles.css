@@ -536,7 +536,9 @@ a { color: var(--vert); }
 
   .accueil { padding-block: 32px 32px; }
   .recherche { flex-direction: column; }
-  .recherche .bouton { width: 100%; }
+  /* Sur téléphone, le bouton Chercher est masqué : la touche de recherche du clavier lance la recherche. */
+  .recherche .bouton { display: none; }
+  .recherche__champ { width: 100%; }
 
   .grille-ateliers { grid-template-columns: 1fr; }
   .nouveautes h2 { font-size: 24px; }
