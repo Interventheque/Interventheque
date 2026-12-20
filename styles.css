@@ -588,3 +588,32 @@ a { color: var(--vert); }
 .atelier__apercu img { width: 100%; height: auto; border-radius: 10px; }
 .atelier__apercu-legende { display: block; padding: 9px 4px 10px; font-size: 13px; }
 .atelier__apercu:hover { border-color: rgba(27, 91, 62, .45); box-shadow: 0 6px 18px rgba(23, 33, 28, .08); }
+
+/* Page d’un atelier : niveau de preuve, Pour animer, autres ateliers */
+.atelier__preuve { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; font-size: 14px; color: var(--texte-2); }
+.pastille-preuve { font-size: 12px; font-weight: 700; letter-spacing: .02em; background: var(--doux); color: var(--vert); padding: 4px 10px; border-radius: 999px; }
+.atelier__transparence { font-size: 14px; color: var(--texte-2); max-width: 62ch; }
+.atelier-animer { padding-bottom: 32px; }
+.atelier-animer__carte { background: var(--carte); border: 1px solid rgba(23, 33, 28, .08); border-radius: 16px; padding: 24px 26px; }
+.atelier-animer h2 { font-size: 25px; line-height: 1.2; margin-bottom: 4px; }
+.atelier-animer h3 { font-family: var(--texte); font-size: 15px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--vert); margin: 18px 0 8px; }
+.alignement { margin: 0; display: flex; flex-direction: column; gap: 10px; }
+.alignement > div { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 12px; }
+.alignement dt { font-weight: 700; }
+.alignement dd { margin: 0; }
+.atelier-animer__materiel { margin-top: 16px; }
+.etapes { list-style: none; margin: 8px 0 0; padding: 0; counter-reset: etape; display: flex; flex-direction: column; }
+.etapes > li { counter-increment: etape; position: relative; padding: 14px 0 14px 44px; border-top: 1px solid var(--doux); }
+.etapes > li::before { content: counter(etape); position: absolute; left: 0; top: 14px; width: 30px; height: 30px; border-radius: 50%; background: var(--doux); color: var(--vert); font-family: var(--titres); display: grid; place-items: center; }
+.etapes h3 { font-family: var(--titres); font-weight: 400; font-size: 19px; letter-spacing: 0; text-transform: none; color: var(--encre); margin: 2px 0 6px; }
+.etapes__duree { display: block; font-family: var(--texte); font-size: 13px; font-weight: 600; color: var(--texte-2); margin-top: 2px; }
+.etapes p + p { margin-top: 6px; }
+.etapes__astuce { font-size: 15px; color: var(--texte-2); }
+.atelier-autres { padding-bottom: 36px; }
+.atelier-autres h2 { font-size: 26px; }
+@media (max-width: 640px) {
+  .atelier-animer__carte { padding: 20px; }
+  .atelier-animer h2 { font-size: 22px; }
+  .alignement > div { grid-template-columns: 1fr; gap: 2px; }
+  .atelier-autres h2 { font-size: 22px; }
+}
