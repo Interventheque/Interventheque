@@ -603,11 +603,11 @@ a { color: var(--vert); }
 .alignement dd { margin: 0; }
 .atelier-animer__materiel { margin-top: 16px; }
 .alignement { margin-top: 14px; }
-.etapes { margin: 8px 0 0; padding-left: 1.4em; display: flex; flex-direction: column; gap: 14px; }
-.etapes > li::marker { font-family: var(--titres); color: var(--vert); }
-.etapes > li { padding-left: 4px; }
+.etapes { list-style: none; margin: 8px 0 0; padding: 0; counter-reset: etape; display: flex; flex-direction: column; gap: 14px; }
+.etapes > li { counter-increment: etape; }
 .etapes h3 { font-family: var(--titres); font-weight: 400; font-size: 19px; letter-spacing: 0; text-transform: none; color: var(--encre); margin: 0 0 4px; }
-.etapes__duree { display: block; font-family: var(--texte); font-size: 13px; font-weight: 600; color: var(--texte-2); margin-top: 2px; }
+.etapes h3::before { content: counter(etape) ". "; }
+.etapes[hidden] { display: none; }
 .atelier-autres { padding-bottom: 36px; }
 .atelier-autres h2 { font-size: 26px; }
 @media (max-width: 640px) {
@@ -616,4 +616,3 @@ a { color: var(--vert); }
   .alignement > div { grid-template-columns: 1fr; gap: 2px; }
   .atelier-autres h2 { font-size: 22px; }
 }
-.etapes[hidden] { display: none; }
