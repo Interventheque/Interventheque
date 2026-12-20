@@ -88,3 +88,27 @@ document.querySelectorAll('.bouton-depli').forEach(function (bouton) {
     panneau.hidden = ouvert;
   });
 });
+
+// Sommaire en colonne : le sous-thème visible ressort pendant le défilement.
+(function () {
+  var nav = document.querySelector('.sommaire-num');
+  if (!nav || !('IntersectionObserver' in window)) return;
+  var liens = Array.prototype.slice.call(nav.querySelectorAll('a[href^="#"]'));
+  var sections = liens.map(function (a) { return document.getElementById(a.getAttribute('href').slice(1)); });
+  var visibles = new Set();
+  function marquer() {
+    var actif = null;
+    for (var i = 0; i < sections.length; i++) { if (visibles.has(sections[i])) { actif = i; break; } }
+    if (actif === null) return;
+    liens.forEach(function (a, i) {
+      if (i === actif) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+    });
+  }
+  var haut = document.querySelector('.entete__rangee');
+  var marge = (haut ? haut.offsetHeight : 80) + 20;
+  var obs = new IntersectionObserver(function (entrees) {
+    entrees.forEach(function (e) { if (e.isIntersecting) visibles.add(e.target); else visibles.delete(e.target); });
+    marquer();
+  }, { rootMargin: '-' + marge + 'px 0px -55% 0px' });
+  sections.forEach(function (s) { if (s) obs.observe(s); });
+})();
