@@ -515,7 +515,8 @@ a { color: var(--vert); }
     padding: 8px var(--marge) 18px;
     background: var(--fond);
     border-top: 1px solid rgba(23, 33, 28, .12);
-    box-shadow: 0 10px 18px rgba(23, 33, 28, .10);
+    /* Ombre marquée : le menu ouvert se détache bien de la page en dessous. */
+    box-shadow: 0 4px 8px rgba(23, 33, 28, .10), 0 22px 40px rgba(23, 33, 28, .26);
   }
   .menu { width: 100%; justify-content: space-between; gap: 12px 20px; }
   .menu__liens { gap: 20px; }
@@ -534,7 +535,10 @@ a { color: var(--vert); }
   .js .menu-ouvert .sous-menu a { font-size: 16px; padding: 10px 0; }
   .js .menu-ouvert .menu > .bouton { width: 100%; padding-block: 14px; font-size: 16px; }
 
-  .accueil { padding-block: 32px 32px; }
+  /* Plus d'air au-dessus et en dessous des titres de page sur téléphone. */
+  .accueil { padding-block: 48px 44px; }
+  .theme-entete { padding-block: 40px 48px; }
+  .theme-entete__contenu, .accueil__contenu, .apropos-entete__texte { gap: 18px; }
   .recherche { flex-direction: column; }
   /* Sur téléphone, le bouton Chercher est masqué : la touche de recherche du clavier lance la recherche. */
   .recherche .bouton { display: none; }
@@ -557,7 +561,7 @@ a { color: var(--vert); }
   .bientot__choix { grid-template-columns: 1fr; }
   .bientot__carte .bouton { align-self: stretch; }
   .apropos-entete__rangee, .apropos-corps { grid-template-columns: 1fr; }
-  .apropos-entete { padding-block: 32px 20px; }
+  .apropos-entete { padding-block: 44px 32px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
