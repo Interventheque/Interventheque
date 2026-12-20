@@ -617,3 +617,5 @@ a { color: var(--vert); }
 /* Carte avec l’aperçu de l’atelier à la place de la vignette */
 .carte__visuel--apercu { height: auto; aspect-ratio: 16 / 9; padding: 10px; overflow: hidden; text-decoration: none; }
 .carte__apercu { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.atelier__actions { display: flex; flex-wrap: wrap; gap: 10px; }
+@media (max-width: 640px) { .atelier__actions .bouton { flex: 1 1 100%; } }
