@@ -563,3 +563,9 @@ a { color: var(--vert); }
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; }
 }
+
+/* Page d’un atelier */
+.atelier { max-width: 760px; }
+.atelier__source { font-weight: 600; color: var(--vert); }
+.atelier__licence { font-size: 14px; color: var(--texte-2); }
+.atelier__licence a { color: var(--vert); font-weight: 600; }
