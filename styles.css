@@ -414,7 +414,7 @@ a { color: var(--vert); }
 .pied__rangee { display: flex; gap: 24px 40px; align-items: flex-start; padding-block: 32px 40px; }
 .pied__logo { flex: none; }
 .pied__logo img { height: 26px; width: auto; }
-.pied__texte { display: flex; flex-direction: column; gap: 10px; font-size: 14px; color: var(--texte-2); max-width: 640px; }
+.pied__texte { flex: 1; display: flex; flex-direction: column; gap: 10px; font-size: 14px; color: var(--texte-2); }
 .pied__texte strong { color: var(--encre); }
 .pied__mentions { font-size: 13px; }
 
