@@ -249,10 +249,14 @@ a { color: var(--vert); }
 .carte__titre { font-family: var(--titres); font-weight: 400; font-size: 21px; line-height: 1.2; margin: 0; }
 .carte__infos {
   display: flex;
-  gap: 14px;
+  flex-wrap: wrap;
+  gap: 6px 18px;
   font-size: 14px;
+  line-height: 20px;
   color: var(--texte-2);
 }
+.carte__infos > span { display: inline-flex; align-items: center; gap: 6px; }
+.carte__infos .ico { display: block; flex: none; width: 16px; height: 16px; color: var(--vert); }
 .carte .lien { margin-top: auto; align-self: flex-start; }
 
 /* Bandeau de partage */
