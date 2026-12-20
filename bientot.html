@@ -1,3 +1,5 @@
+---
+---
 <!doctype html>
 <html lang="fr-CA">
 <head>
@@ -16,34 +18,12 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Young+Serif&amp;family=Instrument+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="styles.css?v=8">
+  <link rel="stylesheet" href="styles.css?v=9">
 </head>
 <body>
   <a class="lien-evitement" href="#contenu">Aller au contenu</a>
 
-  <header class="entete">
-    <div class="conteneur entete__rangee">
-      <a class="entete__logo" href="./" aria-label="Interventhèque, accueil">
-        <img src="assets/interventheque-logo.svg" alt="Interventhèque" width="1588" height="292">
-      </a>
-      <nav class="menu" aria-label="Menu principal">
-        <ul class="menu__liens">
-          <li><a href="bientot.html">Ateliers</a></li>
-          <li class="menu__deroulant">
-            <button class="menu__bouton" type="button" aria-expanded="false" aria-controls="sous-menu-themes">Thèmes<svg class="menu__fleche" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.5 4.5 L6 8 L9.5 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-            <ul class="sous-menu" id="sous-menu-themes" hidden>
-              <li><a href="emotions.html">Émotions</a></li>
-              <li><a href="bientot.html">Estime de soi</a></li>
-              <li><a href="bientot.html">Santé</a></li>
-              <li><a href="bientot.html">Communication et relations</a></li>
-            </ul>
-          </li>
-          <li><a href="bientot.html">À propos</a></li>
-        </ul>
-        <a class="bouton bouton--principal" href="bientot.html">Partager un atelier</a>
-      </nav>
-    </div>
-  </header>
+{% include entete.html %}
 
   <main id="contenu">
     <section class="bientot" aria-labelledby="titre-bientot">
@@ -59,6 +39,8 @@
     </section>
   </main>
 
-  <script src="menu.js?v=8"></script>
+{% include pied.html %}
+
+  <script src="menu.js?v=9"></script>
 </body>
 </html>

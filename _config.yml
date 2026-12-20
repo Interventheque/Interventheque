@@ -1,0 +1,4 @@
+# Réglages du site (GitHub Pages)
+# Les pages HTML utilisent _includes/entete.html et _includes/pied.html.
+exclude:
+  - README.md

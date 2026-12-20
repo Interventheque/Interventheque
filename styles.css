@@ -409,6 +409,15 @@ a { color: var(--vert); }
 .bouton--contour { background: transparent; color: var(--vert); box-shadow: inset 0 0 0 1.5px var(--vert); }
 .bouton--contour:hover { background: var(--doux); }
 
+/* Pied de page */
+.pied { border-top: 1px solid rgba(23, 33, 28, .12); margin-top: 8px; }
+.pied__rangee { display: flex; gap: 24px 40px; align-items: flex-start; padding-block: 32px 40px; }
+.pied__logo { flex: none; }
+.pied__logo img { height: 26px; width: auto; }
+.pied__texte { display: flex; flex-direction: column; gap: 10px; font-size: 14px; color: var(--texte-2); max-width: 640px; }
+.pied__texte strong { color: var(--encre); }
+.pied__mentions { font-size: 13px; }
+
 /* Tablette */
 @media (max-width: 860px) {
   .grille-ateliers { grid-template-columns: repeat(2, 1fr); }
@@ -437,6 +446,7 @@ a { color: var(--vert); }
   .notion h2 { font-size: 22px; }
   .notion__texte { font-size: 16px; }
   .liste-mini-ateliers { grid-template-columns: 1fr; }
+  .pied__rangee { flex-direction: column; }
 }
 
 @media (prefers-reduced-motion: reduce) {

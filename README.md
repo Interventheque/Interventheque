@@ -2,10 +2,15 @@
 
 Des ateliers prêts à animer, partagés entre intervenant·es.
 
-Ce dépôt contient la page d'accueil du site, en HTML et CSS tout simples (palette Pousse).
+Le site est fait en HTML et CSS tout simples (palette Pousse), publié avec GitHub Pages.
 
 - `index.html` : la page d'accueil
+- `emotions.html` : la page du thème Émotions
+- `bientot.html` : la page « Bientôt » pour les sections pas encore prêtes
+- `_includes/entete.html` : le menu du haut, commun à toutes les pages
+- `_includes/pied.html` : le pied de page, commun à toutes les pages
 - `styles.css` : les couleurs, les polices et la mise en page
+- `menu.js` : le menu déroulant Thèmes et les boutons qui se déplient
 - `assets/` : le logo et les icônes
 
-Pour l'instant, les liens du menu, la recherche et les cartes d'ateliers sont des exemples : ils ne mènent nulle part encore.
+Pour changer le menu ou le pied de page, il suffit de modifier le fichier dans `_includes/` : toutes les pages suivent.

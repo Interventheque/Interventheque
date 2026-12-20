@@ -1,0 +1,24 @@
+{% comment %} En-tête commun à toutes les pages. Modifier ici change le menu partout. {% endcomment %}
+  <header class="entete">
+    <div class="conteneur entete__rangee">
+      <a class="entete__logo" href="./" aria-label="Interventhèque, accueil">
+        <img src="assets/interventheque-logo.svg" alt="Interventhèque" width="1588" height="292">
+      </a>
+      <nav class="menu" aria-label="Menu principal">
+        <ul class="menu__liens">
+          <li><a href="bientot.html">Ateliers</a></li>
+          <li class="menu__deroulant">
+            <button class="menu__bouton" type="button" aria-expanded="false" aria-controls="sous-menu-themes">Thèmes<svg class="menu__fleche" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.5 4.5 L6 8 L9.5 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <ul class="sous-menu" id="sous-menu-themes" hidden>
+              <li><a href="emotions.html"{% if page.url == "/emotions.html" %} aria-current="page"{% endif %}>Émotions</a></li>
+              <li><a href="bientot.html">Estime de soi</a></li>
+              <li><a href="bientot.html">Santé</a></li>
+              <li><a href="bientot.html">Communication et relations</a></li>
+            </ul>
+          </li>
+          <li><a href="bientot.html">À propos</a></li>
+        </ul>
+        <a class="bouton bouton--principal" href="bientot.html">Partager un atelier</a>
+      </nav>
+    </div>
+  </header>
