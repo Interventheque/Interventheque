@@ -573,3 +573,18 @@ a { color: var(--vert); }
 .atelier__source { font-weight: 600; color: var(--vert); }
 .atelier__licence { font-size: 14px; color: var(--texte-2); }
 .atelier__licence a { color: var(--vert); font-weight: 600; }
+.atelier__apercu {
+  max-width: 560px;
+  display: block;
+  margin-top: 6px;
+  padding: 10px 10px 0;
+  background: var(--carte);
+  border: 1px solid rgba(23, 33, 28, .10);
+  border-radius: 16px;
+  color: var(--texte-2);
+  text-decoration: none;
+  transition: border-color .15s ease, box-shadow .15s ease;
+}
+.atelier__apercu img { width: 100%; height: auto; border-radius: 10px; }
+.atelier__apercu-legende { display: block; padding: 9px 4px 10px; font-size: 13px; }
+.atelier__apercu:hover { border-color: rgba(27, 91, 62, .45); box-shadow: 0 6px 18px rgba(23, 33, 28, .08); }
