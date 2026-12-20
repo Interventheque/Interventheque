@@ -246,7 +246,7 @@ a { color: var(--vert); }
   padding: 4px 10px;
   border-radius: 999px;
 }
-.carte__titre { font-size: 21px; line-height: 1.2; }
+.carte__titre { font-family: var(--titres); font-weight: 400; font-size: 21px; line-height: 1.2; margin: 0; }
 .carte__infos {
   display: flex;
   gap: 14px;
