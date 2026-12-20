@@ -30,6 +30,13 @@ document.documentElement.classList.add('js');
   bouton.addEventListener('click', function () {
     var ouvert = entete.classList.toggle('menu-ouvert');
     bouton.setAttribute('aria-expanded', ouvert ? 'true' : 'false');
+    // Sur téléphone, la liste des thèmes est déjà dépliée quand le menu s'ouvre.
+    if (ouvert) {
+      entete.querySelectorAll('.menu__deroulant').forEach(function (bloc) {
+        bloc.querySelector('.menu__bouton').setAttribute('aria-expanded', 'true');
+        bloc.querySelector('.sous-menu').hidden = false;
+      });
+    }
   });
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape' && entete.classList.contains('menu-ouvert')) fermer(true);
@@ -71,7 +78,8 @@ document.querySelectorAll('.menu__deroulant').forEach(function (bloc) {
     if (!bloc.contains(e.relatedTarget)) fermer(false);
   });
   document.addEventListener('click', function (e) {
-    if (!bloc.contains(e.target)) fermer(false);
+    // Le bouton du menu de téléphone ne referme pas la liste des thèmes qu'il vient d'ouvrir.
+    if (!bloc.contains(e.target) && !e.target.closest('.menu-mobile')) fermer(false);
   });
 });
 
