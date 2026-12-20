@@ -422,6 +422,8 @@ a { color: var(--vert); }
 .notion__ateliers .carte { border-color: rgba(23, 33, 28, .12); }
 
 /* Page « Bientôt » */
+.surtitre--ico { display: inline-flex; align-items: center; gap: 8px; line-height: 20px; }
+.surtitre__ico { display: block; flex: none; width: 20px; height: 20px; }
 .bientot { padding-block: 72px 96px; }
 .bientot__contenu { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 18px; }
 .bientot h1 { font-size: clamp(32px, 6vw, 46px); line-height: 1.1; }
