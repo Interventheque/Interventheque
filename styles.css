@@ -479,12 +479,19 @@ a { color: var(--vert); }
 
 /* Pied de page */
 .pied { border-top: 1px solid rgba(23, 33, 28, .12); margin-top: 8px; }
-.pied__rangee { display: flex; gap: 24px 40px; align-items: flex-start; padding-block: 32px 40px; }
-.pied__logo { flex: none; }
+.pied__haut { display: grid; grid-template-columns: minmax(0, 1.4fr) repeat(3, minmax(0, 1fr)); gap: 32px; padding-block: 40px 32px; }
+.pied__marque { display: flex; flex-direction: column; gap: 14px; }
 .pied__logo img { height: 26px; width: auto; }
-.pied__texte { flex: 1; display: flex; flex-direction: column; gap: 10px; font-size: 14px; color: var(--texte-2); }
-.pied__texte strong { color: var(--encre); }
-.pied__texte a { color: var(--vert); font-weight: 600; }
+.pied__slogan { font-size: 16px; color: var(--texte-2); max-width: 280px; }
+.pied__nom { font-family: var(--titres); color: var(--vert); font-size: 1.1em; }
+.pied__titre { font-family: var(--texte); font-size: 13px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--encre); margin-bottom: 12px; }
+.pied__colonne ul { display: flex; flex-direction: column; gap: 8px; }
+.pied__colonne a { font-size: 15px; color: var(--texte-2); text-decoration: none; overflow-wrap: anywhere; }
+.pied__colonne a:hover { color: var(--vert); text-decoration: underline; }
+.pied__bas { display: flex; gap: 16px 40px; justify-content: space-between; align-items: flex-start; border-top: 1px solid rgba(23, 33, 28, .12); padding-block: 20px 32px; font-size: 13px; color: var(--texte-2); }
+.pied__bas p { max-width: 760px; }
+.pied__bas a { color: var(--vert); font-weight: 600; }
+.pied__droits { flex: none; }
 
 /* Page À propos */
 .apropos-entete { padding-block: 44px 28px; }
@@ -571,7 +578,9 @@ a { color: var(--vert); }
   .notion h2 { font-size: 22px; }
   .notion__texte { font-size: 16px; }
   .grille-ateliers--deux { grid-template-columns: 1fr; }
-  .pied__rangee { flex-direction: column; }
+  .pied__haut { grid-template-columns: 1fr 1fr; }
+  .pied__marque { grid-column: 1 / -1; }
+  .pied__bas { flex-direction: column; }
   .bientot { padding-block: 40px 56px; }
   .bientot__choix { grid-template-columns: 1fr; }
   .bientot__carte .bouton { align-self: stretch; }
