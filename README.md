@@ -13,5 +13,6 @@ Le site est fait en HTML et CSS tout simples (palette Pousse), publié avec GitH
 - `styles.css` : les couleurs, les polices et la mise en page
 - `menu.js` : le menu déroulant Thèmes et les boutons qui se déplient
 - `assets/` : le logo et les icônes
+- `polices/` : les polices Young Serif et Instrument Sans, hébergées sur le site (licence OFL), pour ne pas passer par Google Fonts
 
 Pour changer le menu ou le pied de page, il suffit de modifier le fichier dans `_includes/` : toutes les pages suivent.
