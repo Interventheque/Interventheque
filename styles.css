@@ -492,7 +492,7 @@ a { color: var(--vert); }
 .pied__colonne a { font-size: 15px; color: var(--texte-2); text-decoration: none; overflow-wrap: anywhere; }
 .pied__colonne a:hover { color: var(--vert); text-decoration: underline; }
 .pied__bas { display: flex; gap: 16px 40px; justify-content: space-between; align-items: flex-start; border-top: 1px solid rgba(23, 33, 28, .12); padding-block: 20px 32px; font-size: 13px; color: var(--texte-2); }
-.pied__bas p { max-width: 760px; }
+.pied__bas p { max-width: 920px; }
 .pied__bas a { color: inherit; font-weight: 400; text-decoration: underline; text-underline-offset: 2px; }
 .pied__droits { flex: none; }
 
