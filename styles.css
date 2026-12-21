@@ -670,3 +670,7 @@ a { color: var(--vert); }
 .accueil h1 { font-size: clamp(37px, 6.5vw, 58px); max-width: 940px; }
 /* Un peu d’air entre le haut crème et le contenu */
 .theme-corps, .apropos-corps, .atelier-animer { padding-top: 32px; }
+/* Un peu plus d’air au-dessus et en dessous du titre de l’accueil */
+.accueil { padding-block: 64px 52px; }
+.accueil h1 { margin-block: 8px; }
+@media (max-width: 640px) { .accueil { padding-block: 56px 48px; } }
