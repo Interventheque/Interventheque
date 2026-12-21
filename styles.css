@@ -675,3 +675,6 @@ a { color: var(--vert); }
 .accueil { padding-block: 64px 52px; }
 .accueil h1 { margin-block: 8px; }
 @media (max-width: 640px) { .accueil { padding-block: 56px 48px; } }
+/* Encadré « Pour l’adulte » dans une page de thème */
+.notion--adulte { background: var(--haut); border-color: rgba(27, 91, 62, .18); }
+.notion__surtitre { font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--vert); margin-bottom: 6px; }
