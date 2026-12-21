@@ -499,6 +499,7 @@ a { color: var(--vert); }
 .apropos-corps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; padding-bottom: 48px; }
 .apropos-corps section { background: var(--carte); border: 1px solid rgba(23, 33, 28, .08); border-radius: 16px; padding: 24px 26px; }
 .apropos-corps h2 { font-size: 24px; line-height: 1.2; margin-bottom: 10px; }
+.apropos-corps section p + p { margin-top: 10px; }
 .apropos-corps p { font-size: 16px; }
 .apropos-corps a { font-weight: 600; }
 
