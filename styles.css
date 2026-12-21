@@ -582,6 +582,7 @@ a { color: var(--vert); }
   .notion__texte { font-size: 16px; }
   .grille-ateliers--deux { grid-template-columns: 1fr; }
   .pied__haut { grid-template-columns: 1fr 1fr; }
+  .pied__colonne--themes { display: none; }
   .pied__marque { grid-column: 1 / -1; }
   .pied__slogan { font-size: 19px; }
   .pied__bas { flex-direction: column; }
