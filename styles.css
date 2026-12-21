@@ -480,9 +480,10 @@ a { color: var(--vert); }
 /* Pied de page */
 .pied { border-top: 1px solid rgba(23, 33, 28, .12); margin-top: 8px; }
 .pied__haut { display: grid; grid-template-columns: minmax(0, 1.4fr) repeat(3, minmax(0, 1fr)); gap: 32px; padding-block: 40px 32px; }
-.pied__slogan { font-family: var(--titres); font-size: 26px; line-height: 1.35; color: var(--encre); max-width: 360px; }
-/* Le logo remplace le mot Interventhèque dans la phrase, en vert foncé. */
-.pied__logo-texte { display: inline-block; height: 1.3em; aspect-ratio: 1488 / 292; vertical-align: -0.42em; background: var(--vert);
+.pied__slogan { font-family: var(--titres); font-size: 23px; line-height: 1.35; color: var(--encre); max-width: 360px; }
+/* Le logo remplace le mot Interventhèque dans la phrase, en vert foncé.
+   Ses lettres font 200/292 de la hauteur de l’image : 1.46em les met à la taille du texte (34px dans la barre du haut). */
+.pied__logo-texte { display: inline-block; height: 1.46em; aspect-ratio: 1488 / 292; vertical-align: -0.47em; background: var(--vert);
   -webkit-mask: url(assets/interventheque-logo.svg) no-repeat center / contain; mask: url(assets/interventheque-logo.svg) no-repeat center / contain; }
 .pied__logo-texte:hover { background: var(--vert-fonce); }
 .pied__titre { font-family: var(--texte); font-size: 13px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--encre); margin-bottom: 12px; }
@@ -581,7 +582,7 @@ a { color: var(--vert); }
   .grille-ateliers--deux { grid-template-columns: 1fr; }
   .pied__haut { grid-template-columns: 1fr 1fr; }
   .pied__marque { grid-column: 1 / -1; }
-  .pied__slogan { font-size: 22px; }
+  .pied__slogan { font-size: 19px; }
   .pied__bas { flex-direction: column; }
   .bientot { padding-block: 40px 56px; }
   .bientot__choix { grid-template-columns: 1fr; }
