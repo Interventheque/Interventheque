@@ -152,7 +152,7 @@
     /* Ordinateur et iPad en paysage : le haut de l’image s’aligne sur le haut du titre ;
        la grande marge négative laisse le texte fixer la hauteur du vert */
     @media (min-width: 1000px) {
-      .accueil--d .accueil__contenu > .accueil__illustration { align-self: start; margin: 36px 0 -160px; }
+      .accueil--d .accueil__contenu > .accueil__illustration { align-self: start; margin: clamp(31px, calc(28px + .3vw), 32.5px) 0 -160px; }
       .accueil__illustration img { display: block; width: min(545px, 42vw); margin-inline: auto; }
       .themes-rapides { margin-bottom: 28px; }
     }
