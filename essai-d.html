@@ -15,7 +15,7 @@
   <link rel="icon" href="assets/favicon-16.png" sizes="16x16" type="image/png">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 
-  <link rel="stylesheet" href="styles.css?v=59">
+  <link rel="stylesheet" href="styles.css?v=60">
   <style>
   /* Essai D : page de test, non liée dans le menu. Haut de page vert foncé. */
   :root { --creme: #F6F3EC; }
@@ -66,7 +66,9 @@
 
   /* Pied de page du même vert foncé que le haut de page; le mot Interventhèque en blanc pur pour ressortir */
   .pied { background: var(--vert-fonce); color: var(--creme); border-top: 0; margin-top: 0; }
-  .pied__slogan, .pied__titre { color: var(--creme); }
+  .pied__slogan { color: var(--creme); }
+  /* Titres de section du même crème atténué que le petit texte du bas */
+  .pied__titre { color: rgba(246, 243, 236, .62); }
   .pied__logo-texte { background: #FFFFFF; }
   .pied__logo-texte:hover { background: var(--accent); }
   .pied__colonne a { color: rgba(246, 243, 236, .75); }
@@ -94,7 +96,7 @@
     .nouveautes { padding-top: calc(var(--debord-illu) + 32px); }
     .bandeau { margin-bottom: 48px; }
     .pied__colonne { border-color: rgba(246, 243, 236, .16); }
-    .js .pied__titre, .pied__bouton { color: var(--creme); }
+    .js .pied__titre, .pied__bouton { color: rgba(246, 243, 236, .62); }
   }
   </style>
 </head>
