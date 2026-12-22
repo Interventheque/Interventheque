@@ -29,6 +29,8 @@
 .sous-theme + .sous-theme { margin-top: 56px; }
 .sous-theme__titre { font-size: 32px; line-height: 1.15; margin-bottom: 14px; }
 .sous-theme__texte { font-size: 17px; line-height: 1.6; max-width: 68ch; }
+.sous-theme__renvoi { font-size: 15px; margin-top: 8px; color: var(--texte-2); }
+.sous-theme__renvoi a { color: var(--vert); text-underline-offset: 3px; }
 .sous-theme__ateliers { font-family: var(--texte); font-size: 15px; font-weight: 600; margin: 34px 0 10px; }
 .sous-theme__bouton { display: none; }
 .bouton-depli--texte { border: 0; padding: 10px 0; margin-top: 4px; text-decoration: underline; text-underline-offset: 3px; }
