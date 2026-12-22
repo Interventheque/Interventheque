@@ -495,6 +495,7 @@ a { color: var(--vert); }
 .pied__bas p { max-width: 920px; }
 .pied__bas a { color: inherit; font-weight: 400; text-decoration: underline; text-underline-offset: 2px; }
 .pied__droits { flex: none; }
+.pied__saut { display: none; }
 /* Bouton d’une section du pied de page (créé par menu.js sur téléphone seulement) */
 .pied__bouton { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; min-height: 58px; padding: 0; background: none; border: 0; font-family: var(--texte); color: inherit; text-align: left; cursor: pointer; }
 .pied__chevron { flex: none; width: 18px; height: 18px; opacity: .7; transition: transform .2s ease; }
@@ -589,6 +590,8 @@ a { color: var(--vert); }
   .pied__haut { display: block; padding-block: 36px 0; }
   .pied__marque { margin-bottom: 28px; }
   .pied__slogan { font-size: 19px; }
+  /* « vos ateliers. » passe sur la deuxième ligne */
+  .pied__saut { display: inline; }
   .pied__colonne { border-top: 1px solid rgba(23, 33, 28, .12); }
   .pied__colonne:last-child { border-bottom: 1px solid rgba(23, 33, 28, .12); }
   .js .pied__titre { margin: 0; }
