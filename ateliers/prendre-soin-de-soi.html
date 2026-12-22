@@ -126,7 +126,7 @@ versions:
   <link rel="stylesheet" href="styles.css?v=64">
   <link rel="stylesheet" href="bientot.css?v=3">
   <link rel="stylesheet" href="theme.css?v=11">
-  <link rel="stylesheet" href="atelier.css?v=7">
+  <link rel="stylesheet" href="atelier.css?v=8">
   <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
@@ -146,7 +146,7 @@ versions:
         </nav>
         <div class="atelier-haut__grille">
           <div class="atelier-haut__texte">
-            <h1 id="titre-atelier">{{ page.titre }}</h1>
+{% include titre-atelier.html %}
 {% for v in page.versions %}
             <p class="theme-haut__texte" data-age="{{ v.id }}"{% unless forloop.first %} hidden{% endunless %}>{{ v.texte }}</p>
             <p class="atelier-haut__actions" data-age="{{ v.id }}"{% unless forloop.first %} hidden{% endunless %}><a class="bouton bouton--principal bouton--grand" href="ateliers/{{ v.pdf }}" target="_blank" rel="noopener">Ouvrir le PDF<span class="visuellement-cache"> ({{ v.age }} ans)</span></a>{% include bouton-courriel.html atelier=v id=v.id %}</p>

@@ -1,0 +1,7 @@
+{% comment %}
+  Titre d'une page d'atelier, sur 4 lignes au maximum : plus il est long, plus sa taille diminue.
+  --part : taille en % de la largeur de la colonne. Styles : .titre-long dans atelier.css.
+{% endcomment %}
+{% assign longueur = page.titre | replace: "&nbsp;", " " | size %}
+{% if longueur > 84 %}{% assign part = 7 %}{% elsif longueur > 64 %}{% assign part = 8.4 %}{% elsif longueur > 56 %}{% assign part = 10.3 %}{% elsif longueur > 40 %}{% assign part = 12 %}{% else %}{% assign part = 0 %}{% endif %}
+            <h1 id="titre-atelier"{% if part > 0 %} class="titre-long" style="--part: {{ part }}"{% endif %}>{{ page.titre }}</h1>

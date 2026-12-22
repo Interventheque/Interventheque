@@ -6,6 +6,13 @@
 .atelier-haut__texte { display: flex; flex-direction: column; }
 /* Haut des lettres du titre aligné avec le haut de l’aperçu */
 .atelier-haut__texte h1 { margin-top: calc(3.7px - .1734em); text-wrap: balance; }
+/* Titre long : 4 lignes au maximum. La taille suit la largeur de la colonne (--part, voir _includes/titre-atelier.html),
+   sans dépasser celle des titres courts ni passer sous 28 px. */
+@supports (width: 1cqi) {
+  .atelier-haut__texte { container-type: inline-size; }
+  .atelier-haut .titre-long { --plein: clamp(42px, 5vw, 64px); font-size: max(28px, min(var(--plein), var(--part) * 1cqi)); }
+  @media (max-width: 360px) { .atelier-haut .titre-long { --plein: 34px; } }
+}
 .atelier-haut__actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: auto; padding-top: 26px; }
 .atelier-haut .bouton--principal { background: var(--creme); color: var(--vert-fonce); }
 .atelier-haut .bouton--principal:hover { background: #fff; }
