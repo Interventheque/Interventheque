@@ -70,6 +70,8 @@
 
   /* Illustration de l’encadré de partage : au-dessus du texte sur téléphone, à droite sur écran plus large */
   .bandeau__illu { display: none; }
+  .bandeau__lien-illu { display: block; line-height: 0; transition: transform .2s; }
+  .bandeau__lien-illu:hover { transform: translateY(-3px); }
   @media (max-width: 640px) {
     .bandeau { align-items: center; text-align: center; }
     .bandeau__illu { display: block; height: 140px; width: auto; margin: 0 auto 4px; }
@@ -78,7 +80,8 @@
     .bandeau { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 48px; row-gap: 20px; align-items: center; padding: 40px 48px; }
     .bandeau__texte { grid-column: 1; grid-row: 1; }
     .bandeau .bouton { grid-column: 1; grid-row: 2; justify-self: start; }
-    .bandeau__illu { display: block; grid-column: 2; grid-row: 1 / span 2; height: clamp(160px, 18vw, 230px); width: auto; }
+    .bandeau__lien-illu { grid-column: 2; grid-row: 1 / span 2; }
+    .bandeau__illu { display: block; height: clamp(160px, 18vw, 230px); width: auto; }
     .bandeau h2 { font-size: 30px; }
   }
 
@@ -246,7 +249,7 @@
 
     <section class="conteneur" aria-labelledby="titre-partage">
       <div class="bandeau">
-        <img class="bandeau__illu" src="images/partage-illustration.webp?v=1" width="900" height="563" alt="">
+        <a class="bandeau__lien-illu" href="https://forms.gle/kcJ83u1S3pxpbQCv7" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img class="bandeau__illu" src="images/partage-illustration.webp?v=1" width="900" height="563" alt=""></a>
         <div class="bandeau__texte">
           <h2 id="titre-partage">Vous avez un atelier qui fonctionne&nbsp;?</h2>
           <p>Interventhèque mise sur l’entraide entre collègues. Partagez vos fiches ou vos idées, nous les rendrons accessibles gratuitement à toute la communauté.</p>
