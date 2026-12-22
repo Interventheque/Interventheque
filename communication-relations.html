@@ -8,7 +8,7 @@
   <title>Interventhèque&nbsp;: Communication et relations</title>
   <meta name="description" content="Les relations en mots simples : les cercles sociaux et l’amitié, le respect, l’intimidation, les habiletés sociales, la résolution de conflits, le consentement et les relations amoureuses saines.">
   <meta name="robots" content="noindex, nofollow">
-  <meta name="theme-color" content="#1B5B3E">
+  <meta name="theme-color" content="#134530">
 
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
@@ -16,6 +16,9 @@
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 
   <link rel="stylesheet" href="styles.css?v=61">
+  <link rel="stylesheet" href="bientot.css?v=3">
+  <link rel="stylesheet" href="theme.css?v=3">
+  <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
   <a class="lien-evitement" href="#contenu">Aller au contenu</a>
@@ -23,49 +26,45 @@
 {% include entete.html %}
 
   <main id="contenu">
-    <section class="theme-entete" aria-labelledby="titre-theme">
-      <div class="conteneur theme-entete__contenu">
-        <nav class="fil" aria-label="Fil d’Ariane">
-          <ol>
-            <li><a href="./">Accueil</a></li>
-            <li><span>Thèmes</span></li>
-            <li><span aria-current="page">Communication et relations</span></li>
-          </ol>
-        </nav>
-        <div class="theme-entete__grille">
-          <div class="theme-entete__intro">
-            <p class="surtitre">Thème</p>
-            <h1 id="titre-theme">Communication et relations</h1>
-            <p class="theme-entete__texte">La communication et les relations, c’est la façon dont on échange avec les autres et dont on crée et entretient des liens. Pour chaque sous-thème, vous trouverez une explication et des ateliers à utiliser avec vos jeunes.</p>
-          </div>
-          <img class="theme-entete__image" src="images/communication-illustration.webp?v=1" width="665" height="495" alt="Dessin à l’aquarelle de trois jeunes assis par terre qui discutent ensemble, détendus et souriants.">
+    <section class="theme-haut" aria-labelledby="titre-theme">
+      <div class="conteneur theme-haut__grille">
+        <div class="theme-haut__intro">
+          <nav class="fil" aria-label="Fil d’Ariane">
+            <ol>
+              <li><a href="./">Accueil</a></li>
+              <li><span>Thèmes</span></li>
+              <li><span aria-current="page">Communication et relations</span></li>
+            </ol>
+          </nav>
+          <h1 id="titre-theme">Communication et&nbsp;relations</h1>
+          <p class="theme-haut__texte">La communication et les relations, c’est la façon dont on échange avec les autres et dont on crée et entretient des liens. Pour chaque sous-thème, vous trouverez une explication et des ateliers à utiliser avec vos jeunes.</p>
         </div>
+        <img class="theme-haut__image theme-haut__image--ligne" src="images/communication-entete.svg?v=1" width="1312" height="713" alt="">
       </div>
     </section>
 
-    <div class="conteneur theme-corps theme-corps--colonne">
-      <nav class="sommaire-num" aria-labelledby="titre-sommaire">
-        <h2 id="titre-sommaire" class="sommaire-num__titre">Sous-thèmes</h2>
-        <ol>
-          <li><a href="#cercles-sociaux"><span class="sommaire-num__num" aria-hidden="true">01</span><span>Les cercles sociaux</span></a></li>
-          <li><a href="#respect"><span class="sommaire-num__num" aria-hidden="true">02</span><span>Le respect</span></a></li>
-          <li><a href="#intimidation"><span class="sommaire-num__num" aria-hidden="true">03</span><span>L’intimidation</span></a></li>
-          <li><a href="#habiletes-sociales"><span class="sommaire-num__num" aria-hidden="true">04</span><span>Les habiletés sociales</span></a></li>
-          <li><a href="#resolution-conflits"><span class="sommaire-num__num" aria-hidden="true">05</span><span>La résolution de conflits</span></a></li>
-          <li><a href="#consentement"><span class="sommaire-num__num" aria-hidden="true">06</span><span>Le consentement</span></a></li>
-          <li><a href="#relations-amoureuses"><span class="sommaire-num__num" aria-hidden="true">07</span><span>Les relations amoureuses</span></a></li>
-        </ol>
+    <!-- Un sous-thème à la fois : liste à gauche sur ordinateur, sections qui s’ouvrent sur téléphone (theme.js). -->
+    <div class="conteneur theme-choix">
+      <nav class="choix" aria-label="Sous-thèmes">
+        <ul>
+          <li><a href="#cercles-sociaux" aria-current="true">Les cercles sociaux</a></li>
+          <li><a href="#respect">Le respect</a></li>
+          <li><a href="#intimidation">L’intimidation</a></li>
+          <li><a href="#habiletes-sociales">Les habiletés sociales</a></li>
+          <li><a href="#resolution-conflits">La résolution de conflits</a></li>
+          <li><a href="#consentement">Le consentement</a></li>
+          <li><a href="#relations-amoureuses">Les relations amoureuses</a></li>
+        </ul>
       </nav>
 
-      <div class="notions">
-        <article class="notion" id="cercles-sociaux" aria-labelledby="titre-cercles-sociaux">
-          <h2 id="titre-cercles-sociaux">Les cercles sociaux</h2>
-          <p class="notion__texte">Les cercles sociaux, ce sont les personnes et les milieux qu’un jeune côtoie directement chaque jour&nbsp;: sa famille, les adultes qui prennent soin de lui, ses enseignant·es et ses ami·es<sup>1</sup>. L’amitié en est un cercle important. C’est une relation volontaire et assez durable entre deux personnes ou plus, où chacune se soucie des besoins de l’autre autant que des siens<sup>2</sup>. Les amitiés naissent souvent d’expériences partagées<sup>2</sup>.</p>
-          <div class="notion__actions">
-            <button class="bouton-depli" type="button" aria-expanded="false" aria-controls="suite-cercles-sociaux" data-ouvrir="Lire la suite" data-fermer="Réduire">Lire la suite</button>
-            <button class="bouton-depli" type="button" aria-expanded="false" aria-controls="ateliers-cercles-sociaux" data-ouvrir="Voir les ateliers" data-fermer="Masquer les ateliers">Voir les ateliers</button>
-          </div>
-          <div class="notion__contenu" id="suite-cercles-sociaux">
+      <div class="theme-choix__contenu">
+        <section class="sous-theme sous-theme--actif sous-theme--ouvert" id="cercles-sociaux" aria-labelledby="titre-cercles-sociaux">
+          <h2 class="sous-theme__titre" id="titre-cercles-sociaux"><span class="sous-theme__long">Les cercles sociaux</span></h2>
+          <div class="sous-theme__corps" id="corps-cercles-sociaux">
+            <p class="sous-theme__texte">Les cercles sociaux, ce sont les personnes et les milieux qu’un jeune côtoie directement chaque jour&nbsp;: sa famille, les adultes qui prennent soin de lui, ses enseignant·es et ses ami·es<sup>1</sup>. L’amitié en est un cercle important. C’est une relation volontaire et assez durable entre deux personnes ou plus, où chacune se soucie des besoins de l’autre autant que des siens<sup>2</sup>.</p>
+            <button class="bouton-depli bouton-depli--texte" type="button" aria-expanded="false" aria-controls="suite-cercles-sociaux" data-ouvrir="En savoir plus" data-fermer="Réduire">En savoir plus</button>
+            <div class="notion__contenu" id="suite-cercles-sociaux">
+            <p>Les amitiés naissent souvent d’expériences partagées<sup>2</sup>.</p>
             <h3>Pourquoi c’est pertinent pour les jeunes</h3>
             <p>Dans le modèle écologique de Bronfenbrenner, l’influence va dans les deux sens&nbsp;: les personnes de l’entourage influencent le jeune, et le tempérament, les habiletés et la santé du jeune influencent aussi la façon dont les adultes lui répondent<sup>1</sup>. Le développement est aussi soutenu quand ces milieux travaillent ensemble, par exemple quand la famille et l’école partagent des objectifs et restent en contact<sup>1</sup>.</p>
             <p>Parmi ces cercles, l’amitié peut protéger. Une étude a suivi pendant un an 393 élèves de 4e et 5e année<sup>3</sup>. L’intimidation subie était suivie d’une hausse des difficultés émotionnelles et de comportement, mais seulement chez les enfants qui n’avaient pas de meilleur ami réciproque, c’est-à-dire un ami qui les nomme aussi comme meilleur ami<sup>3</sup>. De plus, les enfants plus anxieux ou plus retirés étaient davantage victimes un an plus tard, mais ce lien était plus faible chez ceux qui avaient une amitié protectrice<sup>3</sup>.</p>
@@ -77,37 +76,31 @@
               <li value="2">American Psychological Association. (s.d.). Friendship. Dans APA dictionary of psychology. Consulté le 19 décembre 2026, à <a href="https://dictionary.apa.org/friendship">https://dictionary.apa.org/friendship</a></li>
               <li value="3">Hodges, E. V. E., Boivin, M., Vitaro, F. et Bukowski, W. M. (1999). The power of friendship: Protection against an escalating cycle of peer victimization. Developmental Psychology, 35(1), 94-101. <a href="https://doi.org/10.1037/0012-1649.35.1.94">https://doi.org/10.1037/0012-1649.35.1.94</a></li>
             </ol>
-          </div>
-          <div class="notion__ateliers" id="ateliers-cercles-sociaux">
-            <h3>Ateliers sur ce sous-thème</h3>
+            </div>
+            <h3 class="sous-theme__ateliers">Ateliers sur ce sous-thème</h3>
             <ul class="grille-ateliers grille-ateliers--deux">
               <li>
-                <article class="carte">
-                  <div class="carte__visuel"><span class="etiquette">Les cercles sociaux</span></div>
-                  <h4 class="carte__titre">[À venir]</h4>
+                <article class="carte carte--venir">
+                  <h4 class="carte__titre">Atelier à venir</h4>
                   <p class="carte__infos"><span><svg class="ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></svg><span class="visuellement-cache">Âge : </span>8 à 11 ans</span><span><svg class="ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><span class="visuellement-cache">Durée : </span>45 min</span></p>
-                  <a class="lien lien--souligne" href="bientot.html">Voir l'atelier<span class="visuellement-cache"> : atelier à venir, Les cercles sociaux</span></a>
                 </article>
               </li>
               <li>
-                <article class="carte">
-                  <div class="carte__visuel"><span class="etiquette">Les cercles sociaux</span></div>
-                  <h4 class="carte__titre">[À venir]</h4>
+                <article class="carte carte--venir">
+                  <h4 class="carte__titre">Atelier à venir</h4>
                   <p class="carte__infos"><span><svg class="ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></svg><span class="visuellement-cache">Âge : </span>12 à 14 ans</span><span><svg class="ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><span class="visuellement-cache">Durée : </span>40 min</span></p>
-                  <a class="lien lien--souligne" href="bientot.html">Voir l'atelier<span class="visuellement-cache"> : atelier à venir, Les cercles sociaux</span></a>
                 </article>
               </li>
             </ul>
           </div>
-        </article>
-        <article class="notion" id="respect" aria-labelledby="titre-respect">
-          <h2 id="titre-respect">Le respect</h2>
-          <p class="notion__texte">Le respect, c’est un sentiment de considération envers quelqu’un, qui porte à le traiter avec égards<sup>4</sup>. Il s’apprend au quotidien, dans la façon de s’écouter, de régler les désaccords et d’accepter les différences. À l’école, il est souvent travaillé dans des programmes d’apprentissage social et émotionnel, qui visent les habiletés sociales et émotionnelles des jeunes<sup>5</sup>.</p>
-          <div class="notion__actions">
-            <button class="bouton-depli" type="button" aria-expanded="false" aria-controls="suite-respect" data-ouvrir="Lire la suite" data-fermer="Réduire">Lire la suite</button>
-            <button class="bouton-depli" type="button" aria-expanded="false" aria-controls="ateliers-respect" data-ouvrir="Voir les ateliers" data-fermer="Masquer les ateliers">Voir les ateliers</button>
-          </div>
-          <div class="notion__contenu" id="suite-respect">
+        </section>
+
+        <section class="sous-theme" id="respect" aria-labelledby="titre-respect">
+          <h2 class="sous-theme__titre" id="titre-respect"><span class="sous-theme__long">Le respect</span></h2>
+          <div class="sous-theme__corps" id="corps-respect">
+            <p class="sous-theme__texte">Le respect, c’est un sentiment de considération envers quelqu’un, qui porte à le traiter avec égards<sup>4</sup>. Il s’apprend au quotidien, dans la façon de s’écouter, de régler les désaccords et d’accepter les différences. À l’école, il est souvent travaillé dans des programmes d’apprentissage social et émotionnel, qui visent les habiletés sociales et émotionnelles des jeunes<sup>5</sup>.</p>
+            <button class="bouton-depli bouton-depli--texte" type="button" aria-expanded="false" aria-controls="suite-respect" data-ouvrir="En savoir plus" data-fermer="Réduire">En savoir plus</button>
+            <div class="notion__contenu" id="suite-respect">
             <h3>Pourquoi c’est pertinent pour les jeunes</h3>
             <p>Une méta-analyse a réuni 213 programmes d’apprentissage social et émotionnel offerts à l’école, auprès de plus de 270&nbsp;000 élèves du primaire au secondaire<sup>5</sup>. Comparés aux autres, les élèves qui y avaient participé montraient de meilleures habiletés sociales et émotionnelles, de meilleures attitudes et de meilleurs comportements, ainsi que de meilleurs résultats scolaires<sup>5</sup>.</p>
             <h3>Comment la développer</h3>
@@ -117,37 +110,32 @@
               <li value="4">Larousse. (s.d.). Respect. Dans Dictionnaire de français. Consulté le 21 décembre 2026, à <a href="https://www.larousse.fr/dictionnaires/francais/respect">https://www.larousse.fr/dictionnaires/francais/respect</a></li>
               <li value="5">Durlak, J. A., Weissberg, R. P., Dymnicki, A. B., Taylor, R. D. et Schellinger, K. B. (2011). The impact of enhancing students’ social and emotional learning: A meta-analysis of school-based universal interventions. Child Development, 82(1), 405-432. <a href="https://doi.org/10.1111/j.1467-8624.2010.01564.x">https://doi.org/10.1111/j.1467-8624.2010.01564.x</a></li>
             </ol>
-          </div>
-          <div class="notion__ateliers" id="ateliers-respect">
-            <h3>Ateliers sur ce sous-thème</h3>
+            </div>
+            <h3 class="sous-theme__ateliers">Ateliers sur ce sous-thème</h3>
             <ul class="grille-ateliers grille-ateliers--deux">
               <li>
-                <article class="carte">
-                  <div class="carte__visuel"><span class="etiquette">Le respect</span></div>
-                  <h4 class="carte__titre">[À venir]</h4>
+                <article class="carte carte--venir">
+                  <h4 class="carte__titre">Atelier à venir</h4>
                   <p class="carte__infos"><span><svg class="ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></svg><span class="visuellement-cache">Âge : </span>8 à 11 ans</span><span><svg class="ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><span class="visuellement-cache">Durée : </span>50 min</span></p>
-                  <a class="lien lien--souligne" href="bientot.html">Voir l'atelier<span class="visuellement-cache"> : atelier à venir, Le respect</span></a>
                 </article>
               </li>
               <li>
-                <article class="carte">
-                  <div class="carte__visuel"><span class="etiquette">Le respect</span></div>
-                  <h4 class="carte__titre">[À venir]</h4>
+                <article class="carte carte--venir">
+                  <h4 class="carte__titre">Atelier à venir</h4>
                   <p class="carte__infos"><span><svg class="ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></svg><span class="visuellement-cache">Âge : </span>12 à 17 ans</span><span><svg class="ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><span class="visuellement-cache">Durée : </span>60 min</span></p>
-                  <a class="lien lien--souligne" href="bientot.html">Voir l'atelier<span class="visuellement-cache"> : atelier à venir, Le respect</span></a>
                 </article>
               </li>
             </ul>
           </div>
-        </article>
-        <article class="notion" id="intimidation" aria-labelledby="titre-intimidation">
-          <h2 id="titre-intimidation">L’intimidation</h2>
-          <p class="notion__texte">L’intimidation, ce sont des menaces, des gestes agressifs ou des paroles blessantes répétés envers une personne en situation de désavantage, par exemple plus jeune, plus petite ou plus faible<sup>6</sup>. Lorsque l’intimidation survient en ligne, on utilise plutôt le terme cyberintimidation<sup>6</sup>. Une méta-analyse de 2021 a réuni 85 études qui ont suivi des jeunes d’âge scolaire dans le temps, auprès de plus de 117 000 participant·es<sup>7</sup>. Être victime de ses pairs prédisait un peu plus de symptômes comme l’anxiété et la dépression plus tard, et ces symptômes prédisaient aussi un peu plus de victimisation plus tard&nbsp;: le lien va dans les deux sens<sup>7</sup>.</p>
-          <div class="notion__actions">
-            <button class="bouton-depli" type="button" aria-expanded="false" aria-controls="suite-intimidation" data-ouvrir="Lire la suite" data-fermer="Réduire">Lire la suite</button>
-            <button class="bouton-depli" type="button" aria-expanded="false" aria-controls="ateliers-intimidation" data-ouvrir="Voir les ateliers" data-fermer="Masquer les ateliers">Voir les ateliers</button>
-          </div>
-          <div class="notion__contenu" id="suite-intimidation">
+        </section>
+
+        <section class="sous-theme" id="intimidation" aria-labelledby="titre-intimidation">
+          <h2 class="sous-theme__titre" id="titre-intimidation"><span class="sous-theme__long">L’intimidation</span></h2>
+          <div class="sous-theme__corps" id="corps-intimidation">
+            <p class="sous-theme__texte">L’intimidation, ce sont des menaces, des gestes agressifs ou des paroles blessantes répétés envers une personne en situation de désavantage, par exemple plus jeune, plus petite ou plus faible<sup>6</sup>. Lorsque l’intimidation survient en ligne, on utilise plutôt le terme cyberintimidation<sup>6</sup>.</p>
+            <button class="bouton-depli bouton-depli--texte" type="button" aria-expanded="false" aria-controls="suite-intimidation" data-ouvrir="En savoir plus" data-fermer="Réduire">En savoir plus</button>
+            <div class="notion__contenu" id="suite-intimidation">
+            <p>Une méta-analyse de 2021 a réuni 85 études qui ont suivi des jeunes d’âge scolaire dans le temps, auprès de plus de 117 000 participant·es<sup>7</sup>. Être victime de ses pairs prédisait un peu plus de symptômes comme l’anxiété et la dépression plus tard, et ces symptômes prédisaient aussi un peu plus de victimisation plus tard&nbsp;: le lien va dans les deux sens<sup>7</sup>.</p>
             <h3>Pourquoi c’est pertinent pour les jeunes</h3>
             <p>Une méta-analyse de 100 évaluations conclut que les programmes contre l’intimidation à l’école réduisent les gestes d’intimidation et le fait d’en être victime, mais que les effets sont modestes<sup>8</sup>. Les résultats variaient beaucoup d’une étude à l’autre<sup>8</sup>.</p>
             <h3>Comment la développer</h3>
@@ -159,37 +147,31 @@
               <li value="8">Gaffney, H., Ttofi, M. M. et Farrington, D. P. (2021). Effectiveness of school-based programs to reduce bullying perpetration and victimization: An updated systematic review and meta-analysis. Campbell Systematic Reviews, 17(2), e1143. <a href="https://doi.org/10.1002/cl2.1143">https://doi.org/10.1002/cl2.1143</a></li>
               <li value="9">Gaffney, H., Ttofi, M. M. et Farrington, D. P. (2021). What works in anti-bullying programs? Analysis of effective intervention components. Journal of School Psychology, 85, 37-56. <a href="https://doi.org/10.1016/j.jsp.2020.12.002">https://doi.org/10.1016/j.jsp.2020.12.002</a></li>
             </ol>
-          </div>
-          <div class="notion__ateliers" id="ateliers-intimidation">
-            <h3>Ateliers sur ce sous-thème</h3>
+            </div>
+            <h3 class="sous-theme__ateliers">Ateliers sur ce sous-thème</h3>
             <ul class="grille-ateliers grille-ateliers--deux">
               <li>
-                <article class="carte">
-                  <div class="carte__visuel"><span class="etiquette">L’intimidation</span></div>
-                  <h4 class="carte__titre">[À venir]</h4>
+                <article class="carte carte--venir">
+                  <h4 class="carte__titre">Atelier à venir</h4>
                   <p class="carte__infos"><span><svg class="ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></svg><span class="visuellement-cache">Âge : </span>8 à 11 ans</span><span><svg class="ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><span class="visuellement-cache">Durée : </span>50 min</span></p>
-                  <a class="lien lien--souligne" href="bientot.html">Voir l'atelier<span class="visuellement-cache"> : atelier à venir, L’intimidation</span></a>
                 </article>
               </li>
               <li>
-                <article class="carte">
-                  <div class="carte__visuel"><span class="etiquette">L’intimidation</span></div>
-                  <h4 class="carte__titre">[À venir]</h4>
+                <article class="carte carte--venir">
+                  <h4 class="carte__titre">Atelier à venir</h4>
                   <p class="carte__infos"><span><svg class="ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></svg><span class="visuellement-cache">Âge : </span>12 à 17 ans</span><span><svg class="ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><span class="visuellement-cache">Durée : </span>60 min</span></p>
-                  <a class="lien lien--souligne" href="bientot.html">Voir l'atelier<span class="visuellement-cache"> : atelier à venir, L’intimidation</span></a>
                 </article>
               </li>
             </ul>
           </div>
-        </article>
-        <article class="notion" id="habiletes-sociales" aria-labelledby="titre-habiletes-sociales">
-          <h2 id="titre-habiletes-sociales">Les habiletés sociales</h2>
-          <p class="notion__texte">Les habiletés sociales sont des capacités apprises qui permettent d’agir de façon compétente et appropriée avec les autres, selon la situation<sup>10</sup>. Dans les cultures occidentales, on nomme le plus souvent l’affirmation de soi, la capacité à faire face aux difficultés, la communication, se faire des amis, résoudre des problèmes avec les autres et réguler ses pensées, ses émotions et ses comportements<sup>10</sup>.</p>
-          <div class="notion__actions">
-            <button class="bouton-depli" type="button" aria-expanded="false" aria-controls="suite-habiletes-sociales" data-ouvrir="Lire la suite" data-fermer="Réduire">Lire la suite</button>
-            <button class="bouton-depli" type="button" aria-expanded="false" aria-controls="ateliers-habiletes-sociales" data-ouvrir="Voir les ateliers" data-fermer="Masquer les ateliers">Voir les ateliers</button>
-          </div>
-          <div class="notion__contenu" id="suite-habiletes-sociales">
+        </section>
+
+        <section class="sous-theme" id="habiletes-sociales" aria-labelledby="titre-habiletes-sociales">
+          <h2 class="sous-theme__titre" id="titre-habiletes-sociales"><span class="sous-theme__long">Les habiletés sociales</span></h2>
+          <div class="sous-theme__corps" id="corps-habiletes-sociales">
+            <p class="sous-theme__texte">Les habiletés sociales sont des capacités apprises qui permettent d’agir de façon compétente et appropriée avec les autres, selon la situation<sup>10</sup>. Dans les cultures occidentales, on nomme le plus souvent l’affirmation de soi, la capacité à faire face aux difficultés, la communication, se faire des amis, résoudre des problèmes avec les autres et réguler ses pensées, ses émotions et ses comportements<sup>10</sup>.</p>
+            <button class="bouton-depli bouton-depli--texte" type="button" aria-expanded="false" aria-controls="suite-habiletes-sociales" data-ouvrir="En savoir plus" data-fermer="Réduire">En savoir plus</button>
+            <div class="notion__contenu" id="suite-habiletes-sociales">
             <h3>Pourquoi c’est pertinent pour les jeunes</h3>
             <p>Une méta-analyse de 213 programmes scolaires d’apprentissage social et émotionnel, de la maternelle à la fin du secondaire, a comparé les élèves qui y ont participé aux autres<sup>5</sup>. Les participant·es avaient de meilleures habiletés sociales et émotionnelles, de meilleurs comportements et de meilleurs résultats scolaires<sup>5</sup>. Une autre méta-analyse, de 82 programmes, a mesuré les résultats de 6 mois à 18 ans après le programme<sup>12</sup>. Les participant·es s’en sortaient mieux que les autres, peu importe leur origine, leur milieu socioéconomique ou le lieu de l’école<sup>12</sup>.</p>
             <h3>Comment la développer</h3>
@@ -200,74 +182,62 @@
               <li value="5">Durlak, J. A., Weissberg, R. P., Dymnicki, A. B., Taylor, R. D. et Schellinger, K. B. (2011). The impact of enhancing students’ social and emotional learning: A meta-analysis of school-based universal interventions. Child Development, 82(1), 405-432. <a href="https://doi.org/10.1111/j.1467-8624.2010.01564.x">https://doi.org/10.1111/j.1467-8624.2010.01564.x</a></li>
               <li value="12">Taylor, R. D., Oberle, E., Durlak, J. A. et Weissberg, R. P. (2017). Promoting positive youth development through school-based social and emotional learning interventions: A meta-analysis of follow-up effects. Child Development, 88(4), 1156-1171. <a href="https://doi.org/10.1111/cdev.12864">https://doi.org/10.1111/cdev.12864</a></li>
             </ol>
-          </div>
-          <div class="notion__ateliers" id="ateliers-habiletes-sociales">
-            <h3>Ateliers sur ce sous-thème</h3>
+            </div>
+            <h3 class="sous-theme__ateliers">Ateliers sur ce sous-thème</h3>
             <ul class="grille-ateliers grille-ateliers--deux">
               <li>
-                <article class="carte">
-                  <div class="carte__visuel"><span class="etiquette">Les habiletés sociales</span></div>
-                  <h4 class="carte__titre">[À venir]</h4>
+                <article class="carte carte--venir">
+                  <h4 class="carte__titre">Atelier à venir</h4>
                   <p class="carte__infos"><span><svg class="ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></svg><span class="visuellement-cache">Âge : </span>6 à 9 ans</span><span><svg class="ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><span class="visuellement-cache">Durée : </span>40 min</span></p>
-                  <a class="lien lien--souligne" href="bientot.html">Voir l'atelier<span class="visuellement-cache"> : atelier à venir, Les habiletés sociales</span></a>
                 </article>
               </li>
               <li>
-                <article class="carte">
-                  <div class="carte__visuel"><span class="etiquette">Les habiletés sociales</span></div>
-                  <h4 class="carte__titre">[À venir]</h4>
+                <article class="carte carte--venir">
+                  <h4 class="carte__titre">Atelier à venir</h4>
                   <p class="carte__infos"><span><svg class="ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></svg><span class="visuellement-cache">Âge : </span>10 à 13 ans</span><span><svg class="ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><span class="visuellement-cache">Durée : </span>45 min</span></p>
-                  <a class="lien lien--souligne" href="bientot.html">Voir l'atelier<span class="visuellement-cache"> : atelier à venir, Les habiletés sociales</span></a>
                 </article>
               </li>
             </ul>
           </div>
-        </article>
-        <article class="notion" id="resolution-conflits" aria-labelledby="titre-resolution-conflits">
-          <h2 id="titre-resolution-conflits">La résolution de conflits</h2>
-          <p class="notion__texte">La résolution de conflits vise à réduire les frictions entre des personnes ou des groupes, souvent par la conciliation et la négociation<sup>11</sup>.</p>
-          <div class="notion__actions">
-            <button class="bouton-depli" type="button" aria-expanded="false" aria-controls="suite-resolution-conflits" data-ouvrir="Lire la suite" data-fermer="Réduire">Lire la suite</button>
-            <button class="bouton-depli" type="button" aria-expanded="false" aria-controls="ateliers-resolution-conflits" data-ouvrir="Voir les ateliers" data-fermer="Masquer les ateliers">Voir les ateliers</button>
-          </div>
-          <div class="notion__contenu" id="suite-resolution-conflits">
+        </section>
+
+        <section class="sous-theme" id="resolution-conflits" aria-labelledby="titre-resolution-conflits">
+          <h2 class="sous-theme__titre" id="titre-resolution-conflits"><span class="sous-theme__long">La résolution de conflits</span></h2>
+          <div class="sous-theme__corps" id="corps-resolution-conflits">
+            <p class="sous-theme__texte">La résolution de conflits vise à réduire les frictions entre des personnes ou des groupes, souvent par la conciliation et la négociation<sup>11</sup>.</p>
+            <button class="bouton-depli bouton-depli--texte" type="button" aria-expanded="false" aria-controls="suite-resolution-conflits" data-ouvrir="En savoir plus" data-fermer="Réduire">En savoir plus</button>
+            <div class="notion__contenu" id="suite-resolution-conflits">
             <h3>Comment la développer</h3>
             <p>Pour les conflits, on peut enseigner une démarche simple&nbsp;: se calmer, nommer le problème, chercher plusieurs solutions et en choisir une ensemble.</p>
             <h3>Références</h3>
             <ol class="references">
               <li value="11">American Psychological Association. (s.d.). Conflict resolution. Dans APA dictionary of psychology. Consulté le 19 décembre 2026, à <a href="https://dictionary.apa.org/conflict-resolution">https://dictionary.apa.org/conflict-resolution</a></li>
             </ol>
-          </div>
-          <div class="notion__ateliers" id="ateliers-resolution-conflits">
-            <h3>Ateliers sur ce sous-thème</h3>
+            </div>
+            <h3 class="sous-theme__ateliers">Ateliers sur ce sous-thème</h3>
             <ul class="grille-ateliers grille-ateliers--deux">
               <li>
-                <article class="carte">
-                  <div class="carte__visuel"><span class="etiquette">La résolution de conflits</span></div>
-                  <h4 class="carte__titre">[À venir]</h4>
+                <article class="carte carte--venir">
+                  <h4 class="carte__titre">Atelier à venir</h4>
                   <p class="carte__infos"><span><svg class="ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></svg><span class="visuellement-cache">Âge : </span>6 à 9 ans</span><span><svg class="ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><span class="visuellement-cache">Durée : </span>40 min</span></p>
-                  <a class="lien lien--souligne" href="bientot.html">Voir l'atelier<span class="visuellement-cache"> : atelier à venir, La résolution de conflits</span></a>
                 </article>
               </li>
               <li>
-                <article class="carte">
-                  <div class="carte__visuel"><span class="etiquette">La résolution de conflits</span></div>
-                  <h4 class="carte__titre">[À venir]</h4>
+                <article class="carte carte--venir">
+                  <h4 class="carte__titre">Atelier à venir</h4>
                   <p class="carte__infos"><span><svg class="ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></svg><span class="visuellement-cache">Âge : </span>10 à 13 ans</span><span><svg class="ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><span class="visuellement-cache">Durée : </span>45 min</span></p>
-                  <a class="lien lien--souligne" href="bientot.html">Voir l'atelier<span class="visuellement-cache"> : atelier à venir, La résolution de conflits</span></a>
                 </article>
               </li>
             </ul>
           </div>
-        </article>
-        <article class="notion" id="consentement" aria-labelledby="titre-consentement">
-          <h2 id="titre-consentement">Le consentement et les limites corporelles</h2>
-          <p class="notion__texte">En matière de sexualité, le consentement est défini comme l’accord volontaire d’une personne, qu’elle peut retirer en tout temps<sup>13</sup>. Ce principe s’apprend dès l’enfance, au quotidien&nbsp;: demander avant de toucher ou d’emprunter, écouter la réponse, respecter un non et accepter qu’une personne change d’idée. Au Québec, la notion de consentement fait partie des contenus en éducation à la sexualité du secondaire<sup>14</sup>.</p>
-          <div class="notion__actions">
-            <button class="bouton-depli" type="button" aria-expanded="false" aria-controls="suite-consentement" data-ouvrir="Lire la suite" data-fermer="Réduire">Lire la suite</button>
-            <button class="bouton-depli" type="button" aria-expanded="false" aria-controls="ateliers-consentement" data-ouvrir="Voir les ateliers" data-fermer="Masquer les ateliers">Voir les ateliers</button>
-          </div>
-          <div class="notion__contenu" id="suite-consentement">
+        </section>
+
+        <section class="sous-theme" id="consentement" aria-labelledby="titre-consentement">
+          <h2 class="sous-theme__titre" id="titre-consentement"><span class="sous-theme__long">Le consentement et les limites corporelles</span></h2>
+          <div class="sous-theme__corps" id="corps-consentement">
+            <p class="sous-theme__texte">En matière de sexualité, le consentement est défini comme l’accord volontaire d’une personne, qu’elle peut retirer en tout temps<sup>13</sup>. Ce principe s’apprend dès l’enfance, au quotidien&nbsp;: demander avant de toucher ou d’emprunter, écouter la réponse, respecter un non et accepter qu’une personne change d’idée. Au Québec, la notion de consentement fait partie des contenus en éducation à la sexualité du secondaire<sup>14</sup>.</p>
+            <button class="bouton-depli bouton-depli--texte" type="button" aria-expanded="false" aria-controls="suite-consentement" data-ouvrir="En savoir plus" data-fermer="Réduire">En savoir plus</button>
+            <div class="notion__contenu" id="suite-consentement">
             <h3>Pourquoi c’est pertinent pour les jeunes</h3>
             <p>Selon le ministère de l’Éducation, aborder le consentement avec les jeunes les aide à développer les habiletés nécessaires pour comprendre cette notion et ses subtilités<sup>14</sup>. Ces habiletés comprennent notamment savoir s’affirmer et ne pas insister auprès d’une personne qui ne consent pas<sup>14</sup>.</p>
             <h3>Comment la développer</h3>
@@ -277,37 +247,31 @@
               <li value="13">Ministère de l’Éducation et de l’Enseignement supérieur. (2017). Glossaire. Dans Stratégie d’intervention pour prévenir et contrer les violences à caractère sexuel en enseignement supérieur 2017-2022. Gouvernement du Québec. <a href="https://cdn-contenu.quebec.ca/cdn-contenu/adm/min/education/publications-adm/soutien-etablissements/Glossaire-Violence-caractere-sexuel.pdf">https://cdn-contenu.quebec.ca/cdn-contenu/adm/min/education/publications-adm/soutien-etablissements/Glossaire-Violence-caractere-sexuel.pdf</a></li>
               <li value="14">Ministère de l’Éducation et de l’Enseignement supérieur. (2018). Contenus en éducation à la sexualité. Gouvernement du Québec. <a href="https://cdn-contenu.quebec.ca/cdn-contenu/education/education-sexualite/education-sexualite-contenus_FR.pdf">https://cdn-contenu.quebec.ca/cdn-contenu/education/education-sexualite/education-sexualite-contenus_FR.pdf</a></li>
             </ol>
-          </div>
-          <div class="notion__ateliers" id="ateliers-consentement">
-            <h3>Ateliers sur ce sous-thème</h3>
+            </div>
+            <h3 class="sous-theme__ateliers">Ateliers sur ce sous-thème</h3>
             <ul class="grille-ateliers grille-ateliers--deux">
               <li>
-                <article class="carte">
-                  <div class="carte__visuel"><span class="etiquette">Le consentement</span></div>
-                  <h4 class="carte__titre">[À venir]</h4>
+                <article class="carte carte--venir">
+                  <h4 class="carte__titre">Atelier à venir</h4>
                   <p class="carte__infos"><span><svg class="ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></svg><span class="visuellement-cache">Âge : </span>6 à 9 ans</span><span><svg class="ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><span class="visuellement-cache">Durée : </span>30 min</span></p>
-                  <a class="lien lien--souligne" href="bientot.html">Voir l'atelier<span class="visuellement-cache"> : atelier à venir, Le consentement et les limites corporelles</span></a>
                 </article>
               </li>
               <li>
-                <article class="carte">
-                  <div class="carte__visuel"><span class="etiquette">Le consentement</span></div>
-                  <h4 class="carte__titre">[À venir]</h4>
+                <article class="carte carte--venir">
+                  <h4 class="carte__titre">Atelier à venir</h4>
                   <p class="carte__infos"><span><svg class="ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></svg><span class="visuellement-cache">Âge : </span>10 à 12 ans</span><span><svg class="ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><span class="visuellement-cache">Durée : </span>45 min</span></p>
-                  <a class="lien lien--souligne" href="bientot.html">Voir l'atelier<span class="visuellement-cache"> : atelier à venir, Le consentement et les limites corporelles</span></a>
                 </article>
               </li>
             </ul>
           </div>
-        </article>
-        <article class="notion" id="relations-amoureuses" aria-labelledby="titre-relations-amoureuses">
-          <h2 id="titre-relations-amoureuses">Les relations amoureuses saines</h2>
-          <p class="notion__texte">Une relation saine est une relation où les deux personnes se respectent, se sentent libres d’être elles-mêmes, communiquent facilement et se font confiance<sup>15</sup>. À l’adolescence, les relations amoureuses comblent des besoins de sécurité, d’épanouissement et de reconnaissance<sup>14</sup>.</p>
-          <div class="notion__actions">
-            <button class="bouton-depli" type="button" aria-expanded="false" aria-controls="suite-relations-amoureuses" data-ouvrir="Lire la suite" data-fermer="Réduire">Lire la suite</button>
-            <button class="bouton-depli" type="button" aria-expanded="false" aria-controls="ateliers-relations-amoureuses" data-ouvrir="Voir les ateliers" data-fermer="Masquer les ateliers">Voir les ateliers</button>
-          </div>
-          <div class="notion__contenu" id="suite-relations-amoureuses">
+        </section>
+
+        <section class="sous-theme" id="relations-amoureuses" aria-labelledby="titre-relations-amoureuses">
+          <h2 class="sous-theme__titre" id="titre-relations-amoureuses"><span class="sous-theme__long">Les relations amoureuses saines</span></h2>
+          <div class="sous-theme__corps" id="corps-relations-amoureuses">
+            <p class="sous-theme__texte">Une relation saine est une relation où les deux personnes se respectent, se sentent libres d’être elles-mêmes, communiquent facilement et se font confiance<sup>15</sup>. À l’adolescence, les relations amoureuses comblent des besoins de sécurité, d’épanouissement et de reconnaissance<sup>14</sup>.</p>
+            <button class="bouton-depli bouton-depli--texte" type="button" aria-expanded="false" aria-controls="suite-relations-amoureuses" data-ouvrir="En savoir plus" data-fermer="Réduire">En savoir plus</button>
+            <div class="notion__contenu" id="suite-relations-amoureuses">
             <h3>Pourquoi c’est pertinent pour les jeunes</h3>
             <p>Les premières relations amoureuses sont une occasion d’apprendre ce qu’est une relation saine. Au Québec, les contenus en éducation à la sexualité invitent les élèves du secondaire à réfléchir aux défis et aux bénéfices des relations amoureuses basées sur la réciprocité<sup>14</sup>.</p>
             <h3>Comment la développer</h3>
@@ -317,35 +281,31 @@
               <li value="14">Ministère de l’Éducation et de l’Enseignement supérieur. (2018). Contenus en éducation à la sexualité. Gouvernement du Québec. <a href="https://cdn-contenu.quebec.ca/cdn-contenu/education/education-sexualite/education-sexualite-contenus_FR.pdf">https://cdn-contenu.quebec.ca/cdn-contenu/education/education-sexualite/education-sexualite-contenus_FR.pdf</a></li>
               <li value="15">Gouvernement du Québec. (s.d.). Évaluer la relation. Québec.ca. Consulté le 21 décembre 2026, à <a href="https://www.quebec.ca/famille-et-soutien-aux-personnes/violences/evaluer-relation">https://www.quebec.ca/famille-et-soutien-aux-personnes/violences/evaluer-relation</a></li>
             </ol>
-          </div>
-          <div class="notion__ateliers" id="ateliers-relations-amoureuses">
-            <h3>Ateliers sur ce sous-thème</h3>
+            </div>
+            <h3 class="sous-theme__ateliers">Ateliers sur ce sous-thème</h3>
             <ul class="grille-ateliers grille-ateliers--deux">
               <li>
-                <article class="carte">
-                  <div class="carte__visuel"><span class="etiquette">Les relations amoureuses</span></div>
-                  <h4 class="carte__titre">[À venir]</h4>
+                <article class="carte carte--venir">
+                  <h4 class="carte__titre">Atelier à venir</h4>
                   <p class="carte__infos"><span><svg class="ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></svg><span class="visuellement-cache">Âge : </span>14 à 17 ans</span><span><svg class="ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><span class="visuellement-cache">Durée : </span>60 min</span></p>
-                  <a class="lien lien--souligne" href="bientot.html">Voir l'atelier<span class="visuellement-cache"> : atelier à venir, Les relations amoureuses saines</span></a>
                 </article>
               </li>
               <li>
-                <article class="carte">
-                  <div class="carte__visuel"><span class="etiquette">Les relations amoureuses</span></div>
-                  <h4 class="carte__titre">[À venir]</h4>
+                <article class="carte carte--venir">
+                  <h4 class="carte__titre">Atelier à venir</h4>
                   <p class="carte__infos"><span><svg class="ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></svg><span class="visuellement-cache">Âge : </span>12 à 14 ans</span><span><svg class="ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><span class="visuellement-cache">Durée : </span>50 min</span></p>
-                  <a class="lien lien--souligne" href="bientot.html">Voir l'atelier<span class="visuellement-cache"> : atelier à venir, Les relations amoureuses saines</span></a>
                 </article>
               </li>
             </ul>
           </div>
-        </article>
+        </section>
       </div>
     </div>
 
     <section class="conteneur" aria-labelledby="titre-partage">
       <div class="bandeau">
-        <div>
+        <a class="bandeau__lien-illu" href="https://forms.gle/kcJ83u1S3pxpbQCv7" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img class="bandeau__illu" src="images/partage-illustration.webp?v=1" width="900" height="563" alt=""></a>
+        <div class="bandeau__texte">
           <h2 id="titre-partage">Vous avez un atelier qui fonctionne&nbsp;?</h2>
           <p>Interventhèque mise sur l’entraide entre collègues. Partagez vos fiches ou vos idées, nous les rendrons accessibles gratuitement à toute la communauté.</p>
         </div>
@@ -354,8 +314,9 @@
     </section>
   </main>
 
-{% include pied.html %}
+{% include pied-plan.html %}
 
   <script src="menu.js?v=17"></script>
+  <script src="theme.js?v=1"></script>
 </body>
 </html>
