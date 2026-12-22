@@ -147,6 +147,11 @@
     .themes-rapides .puce { white-space: nowrap; }
     .themes-rapides ul { justify-content: flex-start; }
     .accueil--d .accueil__contenu > .accueil__illustration { grid-column: 2; grid-row: 1 / span 6; align-self: end; margin: 0 0 calc(-1 * var(--debord-illu)); }
+    /* Grand écran : le haut de l’image s’aligne sur le haut du titre */
+    @media (min-width: 1280px) {
+      .accueil--d .accueil__contenu > .accueil__illustration { align-self: start; margin-top: 28px; }
+      .themes-rapides { margin-bottom: 28px; }
+    }
     /* Moins de blanc sous le haut de page : le titre de section monte à côté du bas de l’image */
     .nouveautes { padding-top: calc(var(--debord-illu) - 24px); }
   }
