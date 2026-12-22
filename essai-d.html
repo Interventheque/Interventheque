@@ -68,6 +68,13 @@
   .bandeau .bouton--clair { background: var(--vert); color: #fff; }
   .bandeau .bouton--clair:hover { background: var(--vert-fonce); }
 
+  /* Illustration de l’encadré de partage : sur téléphone seulement pour l’instant */
+  .bandeau__illu { display: none; }
+  @media (max-width: 640px) {
+    .bandeau { align-items: center; text-align: center; }
+    .bandeau__illu { display: block; height: 140px; width: auto; margin: 0 auto 4px; }
+  }
+
   /* Pied de page du même vert foncé que le haut de page; le mot Interventhèque en blanc pur pour ressortir */
   .pied { background: var(--vert-fonce); color: var(--creme); border-top: 0; margin-top: 0; }
   .pied__slogan { color: var(--creme); }
@@ -233,7 +240,8 @@
 
     <section class="conteneur" aria-labelledby="titre-partage">
       <div class="bandeau">
-        <div>
+        <img class="bandeau__illu" src="images/partage-illustration.webp?v=1" width="900" height="563" alt="">
+        <div class="bandeau__texte">
           <h2 id="titre-partage">Vous avez un atelier qui fonctionne&nbsp;?</h2>
           <p>Interventhèque mise sur l’entraide entre collègues. Partagez vos fiches ou vos idées, nous les rendrons accessibles gratuitement à toute la communauté.</p>
         </div>
