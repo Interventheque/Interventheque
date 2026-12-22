@@ -1,0 +1,6 @@
+{% comment %}
+  Rubrique au bas de « L'atelier en bref », pour tout atelier d'une source externe.
+  titre, lien, auteur, date : l'œuvre originale ; licence, lien_licence : sa licence.
+  La dernière phrase est la même pour tous les ateliers externes.
+{% endcomment %}
+<div><dt>Crédits et licence</dt><dd>Extrait, sans modification, du <a class="lien lien--souligne" href="{{ include.lien }}" target="_blank" rel="noopener">{{ include.titre }}</a> ({{ include.auteur }}, {{ include.date }}), sous <a class="lien lien--souligne" href="{{ include.lien_licence }}" target="_blank" rel="noopener">{{ include.licence }}</a>. Le résumé de cette page est d’Interventhèque. L’auteur n’a pas participé à cette publication.</dd></div>
