@@ -1,41 +1,46 @@
 # Thèmes et sous-thèmes proposés sur la page Ateliers et dans la recherche.
 # id : nom du fichier de la page du thème, ou ancre du sous-thème dans cette page.
+# autres : fin du titre « Autres ateliers … » au bas des pages d’atelier.
 # mots : mots-clés de la recherche, jamais affichés (mais visibles dans le code : rien de privé).
 - id: emotions
+  autres: "sur les émotions"
   nom: "Émotions"
   sous_themes:
-    - { id: nommer, nom: "Nommer ses émotions", mots: "reconnaître, identifier, ressentir, vocabulaire, joie, tristesse, peur, sentiment" }
-    - { id: strategies, nom: "Les stratégies", mots: "régulation, gestion des émotions, gérer, se calmer, autorégulation, apaisement, coping, impulsivité, crise" }
-    - { id: colere, nom: "La colère", mots: "agressivité, frustration, rage, fâché, crise, violence, opposition" }
-    - { id: anxiete, nom: "L’anxiété", mots: "inquiétude, stress, peur, angoisse, panique, nervosité, anxieux, soucis" }
-    - { id: pleine-conscience, nom: "La pleine conscience", mots: "mindfulness, méditation, respiration, relaxation, moment présent, attention, calme" }
-    - { id: coregulation, nom: "Le rôle de l’adulte", mots: "corégulation, parent, famille, modèle, soutien, accompagner" }
+    - { id: nommer, nom: "Nommer ses émotions", autres: "pour nommer ses émotions", mots: "reconnaître, identifier, ressentir, vocabulaire, joie, tristesse, peur, sentiment" }
+    - { id: strategies, nom: "Les stratégies", autres: "sur les stratégies pour réguler ses émotions", mots: "régulation, gestion des émotions, gérer, se calmer, autorégulation, apaisement, coping, impulsivité, crise" }
+    - { id: colere, nom: "La colère", autres: "sur la colère", mots: "agressivité, frustration, rage, fâché, crise, violence, opposition" }
+    - { id: anxiete, nom: "L’anxiété", autres: "sur l’anxiété", mots: "inquiétude, stress, peur, angoisse, panique, nervosité, anxieux, soucis" }
+    - { id: pleine-conscience, nom: "La pleine conscience", autres: "sur la pleine conscience", mots: "mindfulness, méditation, respiration, relaxation, moment présent, attention, calme" }
+    - { id: coregulation, nom: "Le rôle de l’adulte", autres: "sur le rôle de l’adulte", mots: "corégulation, parent, famille, modèle, soutien, accompagner" }
 - id: connaissance-de-soi
+  autres: "sur la connaissance de soi"
   nom: "Connaissance de soi"
   sous_themes:
-    - { id: gouts-interets, nom: "Les goûts et les intérêts", mots: "passions, loisirs, préférences, motivation, activités" }
-    - { id: forces-defis, nom: "Les forces et les défis", mots: "qualités, défauts, limites, talents, difficultés, compétences" }
-    - { id: valeurs, nom: "Les valeurs", mots: "principes, importance, choix, priorités" }
-    - { id: identite, nom: "L’identité", mots: "qui suis-je, appartenance, étiquettes, rôles, culture, diversité" }
-    - { id: aspirations, nom: "Les aspirations", mots: "rêves, avenir, buts, objectifs, projets, métier, orientation" }
-    - { id: estime-de-soi, nom: "L’estime de soi", mots: "confiance en soi, valeur personnelle, regard des autres, fierté" }
-    - { id: image-corporelle, nom: "L’image corporelle", mots: "corps, apparence, poids, complexes, puberté, réseaux sociaux" }
-    - { id: autocompassion, nom: "L’autocompassion", mots: "bienveillance, autocritique, échec, erreur, perfectionnisme, gentillesse envers soi" }
+    - { id: gouts-interets, nom: "Les goûts et les intérêts", autres: "sur les goûts et les intérêts", mots: "passions, loisirs, préférences, motivation, activités" }
+    - { id: forces-defis, nom: "Les forces et les défis", autres: "sur les forces et les défis", mots: "qualités, défauts, limites, talents, difficultés, compétences" }
+    - { id: valeurs, nom: "Les valeurs", autres: "sur les valeurs", mots: "principes, importance, choix, priorités" }
+    - { id: identite, nom: "L’identité", autres: "sur l’identité", mots: "qui suis-je, appartenance, étiquettes, rôles, culture, diversité" }
+    - { id: aspirations, nom: "Les aspirations", autres: "sur les aspirations", mots: "rêves, avenir, buts, objectifs, projets, métier, orientation" }
+    - { id: estime-de-soi, nom: "L’estime de soi", autres: "sur l’estime de soi", mots: "confiance en soi, valeur personnelle, regard des autres, fierté" }
+    - { id: image-corporelle, nom: "L’image corporelle", autres: "sur l’image corporelle", mots: "corps, apparence, poids, complexes, puberté, réseaux sociaux" }
+    - { id: autocompassion, nom: "L’autocompassion", autres: "sur l’autocompassion", mots: "bienveillance, autocritique, échec, erreur, perfectionnisme, gentillesse envers soi" }
 - id: sante
+  autres: "sur la santé"
   nom: "Santé"
   sous_themes:
-    - { id: activite-physique, nom: "L’activité physique", mots: "bouger, sport, exercice, jeu actif, mouvement" }
-    - { id: sommeil, nom: "Le sommeil", mots: "dormir, fatigue, coucher, nuit, repos, routine, insomnie" }
-    - { id: alimentation, nom: "L’alimentation", mots: "manger, repas, nutrition, nourriture, collation, faim" }
-    - { id: hygiene, nom: "L’hygiène", mots: "propreté, se laver, douche, dents, mains, routine, puberté" }
-    - { id: ecrans, nom: "Les écrans", mots: "téléphone, cellulaire, jeux vidéo, réseaux sociaux, internet, temps d’écran, tablette" }
+    - { id: activite-physique, nom: "L’activité physique", autres: "sur l’activité physique", mots: "bouger, sport, exercice, jeu actif, mouvement" }
+    - { id: sommeil, nom: "Le sommeil", autres: "sur le sommeil", mots: "dormir, fatigue, coucher, nuit, repos, routine, insomnie" }
+    - { id: alimentation, nom: "L’alimentation", autres: "sur l’alimentation", mots: "manger, repas, nutrition, nourriture, collation, faim" }
+    - { id: hygiene, nom: "L’hygiène", autres: "sur l’hygiène", mots: "propreté, se laver, douche, dents, mains, routine, puberté" }
+    - { id: ecrans, nom: "Les écrans", autres: "sur les écrans", mots: "téléphone, cellulaire, jeux vidéo, réseaux sociaux, internet, temps d’écran, tablette" }
 - id: communication-relations
+  autres: "sur la communication et les relations"
   nom: "Communication et relations"
   sous_themes:
-    - { id: cercles-sociaux, nom: "Les cercles sociaux", mots: "amis, amitié, famille, proches, inconnus, entourage, réseau" }
-    - { id: respect, nom: "Le respect", mots: "politesse, égards, différences, tolérance, civisme, écoute" }
-    - { id: intimidation, nom: "L’intimidation", mots: "harcèlement, cyberintimidation, violence, rejet, témoin, victime, moqueries, bullying" }
-    - { id: habiletes-sociales, nom: "Les habiletés sociales", mots: "affirmation de soi, se faire des amis, conversation, empathie, écoute, coopération, TSA" }
-    - { id: resolution-conflits, nom: "La résolution de conflits", mots: "chicane, dispute, désaccord, médiation, négociation, compromis" }
-    - { id: consentement, nom: "Le consentement", mots: "limites, dire non, sexualité, toucher, intimité, bulle" }
-    - { id: relations-amoureuses, nom: "Les relations amoureuses", mots: "couple, amour, chum, blonde, rupture, jalousie, sexualité, violence amoureuse" }
+    - { id: cercles-sociaux, nom: "Les cercles sociaux", autres: "sur les cercles sociaux", mots: "amis, amitié, famille, proches, inconnus, entourage, réseau" }
+    - { id: respect, nom: "Le respect", autres: "sur le respect", mots: "politesse, égards, différences, tolérance, civisme, écoute" }
+    - { id: intimidation, nom: "L’intimidation", autres: "sur l’intimidation", mots: "harcèlement, cyberintimidation, violence, rejet, témoin, victime, moqueries, bullying" }
+    - { id: habiletes-sociales, nom: "Les habiletés sociales", autres: "sur les habiletés sociales", mots: "affirmation de soi, se faire des amis, conversation, empathie, écoute, coopération, TSA" }
+    - { id: resolution-conflits, nom: "La résolution de conflits", autres: "sur la résolution de conflits", mots: "chicane, dispute, désaccord, médiation, négociation, compromis" }
+    - { id: consentement, nom: "Le consentement", autres: "sur le consentement", mots: "limites, dire non, sexualité, toucher, intimité, bulle" }
+    - { id: relations-amoureuses, nom: "Les relations amoureuses", autres: "sur les relations amoureuses", mots: "couple, amour, chum, blonde, rupture, jalousie, sexualité, violence amoureuse" }

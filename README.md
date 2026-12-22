@@ -37,7 +37,7 @@ Pour changer le menu ou le pied de page, il suffit de modifier le fichier dans `
 3. Atelier offert à plusieurs âges : copier plutôt `prendre-soin-de-soi.html` et remplir `versions` (une entrée par tranche d'âge). `age` et `duree` donnent alors l'étendue complète, et la carte affiche le nombre de versions.
 
 L'accueil (« Ajoutés récemment »), la page du thème et la page « Ateliers et outils » se mettent à jour seuls à la publication.
-La section « Autres ateliers » au bas d'une page d'atelier reste écrite à la main.
+La section « Autres ateliers » au bas des pages d’atelier aussi (`{% include autres-ateliers.html %}`, à garder dans toute nouvelle page) : même sous-thème, sinon même thème. Le titre vient du champ `autres` de `_data/themes.yml`.
 
 Dans les menus Âge et Thème de la page « Ateliers et outils », un choix sans atelier reste gris.
 
