@@ -8,7 +8,7 @@
   <title>Interventhèque&nbsp;: Accueil</title>
   <meta name="description" content="Des ateliers prêts à animer, partagés entre intervenant·es. Des ressources clés en main pour les intervenant·es psychosociaux qui travaillent auprès des jeunes, partout au Québec.">
   <meta name="robots" content="noindex, nofollow">
-  <meta name="theme-color" content="#1B5B3E">
+  <meta name="theme-color" content="#134530">
 
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
@@ -16,6 +16,162 @@
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 
   <link rel="stylesheet" href="styles.css?v=61">
+  <style>
+  /* Page d’accueil (issue de l’essai D) : haut de page vert foncé. */
+  :root { --creme: #F6F3EC; }
+
+  /* En-tête : vert foncé à l’arrivée, blanc dès qu’on défile */
+  .entete { background: var(--vert-fonce); }
+  .entete--defile { background: #fff; }
+  .entete:not(.entete--defile) .entete__logo img { filter: brightness(0) invert(1); opacity: .95; }
+  .entete:not(.entete--defile) .menu-mobile { color: var(--creme); }
+  .entete:not(.entete--defile) .menu-mobile:hover { background: rgba(255, 255, 255, .1); }
+  @media (min-width: 641px) {
+    .entete:not(.entete--defile) .menu__liens > li > a,
+    .entete:not(.entete--defile) .menu__bouton { color: var(--creme); }
+    .entete:not(.entete--defile) .menu > .bouton--principal { background: var(--creme); color: var(--vert-fonce); }
+    .entete:not(.entete--defile) .menu > .bouton--principal:hover { background: #fff; }
+  }
+
+  /* Haut de page */
+  .accueil.accueil--d { background: var(--vert-fonce); color: var(--creme); padding-block: 56px 0; }
+  .accueil--d .surtitre { color: #A9CDB6; }
+  .accueil--d h1 { color: var(--creme); font-size: clamp(40px, 6.6vw, 66px); max-width: 980px; }
+  .accueil--d .accueil__texte { color: rgba(246, 243, 236, .82); }
+  .accueil--d .recherche__champ { border-color: transparent; }
+  .accueil--d .recherche__champ:focus-within { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(245, 190, 59, .35); }
+  .accueil--d .recherche .bouton--principal { background: var(--creme); color: var(--vert-fonce); }
+  .accueil--d .recherche .bouton--principal:hover { background: #fff; }
+
+  /* Boutons de thèmes sous la recherche */
+  .themes-rapides ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+  .puce { display: inline-flex; align-items: center; min-height: 38px; padding: 7px 15px; border-radius: 999px;
+    border: 1px solid rgba(246, 243, 236, .38); color: var(--creme); font-size: 15px; font-weight: 600; text-decoration: none;
+    transition: background-color .15s ease, color .15s ease; }
+  .puce:hover { background: var(--creme); color: var(--vert-fonce); border-color: var(--creme); }
+  /* Les bulles s’étirent pour que la rangée finisse au même endroit que la barre de recherche */
+  .themes-rapides { width: 100%; max-width: 680px; }
+  .themes-rapides li { flex: 1 1 auto; display: flex; }
+  .themes-rapides .puce { width: 100%; justify-content: center; }
+
+  /* Illustration : posée directement sur le vert, au bas du haut de page */
+  /* Le milieu du rond au sol (à 65 % de la hauteur de l’image) tombe sur la ligne entre le vert et le blanc cassé. */
+  :root { --larg-illu: 520px; --debord-illu: calc(var(--larg-illu) * .303); }
+  .accueil__illustration { width: var(--larg-illu); max-width: 100%; margin: 18px auto calc(-1 * var(--debord-illu)); position: relative; z-index: 1; }
+  .accueil__illustration img { width: 100%; height: auto; }
+  .accueil.accueil--d { padding-bottom: 0; }
+  .nouveautes { padding-top: calc(var(--debord-illu) + 40px); }
+
+  /* Bloc « Vous avez un atelier qui fonctionne ? » en crème, pour ne pas coller deux verts foncés */
+  .bandeau { background: var(--haut); color: var(--encre); border: 1px solid rgba(27, 91, 62, .16); margin-bottom: 64px; }
+  .bandeau p { color: var(--texte-2); opacity: 1; }
+  .bandeau .bouton--clair { background: var(--vert); color: #fff; }
+  .bandeau .bouton--clair:hover { background: var(--vert-fonce); }
+
+  /* Illustration de l’encadré de partage : au-dessus du texte sur téléphone, à droite sur écran plus large */
+  .bandeau__illu { display: none; }
+  @media (max-width: 640px) {
+    .bandeau { align-items: center; text-align: center; }
+    .bandeau__illu { display: block; height: 140px; width: auto; margin: 0 auto 4px; }
+  }
+  @media (min-width: 641px) {
+    .bandeau { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 48px; row-gap: 20px; align-items: center; padding: 40px 48px; }
+    .bandeau__texte { grid-column: 1; grid-row: 1; }
+    .bandeau .bouton { grid-column: 1; grid-row: 2; justify-self: start; }
+    .bandeau__illu { display: block; grid-column: 2; grid-row: 1 / span 2; height: clamp(160px, 18vw, 230px); width: auto; }
+    .bandeau h2 { font-size: 30px; }
+  }
+
+  /* Pied de page du même vert foncé que le haut de page; le mot Interventhèque en blanc pur pour ressortir */
+  .pied { background: var(--vert-fonce); color: var(--creme); border-top: 0; margin-top: 0; }
+  .pied__slogan { color: var(--creme); }
+  /* Titres de section du même crème atténué que le petit texte du bas */
+  .pied__titre { color: rgba(246, 243, 236, .62); }
+  /* Slogan en vert menthe, le mot Interventhèque en blanc pour ressortir */
+  .pied .pied__slogan { color: #A9CDB6; }
+  .pied__logo-texte { background: #FFFFFF; }
+  .pied__logo-texte:hover { background: var(--creme); }
+  .pied__colonne a { color: rgba(246, 243, 236, .75); }
+  .pied__colonne a:hover { color: var(--creme); }
+  .pied__bas { color: rgba(246, 243, 236, .62); border-top-color: rgba(246, 243, 236, .16); }
+
+  /* Grand écran : les 4 colonnes serrées à droite, le slogan sur 2 lignes,
+     et le © aligné sur la colonne Légal (même grille en haut et en bas) */
+  @media (min-width: 1000px) {
+    .pied .pied__haut, .pied .pied__bas { display: grid; grid-template-columns: minmax(0, 1fr) 200px 150px 110px 230px; column-gap: 40px; }
+    .pied__bas p:first-child { grid-column: 1 / 5; max-width: none; }
+    .pied__droits { grid-column: 5; }
+  }
+  /* Écran d’ordinateur plus étroit : le slogan n’a plus la place, il passe sur sa propre ligne au-dessus des 4 colonnes */
+  @media (min-width: 1000px) and (max-width: 1399px) {
+    .pied .pied__haut, .pied .pied__bas { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .pied__marque { grid-column: 1 / -1; margin-bottom: 8px; }
+    .pied__bas p:first-child { grid-column: 1 / 4; }
+    .pied__droits { grid-column: 4; }
+  }
+
+  /* Pied de page « plan du site » : le slogan et 4 colonnes sur ordinateur */
+  .pied__haut { grid-template-columns: minmax(0, 1.3fr) repeat(4, minmax(0, 1fr)); }
+  @media (min-width: 641px) and (max-width: 1000px) {
+    .pied__haut { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .pied__marque { grid-column: 1 / -1; }
+  }
+
+  /* Textes propres à l’ordinateur ou au téléphone */
+  .ordi-seul { display: none; }
+  @media (min-width: 1000px) {
+    .ordi-seul { display: inline; }
+    .mobile-seul { display: none; }
+  }
+
+  /* Ordinateur : texte à gauche, illustration à droite, à cheval sur la ligne entre le vert et le blanc cassé */
+  @media (min-width: 1000px) {
+    :root { --larg-illu: min(625px, 46vw); --debord-illu: calc(var(--larg-illu) * .22); }
+    .accueil.accueil--d { padding-top: 40px; }
+    .accueil--d .accueil__contenu { display: grid; grid-template-columns: minmax(0, 1fr) var(--larg-illu); column-gap: 40px; row-gap: 0;
+      align-items: start; justify-items: start; text-align: left; }
+    .accueil--d .accueil__contenu > * { grid-column: 1; }
+    .accueil--d .surtitre { display: none; }
+    /* Groupe 1 : le titre et sa phrase */
+    .accueil--d h1 { font-size: clamp(38px, 3.5vw, 50px); margin: 56px 0 16px; }
+    .accueil--d .accueil__texte { max-width: 560px; }
+    /* Groupe 2 : la recherche et les thèmes, bien séparés du premier */
+    .accueil--d .recherche { max-width: 560px; margin-top: 36px; position: relative; }
+    .accueil--d .recherche__champ { padding-right: 118px; }
+    .accueil--d .recherche .bouton { position: absolute; top: 6px; right: 6px; bottom: 6px; padding: 0 18px; font-size: 15px; border-radius: 9px; }
+    .themes-rapides { display: flex; flex-wrap: nowrap; align-items: center; gap: 8px; max-width: 560px; width: 100%; margin-top: 16px; margin-bottom: 64px; }
+    .themes-rapides ul { display: contents; }
+    .themes-rapides .puce { white-space: nowrap; }
+    .themes-rapides__titre { flex: none; font-size: 14px; font-weight: 600; color: rgba(246, 243, 236, .7); margin-right: 4px; }
+    .themes-rapides ul { justify-content: flex-start; }
+    .accueil--d .accueil__contenu > .accueil__illustration { grid-column: 2; grid-row: 1 / span 6; align-self: end; margin: 0 0 calc(-1 * var(--debord-illu)); }
+    /* Moins de blanc sous le haut de page : le titre de section monte à côté du bas de l’image */
+    .nouveautes { padding-top: calc(var(--debord-illu) - 24px); }
+  }
+
+  /* Petit ordinateur : bulles un peu plus compactes pour rester sur une ligne */
+  @media (min-width: 1000px) and (max-width: 1199px) {
+    .themes-rapides { gap: 6px; }
+    .themes-rapides .puce { font-size: 14px; padding: 6px 11px; }
+  }
+
+  /* Téléphone : titre plus compact, pour voir la recherche et les thèmes sans défiler */
+  @media (max-width: 640px) {
+    .accueil.accueil--d { padding-block: 32px 0; }
+    .accueil--d .accueil__contenu { gap: 14px; }
+    .accueil--d .surtitre { font-size: 12px; }
+    .accueil--d h1 { font-size: 31px; line-height: 1.12; margin-block: 2px; }
+    .accueil--d .accueil__texte { font-size: 16px; }
+    .themes-rapides ul { flex-wrap: nowrap; gap: 6px; }
+    .puce { font-size: 14px; min-height: 36px; padding: 6px 13px; white-space: nowrap; }
+    :root { --larg-illu: min(340px, calc(100vw - 48px)); }
+    .accueil__illustration { margin-top: 10px; }
+    .nouveautes { padding-top: calc(var(--debord-illu) + 32px); }
+    .bandeau { margin-bottom: 48px; }
+    .pied__colonne { border-color: rgba(246, 243, 236, .16); }
+    .js .pied__titre, .pied__bouton { color: rgba(246, 243, 236, .62); }
+  }
+  </style>
 </head>
 <body>
   <a class="lien-evitement" href="#contenu">Aller au contenu</a>
@@ -23,21 +179,34 @@
 {% include entete.html %}
 
   <main id="contenu">
-    <section class="accueil" aria-labelledby="titre-accueil">
+    <section class="accueil accueil--d" aria-labelledby="titre-accueil">
       <div class="conteneur accueil__contenu">
         <p class="surtitre">Ressources d'intervention jeunesse</p>
         <h1 id="titre-accueil">Des ateliers prêts à animer, partagés entre intervenant·es</h1>
-        <p class="accueil__texte">Trouvez gratuitement l’atelier qu’il vous faut ou partagez-en un avec la communauté.</p>
+        <p class="accueil__texte"><span class="mobile-seul">Trouvez gratuitement l’atelier qu’il vous faut ou partagez-en un avec la communauté.</span><span class="ordi-seul">Trouvez gratuitement un atelier d’intervention jeunesse, ou partagez le vôtre.</span></p>
 
         <!-- La recherche n’est pas encore en place : elle mène à la page « Bientôt ». -->
         <form class="recherche" role="search" action="bientot.html" method="get">
           <label class="visuellement-cache" for="champ-recherche">Chercher un atelier</label>
           <div class="recherche__champ">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 L21 21"/></svg>
-            <input id="champ-recherche" type="search" name="q" enterkeyhint="search" placeholder="Gestion des émotions, 12 à 14 ans, 45 minutes…" autocomplete="off">
+            <input id="champ-recherche" type="search" name="q" enterkeyhint="search" placeholder="Émotions, 12 à 14 ans…" autocomplete="off">
           </div>
           <button class="bouton bouton--principal bouton--grand" type="submit">Chercher</button>
         </form>
+
+        <nav class="themes-rapides" aria-label="Explorer par thème">
+          <span class="themes-rapides__titre ordi-seul" aria-hidden="true">Thèmes&nbsp;:</span>
+          <ul>
+            <li><a class="puce" href="emotions.html">Émotions</a></li>
+            <li><a class="puce" href="sante.html">Santé</a></li>
+            <li><a class="puce" href="communication-relations.html">Communication<span class="ordi-seul">&nbsp;et relations</span></a></li>
+          </ul>
+        </nav>
+
+        <div class="accueil__illustration">
+          <img src="images/accueil-illustration.webp?v=2" width="999" height="873" alt="">
+        </div>
       </div>
     </section>
 
@@ -79,7 +248,8 @@
 
     <section class="conteneur" aria-labelledby="titre-partage">
       <div class="bandeau">
-        <div>
+        <img class="bandeau__illu" src="images/partage-illustration.webp?v=1" width="900" height="563" alt="">
+        <div class="bandeau__texte">
           <h2 id="titre-partage">Vous avez un atelier qui fonctionne&nbsp;?</h2>
           <p>Interventhèque mise sur l’entraide entre collègues. Partagez vos fiches ou vos idées, nous les rendrons accessibles gratuitement à toute la communauté.</p>
         </div>
@@ -88,7 +258,7 @@
     </section>
   </main>
 
-{% include pied.html %}
+{% include pied-plan.html %}
 
   <script src="menu.js?v=17"></script>
 </body>
