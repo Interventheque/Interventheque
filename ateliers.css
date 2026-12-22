@@ -1,0 +1,69 @@
+/* Page Ateliers : recherche, filtres, grille et notions.
+   À charger après styles.css, bientot.css et theme.css. */
+[hidden] { display: none !important; }
+
+.liste-haut { padding-bottom: 48px; }
+.liste-haut .fil ol { margin-bottom: 22px; }
+.liste-haut .recherche { max-width: 640px; margin-top: 24px; }
+.liste-haut .recherche__champ { border-color: transparent; }
+.liste-haut .recherche__champ:focus-within { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(245, 190, 59, .35); }
+
+.liste { padding-block: 40px 72px; }
+
+/* Filtres */
+.filtres { display: grid; gap: 14px; margin-bottom: 36px; }
+.filtres__rangee { display: grid; grid-template-columns: 64px minmax(0, 1fr); align-items: center; }
+.filtres__nom { font-size: 15px; font-weight: 600; color: var(--texte-2); }
+.filtres__choix { display: flex; flex-wrap: wrap; gap: 8px; }
+.filtres button { flex: none; min-height: 44px; padding: 0 17px; border-radius: 999px; font: 600 15px/1 var(--texte); cursor: pointer;
+  background: #fff; color: var(--encre); border: 1px solid rgba(23, 33, 28, .24); transition: background-color .15s ease; }
+.filtres button:hover { background: var(--doux); }
+.filtres button[aria-pressed="true"] { background: var(--vert-fonce); border-color: var(--vert-fonce); color: #fff; }
+/* Ne donnerait aucun atelier avec la recherche ou l’autre filtre en cours */
+.filtres button:disabled { background: transparent; color: rgba(74, 90, 81, .7); border-style: dashed; cursor: default; }
+
+/* Résultats */
+.liste__entete { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 20px; margin-bottom: 16px; }
+.liste__entete h2, .notions-liste h2 { font-size: 28px; line-height: 1.2; overflow-wrap: anywhere; }
+.liste__effacer { min-height: 44px; padding: 0; background: none; border: 0; font: 600 15px/1 var(--texte); color: var(--vert); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.liste__effacer:hover { color: var(--vert-fonce); }
+.liste__vide { font-size: 17px; max-width: 62ch; color: var(--texte-2); }
+.liste__vide a { font-weight: 600; }
+
+/* Notions : quatre colonnes, une par thème */
+.notions-liste { margin-top: 64px; }
+.notions-liste h2 { margin-bottom: 20px; }
+.notions-liste__themes { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; }
+.notions-liste h3 { font-size: 19px; line-height: 1.25; padding-bottom: 10px; border-bottom: 1px solid rgba(23, 33, 28, .16); }
+.notions-liste h3 a { color: var(--encre); text-decoration: none; }
+.notions-liste h3 a:hover { color: var(--vert); text-decoration: underline; text-underline-offset: 4px; }
+.notions-liste ul { padding-top: 6px; }
+.notions-liste li a { display: block; padding: 7px 0; font-size: 16px; text-decoration: none; }
+.notions-liste li a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+@media (max-width: 1000px) {
+  .notions-liste__themes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .liste__a-venir { display: none; }
+}
+@media (max-width: 760px) {
+  .liste-haut { padding-bottom: 32px; }
+  .liste-haut .fil ol { margin-bottom: 16px; }
+  .liste-haut .recherche { margin-top: 18px; }
+  .liste { padding-block: 26px 52px; }
+  .liste__entete h2, .notions-liste h2 { font-size: 24px; }
+  .liste__vide { font-size: 16px; }
+  /* Une ligne par filtre, qui défile de côté jusqu’au bord de l’écran */
+  .filtres { margin-bottom: 26px; }
+  .filtres__rangee { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+  .filtres__choix { flex-wrap: nowrap; overflow-x: auto; margin-inline: calc(-1 * var(--marge)); padding: 3px var(--marge); scrollbar-width: none; }
+  .filtres__choix::-webkit-scrollbar { display: none; }
+  .notions-liste { margin-top: 48px; }
+}
+@media (max-width: 560px) {
+  .notions-liste__themes { grid-template-columns: minmax(0, 1fr); gap: 26px; }
+  .notions-liste li a { padding: 10px 0; }
+  .js .notions-liste--courte .notions-liste__themes { gap: 0; }
+  .js .notions-liste--courte ul { display: none; }
+  .js .notions-liste--courte h3 { padding: 0; }
+  .js .notions-liste--courte h3 a { display: block; padding: 14px 0; }
+}

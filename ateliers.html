@@ -1,0 +1,137 @@
+---
+---
+{% assign ateliers = site.pages | where: "type_page", "atelier" | sort: "ajoute" | reverse %}
+<!doctype html>
+<html lang="fr-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Interventhèque&nbsp;: {{ site.nom_page_ateliers }}</title>
+  <meta name="description" content="Tous les ateliers d’Interventhèque, à chercher par mot, par âge ou par thème. Gratuits et prêts à animer auprès des jeunes.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#134530">
+
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="assets/favicon-16.png" sizes="16x16" type="image/png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+
+  <link rel="stylesheet" href="styles.css?v=64">
+  <link rel="stylesheet" href="bientot.css?v=3">
+  <link rel="stylesheet" href="theme.css?v=10">
+  <link rel="stylesheet" href="ateliers.css?v=1">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <a class="lien-evitement" href="#contenu">Aller au contenu</a>
+
+{% include entete.html %}
+
+  <main id="contenu">
+    <section class="theme-haut liste-haut" aria-labelledby="titre-page">
+      <div class="conteneur">
+        <nav class="fil" aria-label="Fil d’Ariane">
+          <ol>
+            <li><a href="./">Accueil</a></li>
+            <li><span aria-current="page">{{ site.nom_page_ateliers }}</span></li>
+          </ol>
+        </nav>
+        <h1 id="titre-page">{{ site.nom_page_ateliers }}</h1>
+        <p class="theme-haut__texte">Cherchez un mot, une situation ou un âge.</p>
+        <form class="recherche" role="search" action="ateliers.html" method="get">
+          <label class="visuellement-cache" for="champ-recherche">Chercher un atelier</label>
+          <div class="recherche__champ">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 L21 21"/></svg>
+            <input id="champ-recherche" type="search" enterkeyhint="search" placeholder="Fatigue, colère, 12 à 14 ans…" autocomplete="off">
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <div class="conteneur liste">
+      <div class="filtres" hidden>
+        <div class="filtres__rangee" role="group" aria-labelledby="filtre-age">
+          <span class="filtres__nom" id="filtre-age">Âge</span>
+          <div class="filtres__choix">
+            <button type="button" data-filtre="age" data-valeur="" aria-pressed="true">Tous</button>
+{% for a in site.data.ages %}
+            <button type="button" data-filtre="age" data-valeur="{{ a.id }}" aria-pressed="false">{{ a.nom | replace: " ", "&nbsp;" }}&nbsp;ans</button>
+{% endfor %}
+          </div>
+        </div>
+        <div class="filtres__rangee" role="group" aria-labelledby="filtre-theme">
+          <span class="filtres__nom" id="filtre-theme">Thème</span>
+          <div class="filtres__choix">
+            <button type="button" data-filtre="theme" data-valeur="" aria-pressed="true">Tous</button>
+{% for t in site.data.themes %}
+            <button type="button" data-filtre="theme" data-valeur="{{ t.id }}" aria-pressed="false">{{ t.nom }}</button>
+{% endfor %}
+          </div>
+        </div>
+      </div>
+
+      <section aria-labelledby="titre-resultats">
+        <div class="liste__entete">
+          <h2 id="titre-resultats" aria-live="polite">Tous les ateliers</h2>
+          <button class="liste__effacer" type="button" hidden>Tout effacer</button>
+        </div>
+        <ul class="grille-ateliers" id="liste-ateliers">
+{% for atelier in ateliers %}
+          <li>
+{% include carte-atelier.html atelier=atelier niveau="h3" etiquette=true %}
+          </li>
+{% endfor %}
+{% if ateliers.size < 3 %}{% assign manque = 3 | minus: ateliers.size %}{% for i in (1..manque) %}
+          <li class="liste__a-venir">
+            <article class="carte carte--venir">
+              <h3 class="carte__titre">Atelier à venir</h3>
+            </article>
+          </li>
+{% endfor %}{% endif %}
+        </ul>
+        <p class="liste__vide" hidden></p>
+      </section>
+
+      <section class="notions-liste notions-liste--courte" id="notions" aria-labelledby="titre-notions">
+        <h2 id="titre-notions">Explorer par thème</h2>
+        <div class="notions-liste__themes">
+{% for t in site.data.themes %}
+          <div class="notions-liste__theme">
+            <h3><a href="{{ t.id }}.html">{{ t.nom }}</a></h3>
+            <ul>
+{% for s in t.sous_themes %}
+              <li><a href="{{ t.id }}.html#{{ s.id }}">{{ s.nom }}</a></li>
+{% endfor %}
+            </ul>
+          </div>
+{% endfor %}
+        </div>
+      </section>
+    </div>
+
+    <section class="conteneur" aria-labelledby="titre-partage">
+      <div class="bandeau">
+        <a class="bandeau__lien-illu" href="https://forms.gle/kcJ83u1S3pxpbQCv7" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img class="bandeau__illu" src="images/partage-illustration.webp?v=1" width="900" height="563" alt=""></a>
+        <div class="bandeau__texte">
+          <h2 id="titre-partage">Vous avez un atelier qui fonctionne&nbsp;?</h2>
+          <p>Interventhèque mise sur l’entraide entre collègues. Partagez vos fiches ou vos idées, nous les rendrons accessibles gratuitement à toute la communauté.</p>
+        </div>
+        <a class="bouton bouton--clair" href="https://forms.gle/kcJ83u1S3pxpbQCv7" target="_blank" rel="noopener">Partager un atelier</a>
+      </div>
+    </section>
+  </main>
+
+{% include pied-plan.html %}
+
+  <!-- Fiches lues par la recherche, dans le même ordre que les cartes et les notions affichées. -->
+  <script type="application/json" id="fiches">
+{"ages": {{ site.data.ages | jsonify }},
+"ateliers": [{% for a in ateliers %}{% assign t = site.data.themes | where: "id", a.theme | first %}{% assign s = t.sous_themes | where: "id", a.sous_theme | first %}{% capture textes %}{{ a.texte }}{% for v in a.versions %} {{ v.texte }} {{ v.objectifs | join: " " }}{% endfor %}{% endcapture %}
+{"titre": {{ a.titre | jsonify }}, "theme": {{ a.theme | jsonify }}, "nomTheme": {{ t.nom | jsonify }}, "notion": {{ s.nom | jsonify }}, "age": {{ a.age | jsonify }}, "mots": {{ a.mots_cles | jsonify }}, "competence": {{ a.competence | jsonify }}, "texte": {{ textes | strip_html | jsonify }}, "versions": [{% for v in a.versions %}{"id": {{ v.id | jsonify }}, "age": {{ v.age | jsonify }}, "duree": {{ v.duree | jsonify }}, "apercu": {{ v.apercu | jsonify }}}{% unless forloop.last %}, {% endunless %}{% endfor %}]}{% unless forloop.last %},{% endunless %}{% endfor %}],
+"notions": [{% for t in site.data.themes %}{% for s in t.sous_themes %}
+{"titre": {{ s.nom | jsonify }}, "theme": {{ t.id | jsonify }}, "nomTheme": {{ t.nom | jsonify }}, "mots": {{ s.mots | jsonify }}}{% unless forloop.last and forloop.parentloop.last %},{% endunless %}{% endfor %}{% endfor %}]}
+  </script>
+  <script src="menu.js?v=17"></script>
+  <script src="recherche.js?v=1"></script>
+</body>
+</html>

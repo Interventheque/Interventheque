@@ -163,6 +163,9 @@ a { color: var(--vert); }
 }
 .menu__liens a:hover { color: var(--vert); text-decoration: underline; text-underline-offset: 4px; }
 
+/* Tablette en portrait : menu un peu plus serré, pour rester sur une ligne */
+@media (min-width: 641px) and (max-width: 860px) { .menu, .menu__liens { gap: 18px; } }
+
 /* Accueil */
 .accueil { padding-block: 52px 44px; }
 .accueil__contenu {
@@ -191,7 +194,7 @@ a { color: var(--vert); }
   color: var(--texte-2);
 }
 
-/* Recherche (visuelle seulement) */
+/* Recherche (accueil et page Ateliers, voir recherche.js) */
 .recherche {
   display: flex;
   gap: 10px;

@@ -1,0 +1,6 @@
+# Tranches d'âge du site (filtres de la page Ateliers)
+- { id: "6-a-8-ans", nom: "6 à 8", min: 6, max: 8 }
+- { id: "8-a-10-ans", nom: "8 à 10", min: 8, max: 10 }
+- { id: "10-a-12-ans", nom: "10 à 12", min: 10, max: 12 }
+- { id: "12-a-14-ans", nom: "12 à 14", min: 12, max: 14 }
+- { id: "14-a-17-ans", nom: "14 à 17", min: 14, max: 17 }

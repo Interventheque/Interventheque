@@ -1,0 +1,266 @@
+// Recherche et filtres des ateliers. Tout se passe dans le navigateur : rien n’est envoyé ni enregistré.
+// L’état est gardé après le # de l’adresse (ex. ateliers.html#q=colere&age=8-a-10-ans),
+// une partie que le navigateur ne transmet pas au serveur.
+(function () {
+  var formulaire = document.querySelector('.recherche');
+  var champ = document.getElementById('champ-recherche');
+  if (!formulaire || !champ) return;
+  var source = document.getElementById('fiches');
+
+  // Accueil : la barre de recherche mène à la page Ateliers.
+  if (!source) {
+    formulaire.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var q = champ.value.trim();
+      location.href = 'ateliers.html' + (q ? '#q=' + encodeURIComponent(q) : '');
+    });
+    return;
+  }
+
+  /* ---- Mots ---- */
+  var VIDES = ' a ai au aux avec ce ces comment d dans de des du elle en est et faire il j je l la le les leur leurs ma mes moi mon n ne nos notre on ou par pas pour qu que qui s sa se ses son sont sur t ta te tes toi ton tu un une vos votre atelier ateliers activite activites jeune jeunes ans ';
+
+  // Sans accents, majuscules ni ponctuation.
+  function simplifier(texte) {
+    return String(texte || '').toLowerCase().replace(/œ/g, 'oe').normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+      .replace(/[^a-z0-9]+/g, ' ').trim();
+  }
+  function decouper(texte) {
+    return simplifier(texte).split(' ').filter(function (m) { return m && VIDES.indexOf(' ' + m + ' ') < 0; })
+      .map(function (m) { return m.length > 3 ? m.replace(/[sx]$/, '') : m; });
+  }
+  // Nombre de lettres à changer, ajouter, retirer ou inverser pour passer d’un mot à l’autre.
+  function ecart(a, b) {
+    var d = [], i, j;
+    for (i = 0; i <= a.length; i++) { d[i] = [i]; }
+    for (j = 0; j <= b.length; j++) { d[0][j] = j; }
+    for (i = 1; i <= a.length; i++) for (j = 1; j <= b.length; j++) {
+      d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+      if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) d[i][j] = Math.min(d[i][j], d[i - 2][j - 2] + 1);
+    }
+    return d[a.length][b.length];
+  }
+  // 1 : même mot ; 0,7 : début du mot (« anxi ») ou mot de la même famille (« stressé » et « stress »).
+  function proche(cherche, mot) {
+    if (cherche === mot) return 1;
+    if (mot.indexOf(cherche) === 0) return .7;
+    if (mot.length > 4 && cherche.indexOf(mot) === 0 && cherche.length - mot.length < 4) return .7;
+    return 0;
+  }
+  function faute(cherche, mot) {
+    var permis = cherche.length > 7 ? 2 : cherche.length > 4 ? 1 : 0;
+    return permis && Math.abs(cherche.length - mot.length) <= permis && ecart(cherche, mot) <= permis ? .5 : 0;
+  }
+
+  // Ce qui reste de la recherche une fois l’âge retiré, sans virgule ni espace en trop.
+  function nettoyer(texte) { return texte.replace(/\s+/g, ' ').replace(/^[\s,]+|[\s,]+$/g, ''); }
+
+  /* ---- Fiches : un mot trouvé dans le titre compte plus que dans la description ---- */
+  var fiches = JSON.parse(source.textContent);
+  var POIDS = { titre: 10, mots: 6, notion: 4, nomTheme: 4, competence: 3, texte: 1 };
+  function preparer(fiche, li) {
+    fiche.li = li;
+    fiche.index = Object.keys(POIDS).map(function (cle) { return { poids: POIDS[cle], mots: decouper(fiche[cle]) }; });
+    return fiche;
+  }
+  var grille = document.getElementById('liste-ateliers');
+  var cartes = grille.querySelectorAll('li:not(.liste__a-venir)');
+  var aVenir = grille.querySelectorAll('.liste__a-venir');
+  var lignes = document.querySelectorAll('.notions-liste__theme li');
+  var ateliers = fiches.ateliers.map(function (f, i) { return preparer(f, cartes[i]); });
+  var notions = fiches.notions.map(function (f, i) { return preparer(f, lignes[i]); });
+  var tout = ateliers.concat(notions);
+
+  function pointsDuMot(fiche, mot, comparer) {
+    return fiche.index.reduce(function (max, partie) {
+      return partie.mots.reduce(function (m, x) { return Math.max(m, comparer(mot, x) * partie.poids); }, max);
+    }, 0);
+  }
+  // Donne à chaque fiche ses points et le nombre de mots trouvés.
+  function noter(mots) {
+    tout.forEach(function (f) { f.points = 0; f.trouves = 0; });
+    mots.forEach(function (mot) {
+      var notes = tout.map(function (f) { return pointsDuMot(f, mot, proche); });
+      // Une faute de frappe n’est supposée que si le mot n’existe nulle part.
+      if (!notes.some(Boolean)) notes = tout.map(function (f) { return pointsDuMot(f, mot, faute); });
+      notes.forEach(function (n, i) { if (n) { tout[i].points += n; tout[i].trouves++; } });
+    });
+    // Tous les mots, sinon ce qui s’en approche le plus (au moins la moitié des mots).
+    var max = tout.reduce(function (m, f) { return Math.max(m, f.trouves); }, 0);
+    var seuil = max * 2 >= mots.length ? Math.max(max, 1) : Infinity;
+    tout.forEach(function (f) { f.garde = !mots.length || f.trouves >= seuil; });
+  }
+
+  /* ---- Âges ---- */
+  function trancheDe(id) { return fiches.ages.filter(function (a) { return a.id === id; })[0]; }
+  function bornes(texte) { var n = String(texte).match(/\d+/g).map(Number); return { min: n[0], max: n[1] || n[0] }; }
+  function seCroisent(a, b) {
+    return a.min === a.max ? a.min >= b.min && a.min <= b.max : a.min < b.max && b.min < a.max;
+  }
+  // « 12 à 14 ans », « 13 ans », « 3e année », « sec 2 », « primaire », « ados »… écrits dans la recherche.
+  var AGES_ECRITS = [
+    [/(\d{1,2})\s*(?:ans?)?\s*(?:à|a|-|–|et|ou)\s*(\d{1,2})(?:\s*ans?)?(?![a-zà-ÿ\d])/i, function (m) { return { min: +m[1], max: +m[2] }; }],
+    [/(\d{1,2})\s*ans?(?![a-zà-ÿ])/i, function (m) { return { min: +m[1], max: +m[1] }; }],
+    [/([1-6])\s*(?:re|ère|ere|e|è|ème|eme)?\s*ann[ée]e(?:\s*du)?(?:\s*primaire)?/i, function (m) { var d = 6 + 2 * Math.floor((m[1] - 1) / 2); return { min: d, max: d + 2 }; }],
+    [/(?:secondaire|sec\.?)\s*([1-5])/i, function (m) { return m[1] < 3 ? { min: 12, max: 14 } : { min: 14, max: 17 }; }],
+    [/([1-5])\s*(?:re|e|è|ème|eme)?\s*secondaire/i, function (m) { return m[1] < 3 ? { min: 12, max: 14 } : { min: 14, max: 17 }; }],
+    [/(?:au\s+)?primaire/i, function () { return { min: 6, max: 12 }; }],
+    [/(?:au\s+)?secondaire|\bados?\b|adolescent(?:·?e)?s?/i, function () { return { min: 12, max: 17 }; }]
+  ];
+  function ageEcrit(texte) {
+    for (var i = 0; i < AGES_ECRITS.length; i++) {
+      var m = texte.match(AGES_ECRITS[i][0]);
+      if (m) return { bornes: AGES_ECRITS[i][1](m), reste: texte.replace(m[0], ' ') };
+    }
+    return { bornes: null, reste: texte };
+  }
+  function versions(fiche, age) {
+    return fiche.versions.filter(function (v) { return seCroisent(age, bornes(v.age)); });
+  }
+  function convient(fiche, age) {
+    if (!age) return true;
+    return fiche.versions.length ? versions(fiche, age).length > 0 : seCroisent(age, bornes(fiche.age));
+  }
+
+  /* ---- Carte : avec un âge choisi, un atelier à plusieurs versions montre et ouvre la bonne ---- */
+  ateliers.forEach(function (f) {
+    if (!f.versions.length) return;
+    var img = f.li.querySelector('.carte__apercu');
+    var infos = f.li.querySelectorAll('.carte__infos > span');
+    var liens = f.li.querySelectorAll('.carte__lien-image, .carte .lien');
+    var base = liens[0].getAttribute('href');
+    var depart = { src: img.getAttribute('src'), age: infos[0].lastChild.data, duree: infos[1].lastChild.data };
+    var insecable = function (t) { return t.replace(/ (ans|min)$/, '\u00a0$1'); };
+    f.montrer = function (v) {
+      var src = v ? 'images/ateliers/' + v.apercu : depart.src;
+      if (img.getAttribute('src') !== src) img.setAttribute('src', src);
+      infos[0].lastChild.data = v ? insecable(v.age + ' ans') : depart.age;
+      infos[1].lastChild.data = v ? insecable(v.duree) : depart.duree;
+      liens.forEach(function (a) { a.setAttribute('href', base + (v ? '#' + v.id : '')); });
+    };
+  });
+
+  /* ---- Affichage ---- */
+  var boutons = Array.prototype.slice.call(document.querySelectorAll('[data-filtre]'));
+  var titre = document.getElementById('titre-resultats');
+  var titreNotions = document.getElementById('titre-notions');
+  var vide = document.querySelector('.liste__vide');
+  var effacer = document.querySelector('.liste__effacer');
+  var etat = { age: '', theme: '' };
+
+  // Un filtre n’est offert que si au moins un atelier y répond ; une rangée, que s’il y a un vrai choix.
+  boutons.forEach(function (b) {
+    var v = b.dataset.valeur;
+    if (v) b.hidden = !ateliers.some(function (f) { return b.dataset.filtre === 'age' ? convient(f, trancheDe(v)) : f.theme === v; });
+  });
+  document.querySelectorAll('.filtres__rangee').forEach(function (r) {
+    r.hidden = r.querySelectorAll('button:not([hidden])').length < 3;
+  });
+  document.querySelector('.filtres').hidden = false;
+
+  function afficher() {
+    var ecrit = ageEcrit(champ.value);
+    var age = trancheDe(etat.age) || ecrit.bornes;
+    var mots = decouper(ecrit.reste);
+    noter(mots);
+
+    var visibles = ateliers.filter(function (f) { return f.garde && convient(f, age) && (!etat.theme || f.theme === etat.theme); });
+    ateliers.forEach(function (f) {
+      f.li.hidden = visibles.indexOf(f) < 0;
+      if (!f.montrer) return;
+      // Plusieurs versions possibles (« ados », « 12 ans ») : la carte garde l’étendue complète.
+      var v = age ? versions(f, age) : [];
+      f.montrer(v.length === 1 ? v[0] : null);
+    });
+    // Les plus pertinents d’abord ; à égalité, l’ordre de départ (les plus récents).
+    visibles.concat(ateliers.filter(function (f) { return f.li.hidden; }))
+      .sort(function (a, b) { return b.points - a.points || ateliers.indexOf(a) - ateliers.indexOf(b); })
+      .forEach(function (f) { grille.insertBefore(f.li, aVenir[0] || null); });
+
+    // Âge écrit dans la recherche : le bouton de la même tranche s’allume.
+    var allume = etat.age;
+    if (!allume && ecrit.bornes) {
+      var t = fiches.ages.filter(function (a) { return ecrit.bornes.min === a.min && ecrit.bornes.max === a.max; })[0];
+      allume = t ? t.id : null;
+    }
+    boutons.forEach(function (b) {
+      var v = b.dataset.valeur, parAge = b.dataset.filtre === 'age';
+      var choisi = v === (parAge ? allume : etat.theme);
+      b.setAttribute('aria-pressed', String(choisi));
+      b.disabled = !!v && !choisi && !ateliers.some(function (f) {
+        return f.garde && convient(f, parAge ? trancheDe(v) : age) && (parAge ? !etat.theme || f.theme === etat.theme : f.theme === v);
+      });
+    });
+
+    var actif = !!(champ.value.trim() || etat.age || etat.theme);
+    var n = visibles.length;
+    var cherche = nettoyer(ecrit.reste);
+    var pour = mots.length ? ' pour «\u00a0' + cherche + '\u00a0»' : '';
+    var titreNeuf = !actif ? 'Tous les ateliers' : (n ? n + (n > 1 ? ' ateliers' : ' atelier') : 'Aucun atelier') + pour;
+    if (titre.textContent !== titreNeuf) titre.textContent = titreNeuf;
+    effacer.hidden = !actif;
+    aVenir.forEach(function (li) { li.hidden = actif; });
+    grille.hidden = !n;
+
+    // Notions : toutes au départ, puis seulement celles qui répondent aux mots cherchés.
+    var nb = 0;
+    notions.forEach(function (f) {
+      f.li.hidden = !(f.garde && (!etat.theme || f.theme === etat.theme));
+      if (!f.li.hidden) nb++;
+    });
+    var secours = !nb; // rien nulle part : on propose les quatre thèmes
+    if (secours) notions.forEach(function (f) { f.li.hidden = false; });
+    document.querySelectorAll('.notions-liste__theme').forEach(function (d) { d.hidden = !d.querySelector('li:not([hidden])'); });
+    titreNotions.textContent = mots.length && !secours ? (nb > 1 ? 'Notions liées' : 'Notion liée') : 'Explorer par thème';
+    // Sur téléphone, seuls les quatre thèmes s’affichent tant qu’on ne cherche rien de précis.
+    document.getElementById('notions').classList.toggle('notions-liste--courte', secours || (!mots.length && !etat.theme));
+
+    vide.hidden = n > 0;
+    if (!n) {
+      vide.textContent = (!mots.length || secours ? 'Essayez un autre mot, ou explorez les thèmes ci-dessous.'
+        : (nb > 1 ? 'Des notions du site en parlent' : 'Une notion du site en parle') + ', juste en dessous.')
+        + ' Vous animez déjà un atelier sur ce sujet\u00a0? ';
+      var lien = document.createElement('a');
+      lien.href = 'https://forms.gle/kcJ83u1S3pxpbQCv7'; lien.target = '_blank'; lien.rel = 'noopener';
+      lien.textContent = 'Partagez-le';
+      vide.append(lien, '.');
+    }
+  }
+
+  /* ---- Adresse ---- */
+  function lire() {
+    var h = location.hash.slice(1);
+    if (h && !/^(q|age|theme)=/.test(h)) return false; // une ancre, comme « Aller au contenu »
+    var p = new URLSearchParams(h);
+    champ.value = p.get('q') || '';
+    var existe = function (filtre, v) { return boutons.some(function (b) { return !b.hidden && b.dataset.filtre === filtre && b.dataset.valeur === v; }) ? v : ''; };
+    etat.age = existe('age', p.get('age') || '');
+    etat.theme = existe('theme', p.get('theme') || '');
+    return true;
+  }
+  function ecrire() {
+    var p = new URLSearchParams();
+    if (champ.value.trim()) p.set('q', champ.value.trim());
+    if (etat.age) p.set('age', etat.age);
+    if (etat.theme) p.set('theme', etat.theme);
+    var h = p.toString();
+    history.replaceState(null, '', location.pathname + location.search + (h ? '#' + h : ''));
+  }
+  function changer() { ecrire(); afficher(); }
+
+  var delai;
+  champ.addEventListener('input', function () { clearTimeout(delai); delai = setTimeout(changer, 150); });
+  formulaire.addEventListener('submit', function (e) { e.preventDefault(); clearTimeout(delai); changer(); champ.blur(); });
+  boutons.forEach(function (b) {
+    b.addEventListener('click', function () {
+      // Le bouton d’âge remplace l’âge écrit dans la recherche.
+      if (b.dataset.filtre === 'age') champ.value = nettoyer(ageEcrit(champ.value).reste);
+      etat[b.dataset.filtre] = b.dataset.valeur;
+      changer();
+    });
+  });
+  effacer.addEventListener('click', function () { champ.value = ''; etat.age = etat.theme = ''; changer(); champ.focus(); });
+  window.addEventListener('hashchange', function () { if (lire()) afficher(); });
+  lire();
+  afficher();
+})();

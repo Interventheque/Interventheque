@@ -205,12 +205,13 @@
         <h1 id="titre-accueil">Des ateliers prêts à animer, partagés entre intervenant·es</h1>
         <p class="accueil__texte"><span class="mobile-seul">Trouvez gratuitement l’atelier qu’il vous faut ou partagez-en un avec la communauté.</span><span class="ordi-seul">Trouvez gratuitement un atelier d’intervention jeunesse, ou partagez le vôtre.</span></p>
 
-        <!-- La recherche n’est pas encore en place : elle mène à la page « Bientôt ». -->
-        <form class="recherche" role="search" action="bientot.html" method="get">
+        <!-- Les mots cherchés passent après le # de l’adresse (recherche.js) : ils ne sont envoyés à aucun serveur.
+             Le champ n’a pas de « name », pour que ce soit vrai aussi sans JavaScript. -->
+        <form class="recherche" role="search" action="ateliers.html" method="get">
           <label class="visuellement-cache" for="champ-recherche">Chercher un atelier</label>
           <div class="recherche__champ">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 L21 21"/></svg>
-            <input id="champ-recherche" type="search" name="q" enterkeyhint="search" placeholder="Émotions, 12 à 14 ans…" autocomplete="off">
+            <input id="champ-recherche" type="search" enterkeyhint="search" placeholder="Émotions, 12 à 14 ans…" autocomplete="off">
           </div>
           <button class="bouton bouton--principal bouton--grand" type="submit">Chercher</button>
         </form>
@@ -234,7 +235,7 @@
       <div class="conteneur">
         <div class="nouveautes__entete">
           <h2 id="titre-nouveautes">Ajoutés récemment</h2>
-          <a class="lien" href="bientot.html">Tous les ateliers</a>
+          <a class="lien" href="ateliers.html">Tous les ateliers</a>
         </div>
 
 {% include cartes-recentes.html %}
@@ -256,6 +257,7 @@
 {% include pied-plan.html %}
 
   <script src="menu.js?v=17"></script>
+  <script src="recherche.js?v=1"></script>
   <script>
   /* Ordinateur : la recherche et les bulles finissent au bout de la phrase d’accroche */
   (function () {

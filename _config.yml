@@ -2,3 +2,6 @@
 # Les pages HTML utilisent _includes/entete.html et _includes/pied.html.
 exclude:
   - README.md
+
+# Nom de la page Ateliers (menu, titre et onglet du navigateur) : le changer ici suffit.
+nom_page_ateliers: "Ateliers et outils"
