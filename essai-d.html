@@ -50,11 +50,9 @@
     transition: background-color .15s ease, color .15s ease; }
   .puce:hover { background: var(--creme); color: var(--vert-fonce); border-color: var(--creme); }
 
-  /* Illustration : une arche du même blanc cassé que la section en dessous qui chevauche le bas du haut de page */
-  .accueil__illustration { width: min(440px, 100%); margin: 14px auto -64px; padding: 20px 26px 0; background: var(--fond);
-    border-radius: 999px 999px 24px 24px; position: relative; z-index: 1; }
+  /* Illustration : posée directement sur le vert, au bas du haut de page */
+  .accueil__illustration { width: min(520px, 100%); margin: 18px auto 0; padding-bottom: 36px; }
   .accueil__illustration img { width: 100%; height: auto; }
-  .nouveautes { padding-top: 104px; }
 
   /* Bloc « Vous avez un atelier qui fonctionne ? » en crème, pour ne pas coller deux verts foncés */
   .bandeau { background: var(--haut); color: var(--encre); border: 1px solid rgba(27, 91, 62, .16); margin-bottom: 64px; }
@@ -87,8 +85,7 @@
     .accueil--d .accueil__texte { font-size: 16px; }
     .themes-rapides ul { flex-wrap: nowrap; gap: 6px; }
     .puce { font-size: 14px; min-height: 36px; padding: 6px 13px; white-space: nowrap; }
-    .accueil__illustration { width: min(300px, 86%); margin: 8px auto -48px; padding: 14px 18px 0; }
-    .nouveautes { padding-top: 80px; }
+    .accueil__illustration { width: min(340px, 92%); margin-top: 10px; padding-bottom: 28px; }
     .bandeau { margin-bottom: 48px; }
     .pied__colonne { border-color: rgba(246, 243, 236, .16); }
     .js .pied__titre, .pied__bouton { color: var(--creme); }
@@ -126,7 +123,7 @@
         </nav>
 
         <div class="accueil__illustration">
-          <img src="images/emotions-illustration.webp?v=1" width="657" height="475" alt="">
+          <img src="images/accueil-illustration.webp?v=1" width="999" height="873" alt="">
         </div>
       </div>
     </section>
