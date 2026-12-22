@@ -56,6 +56,21 @@
   .accueil__illustration img { width: 100%; height: auto; }
   .nouveautes { padding-top: 104px; }
 
+  /* Bloc « Vous avez un atelier qui fonctionne ? » en crème, pour ne pas coller deux verts foncés */
+  .bandeau { background: var(--haut); color: var(--encre); border: 1px solid rgba(27, 91, 62, .16); margin-bottom: 64px; }
+  .bandeau p { color: var(--texte-2); opacity: 1; }
+  .bandeau .bouton--clair { background: var(--vert); color: #fff; }
+  .bandeau .bouton--clair:hover { background: var(--vert-fonce); }
+
+  /* Pied de page du même vert foncé que le haut de page; le mot Interventhèque en jaune pour ressortir */
+  .pied { background: var(--vert-fonce); color: var(--creme); border-top: 0; margin-top: 0; }
+  .pied__slogan, .pied__titre { color: var(--creme); }
+  .pied__logo-texte { background: var(--accent); }
+  .pied__logo-texte:hover { background: #FFD46E; }
+  .pied__colonne a { color: rgba(246, 243, 236, .75); }
+  .pied__colonne a:hover { color: var(--creme); }
+  .pied__bas { color: rgba(246, 243, 236, .62); border-top-color: rgba(246, 243, 236, .16); }
+
   /* Pied de page « plan du site » : le slogan et 4 colonnes sur ordinateur */
   .pied__haut { grid-template-columns: minmax(0, 1.3fr) repeat(4, minmax(0, 1fr)); }
   @media (min-width: 641px) and (max-width: 1000px) {
@@ -74,6 +89,9 @@
     .puce { font-size: 14px; min-height: 36px; padding: 6px 13px; white-space: nowrap; }
     .accueil__illustration { width: min(300px, 86%); margin: 8px auto -48px; padding: 14px 18px 0; }
     .nouveautes { padding-top: 80px; }
+    .bandeau { margin-bottom: 48px; }
+    .pied__colonne { border-color: rgba(246, 243, 236, .16); }
+    .js .pied__titre, .pied__bouton { color: var(--creme); }
   }
   </style>
 </head>
