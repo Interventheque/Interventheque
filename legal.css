@@ -54,3 +54,11 @@
   .methode td::before { content: attr(data-titre); display: block; font-size: 13px; font-weight: 600; color: var(--texte-2); }
   .methode__exemple div { grid-template-columns: 1fr; gap: 2px; }
 }
+/* Notre méthode : la ligne entre les deux couleurs passe au milieu de l’ombre ovale (21,6 unités sous son centre sur 438 de large) */
+.legal-haut__image--methode { width: calc(var(--larg-image) * .86); margin-bottom: calc(var(--larg-image) * -.0424); }
+
+/* À propos : renvoi vers la démarche */
+.renvoi { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+.renvoi h3 { margin-bottom: 6px; }
+.page-legale .renvoi .bouton { color: #fff; flex: none; }
+@media (max-width: 640px) { .renvoi { flex-direction: column; align-items: flex-start; gap: 16px; } }
