@@ -1,0 +1,119 @@
+---
+# Fiche de l'atelier : remplit l'accueil et la page de thème
+type_page: atelier
+titre: "Renforcer l’attention à sa respiration"
+theme: emotions
+sous_theme: pleine-conscience
+age: "6 à 12"
+duree: "15 à 30 min"
+apercu: "attention-a-sa-respiration-apercu.webp?v=1"
+apercu_vertical: true
+ajoute: 2026-12-22
+type_ressource: atelier
+texte: "Allongés, les mains sur le ventre, les jeunes portent attention à leur respiration en imaginant un surfeur sur une vague, puis jouent à en changer le rythme."
+competence: "Porter attention à sa respiration."
+niveau: "1<sup>re</sup> à 6<sup>e</sup>&nbsp;année"
+groupe: "En groupe"
+materiel: "Un espace pour s’allonger confortablement. Une variante en position assise est décrite dans le PDF."
+pdf: "Renforcer-lattention-a-sa-respiration_6-12-ans_eduscol.pdf"
+auteur: "ministère de l’Éducation nationale (France), éduscol"
+licence: "Licence Ouverte&nbsp;2.0"
+# Mots-clés de la recherche : jamais affichés, mais visibles dans le code (rien de privé)
+mots_cles: "respirer, souffle, ventre, vague, surfeur, retour au calme, relaxation, concentration, agitation, détente, sensations, allongé"
+---
+<!doctype html>
+<html lang="fr-CA">
+<head>
+  <meta charset="utf-8">
+  <base href="../">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Interventhèque&nbsp;: Renforcer l’attention à sa respiration</title>
+  <meta name="description" content="Allongés, les mains sur le ventre, les jeunes portent attention à leur respiration en imaginant un surfeur sur une vague, puis jouent à en changer le rythme. 6 à 12 ans, 15 à 30 min.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#134530">
+
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="assets/favicon-16.png" sizes="16x16" type="image/png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+
+  <link rel="stylesheet" href="styles.css?v=64">
+  <link rel="stylesheet" href="bientot.css?v=3">
+  <link rel="stylesheet" href="theme.css?v=11">
+  <link rel="stylesheet" href="atelier.css?v=7">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <a class="lien-evitement" href="ateliers/attention-a-sa-respiration.html#contenu">Aller au contenu</a>
+
+{% include entete.html %}
+
+  <main id="contenu">
+    <section class="theme-haut atelier-haut" aria-labelledby="titre-atelier">
+      <div class="conteneur">
+        <nav class="fil" aria-label="Fil d’Ariane">
+          <ol>
+            <li><a href="./">Accueil</a></li>
+            <li><a href="emotions.html">Émotions</a></li>
+            <li><a href="emotions.html#pleine-conscience">La pleine conscience</a></li>
+          </ol>
+        </nav>
+        <div class="atelier-haut__grille">
+          <div class="atelier-haut__texte">
+            <h1 id="titre-atelier">Renforcer l’attention à sa respiration</h1>
+            <p class="theme-haut__texte">{{ page.texte }}</p>
+            <p class="atelier-haut__actions"><a class="bouton bouton--principal bouton--grand" href="ateliers/{{ page.pdf }}" target="_blank" rel="noopener">Ouvrir le PDF</a>{% include bouton-courriel.html atelier=page %}</p>
+          </div>
+          <a class="atelier-haut__apercu atelier-haut__apercu--vertical" href="ateliers/{{ page.pdf }}" target="_blank" rel="noopener">
+          <img src="images/ateliers/{{ page.apercu }}" width="1000" height="1414" alt="Aperçu de la première page de la fiche sur l’attention à sa respiration." loading="eager">
+        </a>
+        </div>
+        <div class="atelier-haut__bas">
+          <p class="atelier__signature"><span class="atelier__signature-texte"><span class="atelier__auteur">Par le ministère de l’Éducation nationale (France), éduscol</span><span class="atelier__revision">Ressource externe, publiée en février&nbsp;2024</span></span></p>
+          {% include infos-atelier.html age=page.age niveau=page.niveau groupe=page.groupe duree=page.duree %}
+        </div>
+      </div>
+    </section>
+
+    <div class="conteneur animer">
+      <section aria-labelledby="titre-bref">
+        <h2 id="titre-bref">L’atelier en bref</h2>
+        <dl class="animer__liste">
+          <div><dt>Compétence</dt><dd>{{ page.competence }}</dd></div>
+          <div><dt>Objectifs</dt><dd><ul><li>Décrire ce qui bouge dans son corps quand on respire.</li><li>Changer le rythme de sa respiration, puis revenir à une respiration naturelle.</li></ul></dd></div>
+          <div><dt>Évaluation</dt><dd>Bilan en groupe à la fin.</dd></div>
+          <div><dt>Matériel requis</dt><dd>{{ page.materiel }}</dd></div>
+          {% include credits-externe.html titre="Kit pédagogique pour les séances d’empathie à l’école, volume&nbsp;2" lien="https://eduscol.education.gouv.fr/sites/default/files/document/kit-pour-des-seances-d-empathie-destination-des-professeurs-vol-2-104676.pdf" auteur="éduscol" date="février&nbsp;2024" licence=page.licence lien_licence="https://www.data.gouv.fr/pages/legal/licences/etalab-2.0" %}
+        </dl>
+      </section>
+      <section aria-labelledby="titre-deroulement">
+        <h2 id="titre-deroulement">Déroulement</h2>
+        <ol class="animer__etapes">
+          <li>Rappeler ce qui a été fait précédemment et présenter l’objectif de l’activité.</li>
+          <li>Assis en groupe, demander aux jeunes&nbsp;: que se passe-t-il quand je respire&nbsp;? Quelles parties du corps bougent, et comment&nbsp;? Quels sont les rôles de la bouche et du nez&nbsp;?</li>
+          <li>Les jeunes s’allongent, posent leurs mains sur le ventre au niveau du nombril et ferment les yeux. Ils sentent leurs mains monter et redescendre, comme un surfeur sur une vague. S’assurer d’abord qu’ils savent ce qu’est un surfeur.</li>
+          <li>Dans la même position, jouer avec sa respiration&nbsp;: une toute petite vague (lente et douce), des vagues de plus en plus fortes (rapide et ample), puis de nouveau une petite vague. Revenir à une respiration naturelle et laisser le surfeur rejoindre la plage.</li>
+          <li>Faire le bilan&nbsp;: au besoin, mettre en commun les ressentis. Expliquer que porter attention à sa respiration aide à remarquer si on est calme ou agité, à réguler ses émotions et à se concentrer. Terminer par&nbsp;: «&nbsp;Qu’avez-vous appris aujourd’hui au travers de cette activité&nbsp;?&nbsp;»</li>
+        </ol>
+      </section>
+    </div>
+
+{% include autres-ateliers.html %}
+
+    <section class="conteneur" aria-labelledby="titre-partage">
+      <div class="bandeau">
+        <a class="bandeau__lien-illu" href="https://forms.gle/kcJ83u1S3pxpbQCv7" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img class="bandeau__illu" src="images/partage-idees.svg?v=1" width="900" height="857" alt=""></a>
+        <div class="bandeau__texte">
+          <h2 id="titre-partage">Vous avez un atelier qui fonctionne&nbsp;?</h2>
+          <p>Interventhèque mise sur l’entraide entre collègues. Partagez vos fiches ou vos idées, nous les rendrons accessibles gratuitement à toute la communauté.</p>
+        </div>
+        <a class="bouton bouton--clair" href="https://forms.gle/kcJ83u1S3pxpbQCv7" target="_blank" rel="noopener">Partager un atelier</a>
+      </div>
+    </section>
+  </main>
+
+{% include pied-plan.html %}
+
+  <script src="menu.js?v=17"></script>
+</body>
+</html>
