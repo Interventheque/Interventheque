@@ -1,0 +1,59 @@
+/* Pages d’atelier : à charger après styles.css, bientot.css et theme.css. */
+
+/* Haut vert : texte à gauche, première page de l’atelier à droite, à cheval sur la ligne du bas */
+.atelier-haut .theme-haut__grille { --larg-image: min(560px, 45vw); }
+.atelier-haut .theme-haut__intro { padding-bottom: 56px; }
+.atelier-haut .theme-haut__texte { max-width: 520px; }
+.atelier-haut .carte__infos { margin-top: 20px; font-size: 15px; color: var(--creme); }
+.atelier-haut .carte__infos .ico { color: #A9CDB6; }
+.atelier-haut__actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+.atelier-haut .bouton--principal { background: var(--creme); color: var(--vert-fonce); }
+.atelier-haut .bouton--principal:hover { background: #fff; }
+.atelier-haut .bouton--contour { color: var(--creme); box-shadow: inset 0 0 0 1.5px rgba(246, 243, 236, .7); }
+.atelier-haut .bouton--contour:hover { background: rgba(246, 243, 236, .12); }
+.atelier-haut .atelier__signature { margin-top: 30px; }
+.atelier-haut .atelier__avatar { width: 44px; height: 44px; border: 0; background: var(--creme); }
+.atelier-haut .atelier__revision { color: rgba(246, 243, 236, .7); }
+.atelier-haut__apercu { display: block; width: var(--larg-image); position: relative; z-index: 1; margin-bottom: -36px; border-radius: 12px; overflow: hidden; box-shadow: 0 10px 28px rgba(23, 33, 28, .22); transition: transform .2s; }
+.atelier-haut__apercu:hover { transform: translateY(-3px); }
+.atelier-haut__apercu img { width: 100%; height: auto; }
+
+/* Pour animer : titre à gauche, lignes à droite, sans carte */
+.animer { display: grid; grid-template-columns: 270px minmax(0, 1fr); column-gap: 64px; align-items: start; padding-block: 88px 72px; }
+.animer h2, .autres h2 { font-size: 32px; line-height: 1.15; }
+.animer h2 { white-space: nowrap; }
+.animer__liste { margin: 0; }
+.animer__liste > div { display: grid; grid-template-columns: 150px minmax(0, 1fr); column-gap: 24px; align-items: baseline; padding: 18px 0; border-bottom: 1px solid rgba(23, 33, 28, .14); }
+.animer__liste > div:first-child { padding-top: 4px; }
+.animer__liste dt { font-family: var(--titres); font-size: 21px; line-height: 1.3; color: var(--vert-fonce); }
+.animer__liste dd { margin: 0; font-size: 17px; line-height: 1.6; max-width: 62ch; }
+.animer .bouton-depli { margin-top: 12px; }
+.animer__etapes { list-style: none; margin: 8px 0 0; padding: 0; counter-reset: etape; }
+.animer__etapes[hidden] { display: none; }
+.animer__etapes li { counter-increment: etape; display: grid; grid-template-columns: 40px minmax(0, 1fr); align-items: baseline; padding: 10px 0; font-size: 17px; line-height: 1.6; max-width: 72ch; }
+.animer__etapes li::before { content: counter(etape); font-family: var(--titres); font-size: 24px; line-height: 1; color: var(--vert); }
+
+/* Autres ateliers du même sous-thème */
+.autres { padding-bottom: 64px; }
+
+@media (max-width: 1100px) {
+  .animer { grid-template-columns: 200px minmax(0, 1fr); column-gap: 40px; }
+  .animer__liste > div { grid-template-columns: 120px minmax(0, 1fr); }
+}
+@media (max-width: 860px) {
+  .animer { display: block; padding-block: 76px 52px; }
+  .animer h2 { margin-bottom: 20px; }
+}
+@media (max-width: 760px) {
+  .atelier-haut .theme-haut__grille { --larg-image: min(460px, calc(100vw - 40px)); }
+  .atelier-haut .theme-haut__intro { padding-bottom: 32px; }
+  .atelier-haut__apercu { justify-self: center; }
+}
+@media (max-width: 640px) {
+  .atelier-haut__actions .bouton { flex: 1 1 100%; }
+  .animer h2, .autres h2 { font-size: 27px; }
+  .animer__liste > div { display: block; padding: 16px 0; }
+  .animer__liste dt { font-size: 20px; margin-bottom: 4px; }
+  .animer__liste dd, .animer__etapes li { font-size: 16px; }
+  .autres { padding-bottom: 48px; }
+}
