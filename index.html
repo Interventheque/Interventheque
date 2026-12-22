@@ -122,6 +122,14 @@
   /* Cartes récentes : même hauteur de visuel, qu’il y ait un aperçu ou une vignette */
   .nouveautes .carte__visuel { height: auto; aspect-ratio: 16 / 9; }
 
+  /* Ordinateur et iPad en paysage : l’encadré de partage a la hauteur des cartes récentes
+     (--haut-carte est mesurée par le script au bas de la page) */
+  @media (min-width: 1000px) {
+    .bandeau { box-sizing: border-box; min-height: var(--haut-carte, 0px); padding-block: 24px; align-content: center; }
+    .bandeau__texte { align-self: end; }
+    .bandeau .bouton { align-self: start; }
+  }
+
   /* Textes propres à l’ordinateur ou au téléphone */
   .ordi-seul { display: none; }
   @media (min-width: 1000px) {
@@ -254,6 +262,17 @@
 
   <script src="menu.js?v=17"></script>
   <script src="recherche.js?v=1"></script>
+  <script>
+  /* L’encadré de partage suit la hauteur réelle d’une carte récente, même si un titre passe sur 2 lignes */
+  (function () {
+    var carte = document.querySelector('.nouveautes .carte');
+    var bandeau = document.querySelector('.bandeau');
+    if (!carte || !bandeau || !window.ResizeObserver) return;
+    new ResizeObserver(function () {
+      bandeau.style.setProperty('--haut-carte', carte.offsetHeight + 'px');
+    }).observe(carte);
+  })();
+  </script>
   <script>
   /* Ordinateur : la recherche et les bulles finissent au bout de la phrase d’accroche */
   (function () {
