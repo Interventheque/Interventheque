@@ -19,7 +19,7 @@
   <link rel="stylesheet" href="styles.css?v=61">
   <link rel="stylesheet" href="bientot.css?v=3">
   <link rel="stylesheet" href="theme.css?v=3">
-  <link rel="stylesheet" href="atelier.css?v=2">
+  <link rel="stylesheet" href="atelier.css?v=3">
   <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
@@ -54,24 +54,26 @@
       </div>
     </section>
 
-    <section class="conteneur animer" aria-labelledby="titre-animer">
-      <h2 id="titre-animer">Pour animer</h2>
-      <div>
+    <div class="conteneur animer">
+      <section aria-labelledby="titre-bref">
+        <h2 id="titre-bref">L’atelier en bref</h2>
         <dl class="animer__liste">
           <div><dt>Objectif</dt><dd>Nommer au moins quatre des six émotions de base et décrire un signe dans le corps pour chacune.</dd></div>
           <div><dt>Activité</dt><dd>Présentation commentée des diapositives, avec des questions et des mimes en groupe.</dd></div>
           <div><dt>Évaluation</dt><dd>Tour de table final&nbsp;: chaque jeune nomme une émotion et montre où il la sent dans son corps.</dd></div>
-          <div><dt>Matériel</dt><dd>Un écran pour projeter le PDF, ou les diapositives imprimées.</dd></div>
+          <div><dt>Matériel requis</dt><dd>Un écran pour projeter le PDF, ou les diapositives imprimées.</dd></div>
         </dl>
-        <button class="bouton-depli bouton-depli--texte" type="button" aria-expanded="false" aria-controls="etapes-atelier" data-ouvrir="Voir les étapes" data-fermer="Masquer les étapes">Voir les étapes</button>
-        <ol class="animer__etapes" id="etapes-atelier">
+      </section>
+      <section aria-labelledby="titre-deroulement">
+        <h2 id="titre-deroulement">Déroulement</h2>
+        <ol class="animer__etapes">
           <li>Présenter l’idée d’une météo intérieure, puis nommer les six émotions de base.</li>
           <li>Pour chaque émotion, lire la définition, puis inviter les jeunes à mimer le signe dans le corps avant de lire l’exemple.</li>
           <li>Lire les trois messages de la dernière diapositive. Rappeler qu’aucune émotion n’est bonne ou mauvaise.</li>
           <li>Faire un tour de table&nbsp;: chaque jeune nomme une émotion et montre où il la sent dans son corps. Un jeune peut passer son tour.</li>
         </ol>
-      </div>
-    </section>
+      </section>
+    </div>
 
     <section class="conteneur autres" aria-labelledby="titre-autres">
       <div class="nouveautes__entete">

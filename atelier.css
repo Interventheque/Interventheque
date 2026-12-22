@@ -22,31 +22,22 @@
 .atelier-haut .carte__infos { font-size: 15px; color: var(--creme); }
 .atelier-haut .carte__infos .ico { color: #A9CDB6; }
 
-/* Pour animer : titre à gauche, lignes à droite, sans carte */
-.animer { display: grid; grid-template-columns: 270px minmax(0, 1fr); column-gap: 64px; align-items: start; padding-block: 72px; }
+/* L’atelier en bref à gauche, le déroulement à droite */
+.animer { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 72px; align-items: start; padding-block: 72px; }
 .animer h2, .autres h2 { font-size: 32px; line-height: 1.15; }
-.animer h2 { white-space: nowrap; }
-.animer__liste { margin: 0; }
-.animer__liste > div { display: grid; grid-template-columns: 150px minmax(0, 1fr); column-gap: 24px; align-items: baseline; padding: 18px 0; border-bottom: 1px solid rgba(23, 33, 28, .14); }
-.animer__liste > div:first-child { padding-top: 4px; }
-.animer__liste dt { font-family: var(--titres); font-size: 21px; line-height: 1.3; color: var(--vert-fonce); }
-.animer__liste dd { margin: 0; font-size: 17px; line-height: 1.6; max-width: 62ch; }
-.animer .bouton-depli { margin-top: 12px; }
-.animer__etapes { list-style: none; margin: 8px 0 0; padding: 0; counter-reset: etape; }
-.animer__etapes[hidden] { display: none; }
-.animer__etapes li { counter-increment: etape; display: grid; grid-template-columns: 40px minmax(0, 1fr); align-items: baseline; padding: 10px 0; font-size: 17px; line-height: 1.6; max-width: 72ch; }
-.animer__etapes li::before { content: counter(etape); font-family: var(--titres); font-size: 24px; line-height: 1; color: var(--vert); }
+.animer h2 { margin-bottom: 24px; }
+.animer__liste { margin: 0; display: grid; gap: 20px; }
+.animer__liste dt { font-family: var(--titres); font-size: 21px; line-height: 1.3; color: var(--vert-fonce); margin-bottom: 2px; }
+.animer__liste dd { margin: 0; font-size: 17px; line-height: 1.6; }
+.animer__etapes { list-style: none; margin: 0; padding: 0; display: grid; gap: 24px; counter-reset: etape; }
+.animer__etapes li { counter-increment: etape; display: grid; grid-template-columns: 56px minmax(0, 1fr); align-items: baseline; font-size: 17px; line-height: 1.6; }
+.animer__etapes li::before { content: counter(etape); font-family: var(--titres); font-size: 36px; line-height: 1; color: var(--vert); }
 
 /* Autres ateliers du même sous-thème */
 .autres { padding-bottom: 64px; }
 
-@media (max-width: 1100px) {
-  .animer { grid-template-columns: 200px minmax(0, 1fr); column-gap: 40px; }
-  .animer__liste > div { grid-template-columns: 120px minmax(0, 1fr); }
-}
 @media (max-width: 860px) {
-  .animer { display: block; padding-block: 48px 52px; }
-  .animer h2 { margin-bottom: 20px; }
+  .animer { grid-template-columns: 1fr; row-gap: 44px; padding-block: 48px 52px; }
 }
 @media (max-width: 760px) {
   .atelier-haut__grille { grid-template-columns: 1fr; row-gap: 26px; }
@@ -57,8 +48,10 @@
 @media (max-width: 640px) {
   .atelier-haut__actions .bouton { flex: 1 1 100%; }
   .animer h2, .autres h2 { font-size: 27px; }
-  .animer__liste > div { display: block; padding: 16px 0; }
-  .animer__liste dt { font-size: 20px; margin-bottom: 4px; }
+  .animer h2 { margin-bottom: 18px; }
+  .animer__liste dt { font-size: 20px; }
+  .animer__etapes li { grid-template-columns: 46px minmax(0, 1fr); }
+  .animer__etapes li::before { font-size: 30px; }
   .animer__liste dd, .animer__etapes li { font-size: 16px; }
   .autres { padding-bottom: 48px; }
 }
