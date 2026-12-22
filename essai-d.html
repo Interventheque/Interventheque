@@ -87,6 +87,13 @@
     .pied__bas p:first-child { grid-column: 1 / 5; max-width: none; }
     .pied__droits { grid-column: 5; }
   }
+  /* Écran d’ordinateur plus étroit : le slogan n’a plus la place, il passe sur sa propre ligne au-dessus des 4 colonnes */
+  @media (min-width: 1000px) and (max-width: 1279px) {
+    .pied .pied__haut, .pied .pied__bas { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .pied__marque { grid-column: 1 / -1; margin-bottom: 8px; }
+    .pied__bas p:first-child { grid-column: 1 / 4; }
+    .pied__droits { grid-column: 4; }
+  }
 
   /* Pied de page « plan du site » : le slogan et 4 colonnes sur ordinateur */
   .pied__haut { grid-template-columns: minmax(0, 1.3fr) repeat(4, minmax(0, 1fr)); }
@@ -123,6 +130,8 @@
     .themes-rapides__titre { flex: none; font-size: 14px; font-weight: 600; color: rgba(246, 243, 236, .7); margin-right: 4px; }
     .themes-rapides ul { justify-content: flex-start; }
     .accueil--d .accueil__contenu > .accueil__illustration { grid-column: 2; grid-row: 1 / span 6; align-self: end; margin: 0 0 calc(-1 * var(--debord-illu)); }
+    /* Moins de blanc sous le haut de page : le titre de section monte à côté du bas de l’image */
+    .nouveautes { padding-top: calc(var(--debord-illu) - 24px); }
   }
 
   /* Petit ordinateur : bulles un peu plus compactes pour rester sur une ligne */
@@ -166,7 +175,7 @@
           <label class="visuellement-cache" for="champ-recherche">Chercher un atelier</label>
           <div class="recherche__champ">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 L21 21"/></svg>
-            <input id="champ-recherche" type="search" name="q" enterkeyhint="search" placeholder="Gestion des émotions, 12 à 14 ans, 45 minutes…" autocomplete="off">
+            <input id="champ-recherche" type="search" name="q" enterkeyhint="search" placeholder="Émotions, 12 à 14 ans…" autocomplete="off">
           </div>
           <button class="bouton bouton--principal bouton--grand" type="submit">Chercher</button>
         </form>
