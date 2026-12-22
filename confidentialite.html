@@ -8,7 +8,7 @@
   <title>Interventhèque&nbsp;: Politique de confidentialité</title>
   <meta name="description" content="Comment Interventhèque recueille et protège vos renseignements personnels.">
   <meta name="robots" content="noindex, nofollow">
-  <meta name="theme-color" content="#1B5B3E">
+  <meta name="theme-color" content="#134530">
 
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
@@ -16,7 +16,9 @@
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 
   <link rel="stylesheet" href="styles.css?v=61">
-  <link rel="stylesheet" href="legal.css?v=2">
+  <link rel="stylesheet" href="bientot.css?v=3">
+  <link rel="stylesheet" href="theme.css?v=3">
+  <link rel="stylesheet" href="legal.css?v=3">
 </head>
 <body>
   <a class="lien-evitement" href="#contenu">Aller au contenu</a>
@@ -24,12 +26,19 @@
 {% include entete.html %}
 
   <main id="contenu">
+    <section class="theme-haut legal-haut" aria-labelledby="titre-page">
+      <div class="conteneur theme-haut__grille">
+        <div class="theme-haut__intro">
+          <h1 id="titre-page">Politique de confidentialité</h1>
+          <p class="page-legale__date">Dernière mise à jour&nbsp;: 21 décembre 2026</p>
+          <p class="page-legale__intro">Interventhèque recueille le moins de renseignements personnels possible. Cette politique explique lesquels, pourquoi, où ils sont conservés et quels sont vos droits.</p>
+        </div>
+        <img class="theme-haut__image legal-haut__image--confidentialite" src="images/confidentialite-entete.svg?v=1" width="414" height="373" alt="">
+      </div>
+    </section>
+
     <article class="conteneur page-legale">
       <div class="page-legale__corps">
-        <h1>Politique de confidentialité</h1>
-        <p class="page-legale__date">Dernière mise à jour&nbsp;: 21 décembre 2026</p>
-        <p class="page-legale__intro">Interventhèque recueille le moins de renseignements personnels possible. Cette politique explique lesquels, pourquoi, où ils sont conservés et quels sont vos droits.</p>
-
         <h2>Personne responsable de la protection des renseignements personnels</h2>
         <p>La coordination d’Interventhèque veille à la protection de vos renseignements personnels et répond à vos questions à ce sujet. Pour la joindre, écrivez à <a href="mailto:interventheque@gmail.com">interventheque@gmail.com</a>.</p>
 
@@ -76,7 +85,7 @@
     </article>
   </main>
 
-{% include pied.html %}
+{% include pied-plan.html %}
 
   <script src="menu.js?v=17"></script>
 </body>

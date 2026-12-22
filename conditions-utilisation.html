@@ -8,7 +8,7 @@
   <title>Interventhèque&nbsp;: Conditions d’utilisation</title>
   <meta name="description" content="Les conditions d’utilisation des ateliers d’Interventhèque.">
   <meta name="robots" content="noindex, nofollow">
-  <meta name="theme-color" content="#1B5B3E">
+  <meta name="theme-color" content="#134530">
 
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
@@ -16,7 +16,9 @@
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 
   <link rel="stylesheet" href="styles.css?v=61">
-  <link rel="stylesheet" href="legal.css?v=2">
+  <link rel="stylesheet" href="bientot.css?v=3">
+  <link rel="stylesheet" href="theme.css?v=3">
+  <link rel="stylesheet" href="legal.css?v=3">
 </head>
 <body>
   <a class="lien-evitement" href="#contenu">Aller au contenu</a>
@@ -24,12 +26,19 @@
 {% include entete.html %}
 
   <main id="contenu">
+    <section class="theme-haut legal-haut" aria-labelledby="titre-page">
+      <div class="conteneur theme-haut__grille">
+        <div class="theme-haut__intro">
+          <h1 id="titre-page">Conditions d’utilisation</h1>
+          <p class="page-legale__date">Dernière mise à jour&nbsp;: 21 décembre 2026</p>
+          <p class="page-legale__intro">Interventhèque est un projet bénévole et à but non lucratif. Il offre gratuitement des ateliers et des ressources en français aux intervenant·es psychosociaux qui travaillent auprès des jeunes. En utilisant le site, vous acceptez les conditions ci-dessous.</p>
+        </div>
+        <img class="theme-haut__image legal-haut__image--conditions" src="images/conditions-entete.svg?v=1" width="440" height="397" alt="">
+      </div>
+    </section>
+
     <article class="conteneur page-legale">
       <div class="page-legale__corps">
-        <h1>Conditions d’utilisation</h1>
-        <p class="page-legale__date">Dernière mise à jour&nbsp;: 21 décembre 2026</p>
-        <p class="page-legale__intro">Interventhèque est un projet bénévole et à but non lucratif. Il offre gratuitement des ateliers et des ressources en français aux intervenant·es psychosociaux qui travaillent auprès des jeunes. En utilisant le site, vous acceptez les conditions ci-dessous.</p>
-
         <h2>À qui s’adresse le site</h2>
         <p>Le site s’adresse aux intervenant·es psychosociaux&nbsp;: psychoéducateur·rices, technicien·nes en éducation spécialisée, travailleur·euses sociaux et autres. Les ateliers sont conçus pour être animés par une personne qui a la formation professionnelle et le rôle pour le faire.</p>
 
@@ -85,7 +94,7 @@
     </article>
   </main>
 
-{% include pied.html %}
+{% include pied-plan.html %}
 
   <script src="menu.js?v=17"></script>
 </body>
