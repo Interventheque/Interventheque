@@ -48,10 +48,11 @@
 .animer__liste dd { margin: 0; font-size: 17px; line-height: 1.6; }
 .animer__liste ul { list-style: disc; padding-left: 20px; }
 .animer__etapes { list-style: none; margin: 0; padding: 0; display: grid; gap: 24px; counter-reset: etape; }
-/* Chiffre de la taille des sous-titres (dt), posé sur la première ligne du texte.
+/* Chiffre de la taille des sous-titres (dt), dont le haut arrive au haut des majuscules
+   de la première ligne (top : écart de hauteur entre le chiffre et une majuscule ; en pixels entiers, sinon l’arrondi varie d’une étape à l’autre).
    lining-nums : sans ça, les chiffres de Young Serif montent ou descendent sous la ligne. */
 .animer__etapes li { counter-increment: etape; padding-left: 36px; font-size: 17px; line-height: 1.6; }
-.animer__etapes li::before { content: counter(etape); font-family: var(--titres); font-size: 21px; line-height: 1; font-variant-numeric: lining-nums; color: var(--vert); display: inline-block; width: 36px; margin-left: -36px; }
+.animer__etapes li::before { content: counter(etape); font-family: var(--titres); font-size: 21px; line-height: 1; font-variant-numeric: lining-nums; color: var(--vert); display: inline-block; width: 36px; margin-left: -36px; position: relative; top: 4px; }
 
 /* Autres ateliers du même sous-thème */
 .autres { padding-bottom: 64px; }
