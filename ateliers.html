@@ -19,7 +19,7 @@
   <link rel="stylesheet" href="styles.css?v=64">
   <link rel="stylesheet" href="bientot.css?v=3">
   <link rel="stylesheet" href="theme.css?v=11">
-  <link rel="stylesheet" href="ateliers.css?v=2">
+  <link rel="stylesheet" href="ateliers.css?v=3">
   <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
@@ -97,8 +97,7 @@
       </section>
 
       <section class="notions-trouvees" id="notions-trouvees" aria-labelledby="titre-trouvees" hidden>
-        <h2 id="titre-trouvees">Pour comprendre</h2>
-        <p class="notions-trouvees__note">Des explications courtes sur ce sujet. Ce ne sont pas des ateliers.</p>
+        <h2 id="titre-trouvees">Notions liées à votre recherche</h2>
         <ul class="grille-ateliers"></ul>
         <button class="bouton bouton--contour notions-trouvees__plus" type="button" hidden></button>
       </section>
@@ -143,6 +142,6 @@
 {"lien": "{{ t.id }}.html#{{ s.id }}", "definition": {{ definition | jsonify }}, "titre": {{ s.nom | jsonify }}, "theme": {{ t.id | jsonify }}, "nomTheme": {{ t.nom | jsonify }}, "mots": {{ s.mots | jsonify }}}{% unless forloop.last and forloop.parentloop.last %},{% endunless %}{% endfor %}{% endfor %}]}
   </script>
   <script src="menu.js?v=17"></script>
-  <script src="recherche.js?v=2"></script>
+  <script src="recherche.js?v=3"></script>
 </body>
 </html>

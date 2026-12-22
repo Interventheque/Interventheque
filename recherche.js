@@ -240,11 +240,11 @@
 
     vide.hidden = n > 0;
     if (!n) {
-      vide.textContent = (trouvees.length ? 'Il n’y a pas encore d’atelier sur ce sujet, mais le site l’explique ci-dessous.'
-        : 'Essayez un autre mot, ou explorez les thèmes ci-dessous.') + ' Vous en animez un\u00a0? ';
+      vide.textContent = (trouvees.length ? 'Nous n’avons pas encore d’atelier sur ce sujet. En attendant, vous pouvez lire nos explications ci-dessous.'
+        : 'Essayez un autre mot, ou explorez les thèmes ci-dessous.') + ' Vous avez un atelier à proposer\u00a0? ';
       var lien = document.createElement('a');
       lien.href = 'https://forms.gle/kcJ83u1S3pxpbQCv7'; lien.target = '_blank'; lien.rel = 'noopener';
-      lien.textContent = 'Partagez-le';
+      lien.textContent = 'Partagez-le avec la communauté';
       vide.append(lien, '.');
     }
   }
@@ -265,7 +265,7 @@
   }
   function carteNotion(f) {
     var li = document.createElement('li'), carte = element('article', 'carte carte--notion');
-    var lien = element('a', 'lien lien--souligne', 'Lire la notion');
+    var lien = element('a', 'lien lien--souligne', 'En savoir plus');
     lien.href = f.lien;
     lien.append(element('span', 'visuellement-cache', ' : ' + f.titre));
     carte.append(element('h3', 'carte__titre', f.titre), element('p', 'carte__definition', extrait(f.definition)), lien);

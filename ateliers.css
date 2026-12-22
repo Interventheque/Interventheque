@@ -41,8 +41,7 @@
 
 /* Notions trouvées : cartes crème sans image, pour ne pas les confondre avec un atelier */
 .notions-trouvees { margin-top: 56px; }
-.notions-trouvees h2 { font-size: 28px; line-height: 1.2; }
-.notions-trouvees__note { margin: 4px 0 16px; color: var(--texte-2); }
+.notions-trouvees h2 { font-size: 28px; line-height: 1.2; margin-bottom: 20px; }
 .notions-trouvees__plus { margin-top: 18px; }
 .carte--notion { background: var(--haut); border-color: rgba(27, 91, 62, .18); gap: 10px; }
 .carte__definition { font-size: 16px; color: var(--texte-2); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 5; overflow: hidden; }
