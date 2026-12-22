@@ -41,6 +41,7 @@
 .methode .references { list-style: decimal; padding-left: 26px; }
 .methode tbody th { width: 150px; }
 .methode__niveau { display: block; font-size: 13px; font-weight: 400; color: var(--texte-2); }
+.methode .page-legale__corps > h3 { font-size: 18px; margin: 24px 0 8px; }
 .methode__exemple { display: flex; flex-direction: column; gap: 10px; margin: 0; }
 .methode__exemple div { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 12px; }
 .methode__exemple dt { font-weight: 600; }
