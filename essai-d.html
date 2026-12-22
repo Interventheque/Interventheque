@@ -68,11 +68,18 @@
   .bandeau .bouton--clair { background: var(--vert); color: #fff; }
   .bandeau .bouton--clair:hover { background: var(--vert-fonce); }
 
-  /* Illustration de l’encadré de partage : sur téléphone seulement pour l’instant */
+  /* Illustration de l’encadré de partage : au-dessus du texte sur téléphone, à droite sur écran plus large */
   .bandeau__illu { display: none; }
   @media (max-width: 640px) {
     .bandeau { align-items: center; text-align: center; }
     .bandeau__illu { display: block; height: 140px; width: auto; margin: 0 auto 4px; }
+  }
+  @media (min-width: 641px) {
+    .bandeau { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 48px; row-gap: 20px; align-items: center; padding: 40px 48px; }
+    .bandeau__texte { grid-column: 1; grid-row: 1; }
+    .bandeau .bouton { grid-column: 1; grid-row: 2; justify-self: start; }
+    .bandeau__illu { display: block; grid-column: 2; grid-row: 1 / span 2; height: clamp(160px, 18vw, 230px); width: auto; }
+    .bandeau h2 { font-size: 30px; }
   }
 
   /* Pied de page du même vert foncé que le haut de page; le mot Interventhèque en blanc pur pour ressortir */
@@ -80,9 +87,10 @@
   .pied__slogan { color: var(--creme); }
   /* Titres de section du même crème atténué que le petit texte du bas */
   .pied__titre { color: rgba(246, 243, 236, .62); }
-  /* Le mot Interventhèque en vert menthe */
-  .pied__logo-texte { background: #A9CDB6; }
-  .pied__logo-texte:hover { background: #C9E2D2; }
+  /* Slogan en vert menthe, le mot Interventhèque en blanc pour ressortir */
+  .pied .pied__slogan { color: #A9CDB6; }
+  .pied__logo-texte { background: #FFFFFF; }
+  .pied__logo-texte:hover { background: var(--creme); }
   .pied__colonne a { color: rgba(246, 243, 236, .75); }
   .pied__colonne a:hover { color: var(--creme); }
   .pied__bas { color: rgba(246, 243, 236, .62); border-top-color: rgba(246, 243, 236, .16); }
