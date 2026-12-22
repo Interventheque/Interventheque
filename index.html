@@ -55,8 +55,8 @@
   .themes-rapides .puce { width: 100%; justify-content: center; }
 
   /* Illustration : posée directement sur le vert, au bas du haut de page */
-  /* Le milieu du rond au sol (à 65 % de la hauteur de l’image) tombe sur la ligne entre le vert et le blanc cassé. */
-  :root { --larg-illu: 520px; --debord-illu: calc(var(--larg-illu) * .303); }
+  /* Le sol, au bas de l’image, dépasse un peu sur le blanc cassé. */
+  :root { --larg-illu: 460px; --debord-illu: calc(var(--larg-illu) * .09); }
   .accueil__illustration { width: var(--larg-illu); max-width: 100%; margin: 18px auto calc(-1 * var(--debord-illu)); position: relative; z-index: 1; }
   .accueil__illustration img { width: 100%; height: auto; }
   .accueil.accueil--d { padding-bottom: 0; }
@@ -132,7 +132,7 @@
 
   /* Ordinateur : texte à gauche, illustration à droite, à cheval sur la ligne entre le vert et le blanc cassé */
   @media (min-width: 1000px) {
-    :root { --larg-illu: min(625px, 46vw); --debord-illu: calc(var(--larg-illu) * .22); }
+    :root { --larg-illu: min(625px, 46vw); }
     .accueil.accueil--d { padding-top: 40px; }
     .accueil--d .accueil__contenu { display: grid; grid-template-columns: minmax(0, 1fr) var(--larg-illu); column-gap: 40px; row-gap: 0;
       align-items: start; justify-items: start; text-align: left; }
@@ -151,13 +151,15 @@
     .themes-rapides ul { justify-content: flex-start; }
     .accueil--d .accueil__contenu > .accueil__illustration { grid-column: 2; grid-row: 1 / span 6; align-self: end; margin: 0 0 calc(-1 * var(--debord-illu)); }
     .accueil--d .recherche, .themes-rapides { max-width: var(--larg-phrase, 560px); }
-    /* Ordinateur et iPad en paysage : le haut de l’image s’aligne sur le haut du titre */
+    /* Ordinateur et iPad en paysage : le haut de l’image s’aligne sur le haut du titre ;
+       la grande marge négative laisse le texte fixer la hauteur du vert */
     @media (min-width: 1000px) {
-      .accueil--d .accueil__contenu > .accueil__illustration { align-self: start; margin-top: 28px; }
+      .accueil--d .accueil__contenu > .accueil__illustration { align-self: start; margin: 36px 0 -160px; }
+      .accueil__illustration img { display: block; width: min(535px, 42vw); margin-inline: auto; }
       .themes-rapides { margin-bottom: 28px; }
     }
     /* Moins de blanc sous le haut de page : le titre de section monte à côté du bas de l’image */
-    .nouveautes { padding-top: calc(var(--debord-illu) - 24px); }
+    .nouveautes { padding-top: 84px; }
   }
 
   /* Petit ordinateur : bulles un peu plus compactes pour rester sur une ligne */
@@ -180,7 +182,7 @@
     /* Deux colonnes égales qui prennent toute la largeur de la barre de recherche */
     .themes-rapides ul { display: grid; grid-template-columns: 1fr 1fr; justify-content: stretch; gap: 6px; }
     .puce { font-size: 14px; min-height: 36px; padding: 6px 13px; white-space: nowrap; }
-    :root { --larg-illu: min(340px, calc(100vw - 48px)); }
+    :root { --larg-illu: min(320px, calc(100vw - 40px)); }
     .accueil__illustration { margin-top: 10px; }
     .nouveautes { padding-top: calc(var(--debord-illu) + 32px); }
     .bandeau { margin-bottom: 48px; }
@@ -223,7 +225,7 @@
         </nav>
 
         <div class="accueil__illustration">
-          <img src="images/accueil-illustration.webp?v=2" width="999" height="873" alt="">
+          <img src="images/accueil-entete.svg?v=1" width="1082" height="905" alt="">
         </div>
       </div>
     </section>
