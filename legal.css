@@ -30,3 +30,5 @@
   .legal-haut .theme-haut__intro { padding-block: 16px 24px; }
   .legal-haut .page-legale__intro { font-size: 16px; }
 }
+/* À propos : illustration large; la ligne entre les deux couleurs passe au milieu de l’ombre ovale */
+.legal-haut__image--apropos { margin-bottom: calc(var(--larg-image) * -.0327); }

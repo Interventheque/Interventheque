@@ -8,7 +8,7 @@
   <title>Interventhèque&nbsp;: À propos</title>
   <meta name="description" content="Interventhèque est une banque gratuite d’ateliers prêts à animer, pensée pour les intervenant·es qui accompagnent les jeunes au Québec.">
   <meta name="robots" content="noindex, nofollow">
-  <meta name="theme-color" content="#1B5B3E">
+  <meta name="theme-color" content="#134530">
 
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
@@ -16,6 +16,9 @@
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 
   <link rel="stylesheet" href="styles.css?v=61">
+  <link rel="stylesheet" href="bientot.css?v=3">
+  <link rel="stylesheet" href="theme.css?v=3">
+  <link rel="stylesheet" href="legal.css?v=5">
 </head>
 <body>
   <a class="lien-evitement" href="#contenu">Aller au contenu</a>
@@ -23,45 +26,35 @@
 {% include entete.html %}
 
   <main id="contenu">
-    <section class="apropos-entete" aria-labelledby="titre-apropos">
-      <div class="conteneur apropos-entete__rangee">
-        <div class="apropos-entete__texte">
+    <section class="theme-haut legal-haut" aria-labelledby="titre-apropos">
+      <div class="conteneur theme-haut__grille">
+        <div class="theme-haut__intro">
           <h1 id="titre-apropos">À propos d’Interventhèque</h1>
-          <p>Interventhèque est une banque gratuite d’ateliers prêts à animer, pensée pour les intervenant·es psychosociaux qui accompagnent les jeunes au Québec (comme les TES, psychoéducateurs et psychoéducatrices).</p>
+          <p class="page-legale__intro">Interventhèque est une banque gratuite d’ateliers prêts à animer, pensée pour les intervenant·es psychosociaux qui accompagnent les jeunes au Québec (comme les TES, psychoéducateurs et psychoéducatrices).</p>
         </div>
-        <!-- Illustration : Open Peeps, par Pablo Stanley (CC0). -->
-        <figure class="apropos-figure">
-          <img class="apropos-illustration" src="images/apropos-illustration.svg?v=2" width="1849" height="904" alt="Dessin de quatre personnes souriantes, côte à côte.">
-          <figcaption>Illustration&nbsp;: <a href="https://www.openpeeps.com" target="_blank" rel="noopener">Open Peeps</a>, par Pablo Stanley</figcaption>
-        </figure>
+        <img class="theme-haut__image legal-haut__image--apropos" src="images/apropos-entete.svg?v=1" width="660" height="362" alt="">
       </div>
     </section>
 
-    <div class="conteneur apropos-corps">
-      <section aria-labelledby="titre-pourquoi">
+    <article class="conteneur page-legale">
+      <div class="page-legale__corps">
         <h2 id="titre-pourquoi">Pourquoi ce projet</h2>
         <p>Nous savons combien les métiers en intervention psychosociale peuvent être exigeants. Pour faciliter votre travail, nous réunissons au même endroit des ressources gratuites en français, alors qu’elles sont souvent en anglais et dispersées sur plusieurs sites. Vous pourrez ainsi passer moins de temps à chercher, et plus de temps à soutenir vos jeunes. Interventhèque est un projet à but non lucratif.</p>
-      </section>
 
-      <section aria-labelledby="titre-approche">
         <h2 id="titre-approche">Notre approche</h2>
         <p>Nous avons regroupé les ressources par thèmes et notions, qui sont vulgarisés directement sur notre site. Les ressources créées par notre équipe s’inspirent de la recherche sur ces thèmes, mais n’ont pas été évaluées de manière formelle. D’autres ateliers sont partagés par des membres de la communauté, et nous l’indiquons clairement sur chacun d’eux. Chaque intervenant·e demeure responsable d’adapter les ressources à ses jeunes et à son milieu.</p>
-      </section>
 
-      <section aria-labelledby="titre-communaute">
         <h2 id="titre-communaute">Par et pour les intervenant·es</h2>
         <p>Ce projet existe grâce à la collaboration et au partage entre collègues. Nous relisons avec soin chaque atelier partagé avant de le publier, pour veiller à sa clarté et à sa pertinence. Un énorme merci à nos contributeur·rices&nbsp;! 🫶 Chaque atelier partagé enrichit la boîte à outils des intervenant·es de partout au Québec. Vous avez un atelier qui fonctionne bien dans votre pratique&nbsp;? <a href="https://forms.gle/kcJ83u1S3pxpbQCv7" target="_blank" rel="noopener">Partagez-le avec nous</a>.</p>
-      </section>
 
-      <section aria-labelledby="titre-joindre">
         <h2 id="titre-joindre">Nous joindre</h2>
         <p>Vos commentaires et vos suggestions sont les bienvenus. Pour une idée, une erreur à signaler ou une question, écrivez-nous à <a href="mailto:interventheque@gmail.com">interventheque@gmail.com</a>.</p>
         <p>Envie de vous impliquer&nbsp;? Nous cherchons des collègues pour agrandir l’équipe. Écrivez-nous à la même adresse.</p>
-      </section>
-    </div>
+      </div>
+    </article>
   </main>
 
-{% include pied.html %}
+{% include pied-plan.html %}
 
   <script src="menu.js?v=17"></script>
 </body>
