@@ -34,7 +34,7 @@ Pour changer le menu ou le pied de page, il suffit de modifier le fichier dans `
    - `mots_cles` : de 8 à 12 mots séparés par des virgules (synonymes, mots du terrain, situations). Ils servent à la recherche et ne s'affichent pas, mais restent visibles dans le code : rien de privé. Inutile d'y remettre le titre ou le thème, ni les pluriels
    - `texte` (la phrase sous le titre) et `competence` : aussi lus par la recherche. Avec `versions`, le texte est dans chaque version
    - `niveau`, `groupe`, `materiel` et `pdf` (nom du fichier) : affichés sur la page et repris dans le courriel. Avec `versions`, ils sont dans chaque version
-   - `lien_pdf` : au lieu de `pdf`, l'adresse complète du PDF quand il reste sur le site de l'organisme (copier `emotions-juste-humain.html`)
+   - `lien_pdf` : au lieu de `pdf`, l'adresse complète du PDF quand il reste sur le site de l'organisme (copier `emotimat-regulation.html`)
    - `auteur` : `l’équipe d’Interventhèque`, ou l'organisme pour une ressource externe. À omettre pour un atelier de la communauté : le courriel dit alors « Partagé par un·e membre de la communauté »
    - `licence` : seulement si ce n'est pas CC BY-NC-SA 4.0
    - `type_ressource` : `atelier`, ou `outil` pour un petit outil, comme un questionnaire. Pas encore affiché

@@ -6,7 +6,7 @@ theme: emotions
 sous_theme: strategies
 age: "12 à 14"
 duree: "45 à 60 min"
-apercu: "emotions-juste-humain-apercu.webp?v=1"
+apercu: "emotions-juste-humain-apercu.webp?v=2"
 apercu_vertical: true
 ajoute: 2026-12-22
 type_ressource: atelier
@@ -14,8 +14,8 @@ texte: "Les jeunes explorent leur «&nbsp;météo interne&nbsp;» à partir de p
 competence: "Apprivoiser ses émotions et demander de l’aide au besoin."
 niveau: "secondaire 1 et 2"
 groupe: "Groupe-classe"
-materiel: "Fiche «&nbsp;Explore ta météo interne!&nbsp;», diaporama, deux capsules, affiches, papillons autocollants, marqueurs, minuterie."
-lien_pdf: "https://sante-mentale-jeunesse.usherbrooke.ca/wp-content/uploads/2025/08/HPs11_atelier_3_emotions_2025-08-13.pdf"
+materiel: "Fiche «&nbsp;Explore ta météo interne!&nbsp;», deux affiches, diaporama, deux capsules, trois grands cartons, marqueurs, papillons autocollants, chronomètre."
+pdf: "Les-emotions-cest-juste-humain_12-14-ans_HORS-PISTE.pdf"
 auteur: "Programme HORS-PISTE, Centre RBC, Université de Sherbrooke"
 licence: "Contenu écrit sous licence CC BY-NC 4.0"
 # Mots-clés de la recherche : jamais affichés, mais visibles dans le code (rien de privé)
@@ -62,10 +62,10 @@ mots_cles: "météo interne, régulation, gérer ses émotions, demander de l’
           <div class="atelier-haut__texte">
             <h1 id="titre-atelier">Les émotions… c’est juste humain&nbsp;!</h1>
             <p class="theme-haut__texte">{{ page.texte }}</p>
-            <p class="atelier-haut__actions"><a class="bouton bouton--principal bouton--grand" href="{{ page.lien_pdf }}" target="_blank" rel="noopener">Ouvrir le PDF</a>{% include bouton-courriel.html atelier=page %}</p>
+            <p class="atelier-haut__actions"><a class="bouton bouton--principal bouton--grand" href="ateliers/{{ page.pdf }}" target="_blank" rel="noopener">Ouvrir le PDF</a>{% include bouton-courriel.html atelier=page %}</p>
           </div>
-          <a class="atelier-haut__apercu atelier-haut__apercu--vertical" href="{{ page.lien_pdf }}" target="_blank" rel="noopener">
-          <img src="images/ateliers/{{ page.apercu }}" width="1000" height="1414" alt="Titre de l’atelier&nbsp;: Les émotions… c’est juste humain&nbsp;! (Programme HORS-PISTE)." loading="eager">
+          <a class="atelier-haut__apercu atelier-haut__apercu--vertical" href="ateliers/{{ page.pdf }}" target="_blank" rel="noopener">
+          <img src="images/ateliers/{{ page.apercu }}" width="1000" height="1294" alt="Aperçu de la première page de l’atelier&nbsp;: Les émotions… c’est juste humain&nbsp;!" loading="eager">
         </a>
         </div>
         <div class="atelier-haut__bas">
@@ -83,7 +83,7 @@ mots_cles: "météo interne, régulation, gérer ses émotions, demander de l’
           <div><dt>Objectifs</dt><dd><ul><li>Nommer l’émotion ressentie devant une image.</li><li>Nommer des stratégies pour réguler ses émotions.</li><li>Nommer une personne à qui demander de l’aide.</li></ul></dd></div>
           <div><dt>Évaluation</dt><dd>Fiche du jeune et échanges en groupe, sans évaluation formelle.</dd></div>
           <div><dt>Matériel requis</dt><dd>{{ page.materiel }}</dd></div>
-          {% include credits-externe.html intro="Tiré de" titre="Les émotions… c’est juste humain&nbsp;!" lien=page.lien_pdf auteur="Programme HORS-PISTE, Centre RBC d’expertise universitaire en santé mentale, Université de Sherbrooke" date="2025" licence="CC&nbsp;BY-NC&nbsp;4.0" lien_licence="https://creativecommons.org/licenses/by-nc/4.0/deed.fr" suite="pour le contenu écrit" original="Le PDF s’ouvre sur le site de l’organisme." %}
+          {% include credits-externe.html intro="PDF original, sans modification, de" titre="Les émotions… c’est juste humain&nbsp;!" lien="https://sante-mentale-jeunesse.usherbrooke.ca/wp-content/uploads/2025/08/HPs11_atelier_3_emotions_2025-08-13.pdf" auteur="Programme HORS-PISTE, Centre RBC d’expertise universitaire en santé mentale, Université de Sherbrooke" date="2025" licence="CC&nbsp;BY-NC&nbsp;4.0" lien_licence="https://creativecommons.org/licenses/by-nc/4.0/deed.fr" suite="pour le contenu écrit" %}
         </dl>
       </section>
       <section aria-labelledby="titre-deroulement">
@@ -91,8 +91,8 @@ mots_cles: "météo interne, régulation, gérer ses émotions, demander de l’
         <ol class="animer__etapes">
           <li>Comparer les émotions à une météo intérieure, qui change au fil de la journée, et présenter les six émotions de base (5&nbsp;min).</li>
           <li>Écouter la première partie de la capsule (5&nbsp;min).</li>
-          <li>Présenter huit photos. Après chacune, les jeunes ferment les yeux, respirent, identifient les émotions ressenties et encerclent les émojis correspondants sur leur fiche. Discuter ensuite&nbsp;: pourquoi une même image fait-elle vivre des émotions différentes&nbsp;? (10 à 15&nbsp;min)</li>
-          <li>Comparer exprimer sainement une émotion et réagir sur le coup d’une émotion, puis présenter des stratégies de régulation (10 à 15&nbsp;min).</li>
+          <li>Présenter huit photos. Après chacune, les jeunes ferment les yeux, respirent, identifient les émotions ressenties et encerclent les émojis correspondants sur leur fiche. Discuter ensuite&nbsp;: pourquoi une même image fait-elle vivre des émotions différentes, et ont-elles toutes la même valeur&nbsp;? (10 à 15&nbsp;min)</li>
+          <li>Demander des exemples de situations où les jeunes ont exprimé sainement une émotion, et d’autres où ils ont réagi sur le coup. Présenter ensuite des stratégies de régulation (10 à 15&nbsp;min).</li>
           <li>En trois groupes, répondre sur des papillons autocollants&nbsp;: à qui demander de l’aide, qu’est-ce qui nous en empêche et qu’est-ce que ça apporte de positif&nbsp;? Mettre en commun (5 à 15&nbsp;min).</li>
           <li>Écouter la deuxième partie de la capsule (5&nbsp;min), puis lancer le défi de la semaine&nbsp;: observer ses émotions dans une situation difficile et utiliser une stratégie.</li>
         </ol>

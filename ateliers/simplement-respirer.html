@@ -6,7 +6,7 @@ theme: emotions
 sous_theme: pleine-conscience
 age: "14 à 17"
 duree: "Moins de 15 min"
-apercu: "simplement-respirer-apercu.webp?v=1"
+apercu: "simplement-respirer-apercu.webp?v=2"
 apercu_vertical: true
 ajoute: 2026-12-22
 type_ressource: atelier
@@ -14,8 +14,8 @@ texte: "Un court exercice de respiration guidé, à refaire souvent, pour reveni
 competence: "Utiliser des habitudes de vie qui contribuent au bien-être."
 niveau: "secondaire 3 à 5"
 groupe: "Groupe-classe"
-materiel: "Le texte de l’exercice, à lire lentement (dans le PDF)."
-lien_pdf: "https://sante-mentale-jeunesse.usherbrooke.ca/wp-content/uploads/2023/09/Respirer_2023-09-21.pdf"
+materiel: "Le texte de l’exercice, à lire lentement (p.&nbsp;2 et 3 du PDF)."
+pdf: "Simplement-respirer_14-17-ans_HORS-PISTE.pdf"
 auteur: "Programme HORS-PISTE, Centre RBC, Université de Sherbrooke"
 licence: "Diffusion non commerciale permise, avec mention de la source"
 # Mots-clés de la recherche : jamais affichés, mais visibles dans le code (rien de privé)
@@ -62,10 +62,10 @@ mots_cles: "souffle, moment présent, examen, stress, routine, pause, calme, mé
           <div class="atelier-haut__texte">
             <h1 id="titre-atelier">Et si on prenait le temps de simplement… Respirer</h1>
             <p class="theme-haut__texte">{{ page.texte }}</p>
-            <p class="atelier-haut__actions"><a class="bouton bouton--principal bouton--grand" href="{{ page.lien_pdf }}" target="_blank" rel="noopener">Ouvrir le PDF</a>{% include bouton-courriel.html atelier=page %}</p>
+            <p class="atelier-haut__actions"><a class="bouton bouton--principal bouton--grand" href="ateliers/{{ page.pdf }}" target="_blank" rel="noopener">Ouvrir le PDF</a>{% include bouton-courriel.html atelier=page %}</p>
           </div>
-          <a class="atelier-haut__apercu atelier-haut__apercu--vertical" href="{{ page.lien_pdf }}" target="_blank" rel="noopener">
-          <img src="images/ateliers/{{ page.apercu }}" width="1000" height="1414" alt="Titre de l’atelier&nbsp;: Et si on prenait le temps de simplement… Respirer (Programme HORS-PISTE)." loading="eager">
+          <a class="atelier-haut__apercu atelier-haut__apercu--vertical" href="ateliers/{{ page.pdf }}" target="_blank" rel="noopener">
+          <img src="images/ateliers/{{ page.apercu }}" width="1000" height="1294" alt="Aperçu de la première page de l’atelier&nbsp;: Et si on prenait le temps de simplement… Respirer" loading="eager">
         </a>
         </div>
         <div class="atelier-haut__bas">
@@ -83,7 +83,7 @@ mots_cles: "souffle, moment présent, examen, stress, routine, pause, calme, mé
           <div><dt>Objectifs</dt><dd><ul><li>Porter attention à sa respiration sans chercher à la modifier.</li><li>Ramener son attention à sa respiration quand ses pensées s’éloignent.</li></ul></dd></div>
           <div><dt>Évaluation</dt><dd>Aucune. Le questionnaire du PDF sert au programme HORS-PISTE.</dd></div>
           <div><dt>Matériel requis</dt><dd>{{ page.materiel }}</dd></div>
-          {% include credits-externe.html intro="Tiré de" titre="Et si on prenait le temps de simplement… Respirer" lien=page.lien_pdf auteur="Programme HORS-PISTE, Centre RBC d’expertise universitaire en santé mentale, Université de Sherbrooke" date="2023" sous="dont" licence="l’avis aux lecteurs" lien_licence="https://sante-mentale-jeunesse.usherbrooke.ca/" suite="permet la diffusion non commerciale, avec mention de la source" original="Le PDF s’ouvre sur le site de l’organisme." %}
+          {% include credits-externe.html intro="PDF original, sans modification, de" titre="Et si on prenait le temps de simplement… Respirer" lien="https://sante-mentale-jeunesse.usherbrooke.ca/wp-content/uploads/2023/09/Respirer_2023-09-21.pdf" auteur="Programme HORS-PISTE, Centre RBC d’expertise universitaire en santé mentale, Université de Sherbrooke" date="2023" sous="dont" licence="l’avis aux lecteurs" lien_licence="https://sante-mentale-jeunesse.usherbrooke.ca/" suite="permet la diffusion non commerciale, avec mention de la source" %}
         </dl>
       </section>
       <section aria-labelledby="titre-deroulement">
@@ -94,7 +94,7 @@ mots_cles: "souffle, moment présent, examen, stress, routine, pause, calme, mé
           <li>Si cela convient, allonger les inspirations et les expirations d’une ou deux secondes, puis revenir à un rythme naturel.</li>
           <li>Quand les pensées s’éloignent, ramener son attention à la prochaine inspiration. Faire deux ou trois autres respirations calmes et profondes.</li>
           <li>Ouvrir les yeux et reprendre contact avec ce qui nous entoure, en essayant de garder cet état de calme.</li>
-          <li>Refaire l’exercice régulièrement, idéalement une fois par jour. Les bienfaits viennent surtout de la régularité.</li>
+          <li>Refaire l’exercice régulièrement, par exemple une fois par jour&nbsp;: l’intégrer au quotidien aide à en tirer les bienfaits.</li>
         </ol>
       </section>
     </div>

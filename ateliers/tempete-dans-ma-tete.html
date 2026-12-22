@@ -6,7 +6,7 @@ theme: emotions
 sous_theme: pleine-conscience
 age: "8 à 10"
 duree: "30 à 45 min"
-apercu: "tempete-dans-ma-tete-apercu.webp?v=1"
+apercu: "tempete-dans-ma-tete-apercu.webp?v=2"
 apercu_vertical: true
 ajoute: 2026-12-22
 type_ressource: atelier
@@ -14,8 +14,8 @@ texte: "Avec un pot de paillettes, les jeunes observent comment les pensées s�
 competence: "Utiliser des habitudes de vie qui contribuent au bien-être."
 niveau: "4<sup>e</sup>&nbsp;année"
 groupe: "Groupe-classe ou sous-groupes"
-materiel: "Contenant transparent rempli d’eau et de paillettes (ou boule à neige), fiche et règles du jeu à imprimer. Facultatif&nbsp;: musique entraînante."
-lien_pdf: "https://sante-mentale-jeunesse.usherbrooke.ca/wp-content/uploads/2024/07/HPp1_4.5_Une_tempete_dans_ma_tete_2024-2025.pdf"
+materiel: "Contenant transparent rempli d’eau et de paillettes (ou boule à neige), règles du jeu (dans le PDF). Facultatif&nbsp;: chanson entraînante."
+pdf: "Une-tempete-dans-ma-tete_8-10-ans_HORS-PISTE.pdf"
 auteur: "Programme HORS-PISTE, Centre RBC, Université de Sherbrooke"
 licence: "Diffusion non commerciale permise, avec mention de la source"
 # Mots-clés de la recherche : jamais affichés, mais visibles dans le code (rien de privé)
@@ -62,10 +62,10 @@ mots_cles: "pensées, pot de paillettes, boule à neige, moment présent, respir
           <div class="atelier-haut__texte">
             <h1 id="titre-atelier">Une tempête dans ma tête</h1>
             <p class="theme-haut__texte">{{ page.texte }}</p>
-            <p class="atelier-haut__actions"><a class="bouton bouton--principal bouton--grand" href="{{ page.lien_pdf }}" target="_blank" rel="noopener">Ouvrir le PDF</a>{% include bouton-courriel.html atelier=page %}</p>
+            <p class="atelier-haut__actions"><a class="bouton bouton--principal bouton--grand" href="ateliers/{{ page.pdf }}" target="_blank" rel="noopener">Ouvrir le PDF</a>{% include bouton-courriel.html atelier=page %}</p>
           </div>
-          <a class="atelier-haut__apercu atelier-haut__apercu--vertical" href="{{ page.lien_pdf }}" target="_blank" rel="noopener">
-          <img src="images/ateliers/{{ page.apercu }}" width="1000" height="1414" alt="Titre de l’atelier&nbsp;: Une tempête dans ma tête (Programme HORS-PISTE)." loading="eager">
+          <a class="atelier-haut__apercu atelier-haut__apercu--vertical" href="ateliers/{{ page.pdf }}" target="_blank" rel="noopener">
+          <img src="images/ateliers/{{ page.apercu }}" width="1000" height="1294" alt="Aperçu de la première page de l’atelier&nbsp;: Une tempête dans ma tête" loading="eager">
         </a>
         </div>
         <div class="atelier-haut__bas">
@@ -83,15 +83,15 @@ mots_cles: "pensées, pot de paillettes, boule à neige, moment présent, respir
           <div><dt>Objectifs</dt><dd><ul><li>Décrire sa respiration au repos et après avoir bougé.</li><li>Nommer un moyen de s’apaiser.</li></ul></dd></div>
           <div><dt>Évaluation</dt><dd>Jeu final et échanges en groupe, sans évaluation formelle.</dd></div>
           <div><dt>Matériel requis</dt><dd>{{ page.materiel }}</dd></div>
-          {% include credits-externe.html intro="Tiré de" titre="Une tempête dans ma tête" lien=page.lien_pdf auteur="Programme HORS-PISTE, Centre RBC d’expertise universitaire en santé mentale, Université de Sherbrooke" date="2024" sous="dont" licence="l’avis aux lecteurs" lien_licence="https://sante-mentale-jeunesse.usherbrooke.ca/" suite="permet la diffusion non commerciale, avec mention de la source" original="Le PDF s’ouvre sur le site de l’organisme." %}
+          {% include credits-externe.html intro="PDF original, sans modification, de" titre="Une tempête dans ma tête" lien="https://sante-mentale-jeunesse.usherbrooke.ca/wp-content/uploads/2024/07/HPp1_4.5_Une_tempete_dans_ma_tete_2024-2025.pdf" auteur="Programme HORS-PISTE, Centre RBC d’expertise universitaire en santé mentale, Université de Sherbrooke" date="2024" sous="dont" licence="l’avis aux lecteurs" lien_licence="https://sante-mentale-jeunesse.usherbrooke.ca/" suite="permet la diffusion non commerciale, avec mention de la source" %}
         </dl>
       </section>
       <section aria-labelledby="titre-deroulement">
         <h2 id="titre-deroulement">Déroulement</h2>
         <ol class="animer__etapes">
-          <li>Raconter l’histoire de Charlie, qui n’arrive pas à dormir à cause d’une «&nbsp;tempête dans la tête&nbsp;». Au besoin, revenir sur l’atelier précédent du programme.</li>
+          <li>Au besoin, revenir sur l’atelier précédent du programme. Raconter l’histoire de Charlie, qui n’arrive pas à dormir à cause d’une «&nbsp;tempête dans sa tête&nbsp;».</li>
           <li>Demander aux jeunes ce qu’est une pensée. Secouer le contenant&nbsp;: les paillettes représentent les pensées agitées par le stress ou les émotions. Le poser et observer les paillettes se déposer.</li>
-          <li>Présenter la pleine conscience&nbsp;: porter attention au moment présent, avec curiosité et bienveillance. Les jeunes nomment des ancrages, comme la respiration ou les sens.</li>
+          <li>Présenter la pleine conscience&nbsp;: porter toute son attention à ce qui a lieu dans le moment présent, avec curiosité et bienveillance. Les jeunes nomment ce qui est toujours là, comme la respiration, les battements du cœur ou les sens.</li>
           <li>Assis, les yeux fermés s’ils le souhaitent, observer sa respiration pendant quelques minutes. Se lever, bouger une à deux minutes, puis se rasseoir et l’observer de nouveau.</li>
           <li>Rappeler que les émotions et les pensées sont passagères, et que la respiration est toujours là pour s’ancrer.</li>
           <li>Jouer à «&nbsp;Quand j’ai une tempête dans ma tête, je…&nbsp;»&nbsp;: chaque jeune répète les moyens déjà nommés et en ajoute un. Terminer en demandant ce que les jeunes ont retenu.</li>

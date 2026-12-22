@@ -6,7 +6,7 @@ theme: emotions
 sous_theme: anxiete
 age: "12 à 14"
 duree: "45 à 60 min"
-apercu: "peur-davoir-peur-apercu.webp?v=1"
+apercu: "peur-davoir-peur-apercu.webp?v=2"
 apercu_vertical: true
 ajoute: 2026-12-22
 type_ressource: atelier
@@ -15,7 +15,7 @@ competence: "Apprivoiser ses émotions, son stress et son anxiété."
 niveau: "secondaire 1 et 2"
 groupe: "Groupe-classe"
 materiel: "Trois fiches par jeune, deux affiches, fiche «&nbsp;Exercice de respiration&nbsp;», diaporama, deux capsules, tableau."
-lien_pdf: "https://sante-mentale-jeunesse.usherbrooke.ca/wp-content/uploads/2025/08/HPs11_atelier_2_anxiete_2025-08-13-1.pdf"
+pdf: "La-peur-davoir-peur_12-14-ans_HORS-PISTE.pdf"
 auteur: "Programme HORS-PISTE, Centre RBC, Université de Sherbrooke"
 licence: "Contenu écrit sous licence CC BY-NC 4.0"
 # Mots-clés de la recherche : jamais affichés, mais visibles dans le code (rien de privé)
@@ -62,10 +62,10 @@ mots_cles: "stress, évitement, exposition, zone de confort, intolérance à l�
           <div class="atelier-haut__texte">
             <h1 id="titre-atelier">La peur d’avoir peur… quand l’anxiété prend le dessus&nbsp;!</h1>
             <p class="theme-haut__texte">{{ page.texte }}</p>
-            <p class="atelier-haut__actions"><a class="bouton bouton--principal bouton--grand" href="{{ page.lien_pdf }}" target="_blank" rel="noopener">Ouvrir le PDF</a>{% include bouton-courriel.html atelier=page %}</p>
+            <p class="atelier-haut__actions"><a class="bouton bouton--principal bouton--grand" href="ateliers/{{ page.pdf }}" target="_blank" rel="noopener">Ouvrir le PDF</a>{% include bouton-courriel.html atelier=page %}</p>
           </div>
-          <a class="atelier-haut__apercu atelier-haut__apercu--vertical" href="{{ page.lien_pdf }}" target="_blank" rel="noopener">
-          <img src="images/ateliers/{{ page.apercu }}" width="1000" height="1414" alt="Titre de l’atelier&nbsp;: La peur d’avoir peur… quand l’anxiété prend le dessus&nbsp;! (Programme HORS-PISTE)." loading="eager">
+          <a class="atelier-haut__apercu atelier-haut__apercu--vertical" href="ateliers/{{ page.pdf }}" target="_blank" rel="noopener">
+          <img src="images/ateliers/{{ page.apercu }}" width="1000" height="1294" alt="Aperçu de la première page de l’atelier&nbsp;: La peur d’avoir peur… quand l’anxiété prend le dessus&nbsp;!" loading="eager">
         </a>
         </div>
         <div class="atelier-haut__bas">
@@ -83,16 +83,16 @@ mots_cles: "stress, évitement, exposition, zone de confort, intolérance à l�
           <div><dt>Objectifs</dt><dd><ul><li>Distinguer le stress de l’anxiété.</li><li>Expliquer la différence entre éviter une situation et s’y exposer.</li><li>Choisir des stratégies pour s’apaiser ou s’exposer à une situation.</li></ul></dd></div>
           <div><dt>Évaluation</dt><dd>Fiches du jeune et partage volontaire, sans évaluation formelle.</dd></div>
           <div><dt>Matériel requis</dt><dd>{{ page.materiel }}</dd></div>
-          {% include credits-externe.html intro="Tiré de" titre="La peur d’avoir peur… quand l’anxiété prend le dessus&nbsp;!" lien=page.lien_pdf auteur="Programme HORS-PISTE, Centre RBC d’expertise universitaire en santé mentale, Université de Sherbrooke" date="2025" licence="CC&nbsp;BY-NC&nbsp;4.0" lien_licence="https://creativecommons.org/licenses/by-nc/4.0/deed.fr" suite="pour le contenu écrit" original="Le PDF s’ouvre sur le site de l’organisme." %}
+          {% include credits-externe.html intro="PDF original, sans modification, de" titre="La peur d’avoir peur… quand l’anxiété prend le dessus&nbsp;!" lien="https://sante-mentale-jeunesse.usherbrooke.ca/wp-content/uploads/2025/08/HPs11_atelier_2_anxiete_2025-08-13-1.pdf" auteur="Programme HORS-PISTE, Centre RBC d’expertise universitaire en santé mentale, Université de Sherbrooke" date="2025" licence="CC&nbsp;BY-NC&nbsp;4.0" lien_licence="https://creativecommons.org/licenses/by-nc/4.0/deed.fr" suite="pour le contenu écrit" %}
         </dl>
       </section>
       <section aria-labelledby="titre-deroulement">
         <h2 id="titre-deroulement">Déroulement</h2>
         <ol class="animer__etapes">
-          <li>Jouer à un vrai ou faux, avec des signes de la main, pour distinguer le stress (une situation réelle) de l’anxiété (une situation anticipée) (10&nbsp;min).</li>
+          <li>Jouer à un vrai ou faux, avec des signes de la main, pour distinguer le stress (une réaction à une situation réelle) de l’anxiété (une émotion qui vient quand on anticipe une situation) (10&nbsp;min).</li>
           <li>Écouter la première partie de la capsule (5&nbsp;min).</li>
-          <li>En cercle autour d’un jeune qui incarne Sacha, se rapprocher pour illustrer l’évitement, puis s’éloigner pour illustrer l’exposition. Discuter de ce que chacun a ressenti (15&nbsp;min).</li>
-          <li>Présenter les cinq types d’intolérance&nbsp;: l’incertitude, le perfectionnisme, la responsabilité excessive, la peur du jugement et les inconforts. Chaque jeune s’évalue de 1 à 10 sur sa fiche (15&nbsp;min).</li>
+          <li>Quelques jeunes forment un cercle autour d’une personne volontaire, qui représente Sacha. Pendant la première mise en situation, le cercle se resserre&nbsp;: c’est l’évitement. Pendant la deuxième, il s’élargit&nbsp;: c’est l’exposition. Demander chaque fois à la personne au centre comment elle se sent (15&nbsp;min).</li>
+          <li>Présenter cinq types d’intolérance&nbsp;: l’incertitude, le perfectionnisme, la responsabilité excessive, la peur du jugement et les inconforts psychologiques et physiques. Repérer celles de Sacha, puis chaque jeune s’évalue de 1 à 10 sur sa fiche (15&nbsp;min).</li>
           <li>Repérer les stratégies utilisées par Sacha, distribuer la fiche de stratégies et faire l’exercice de respiration (5 à 10&nbsp;min).</li>
           <li>Écouter la deuxième partie de la capsule (5&nbsp;min), puis lancer le défi de la semaine&nbsp;: observer ses réactions devant une situation anxiogène et essayer au moins deux stratégies.</li>
         </ol>
