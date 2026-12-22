@@ -495,6 +495,10 @@ a { color: var(--vert); }
 .pied__bas p { max-width: 920px; }
 .pied__bas a { color: inherit; font-weight: 400; text-decoration: underline; text-underline-offset: 2px; }
 .pied__droits { flex: none; }
+/* Bouton d’une section du pied de page (créé par menu.js sur téléphone seulement) */
+.pied__bouton { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; min-height: 58px; padding: 0; background: none; border: 0; font-family: var(--texte); color: inherit; text-align: left; cursor: pointer; }
+.pied__chevron { flex: none; width: 18px; height: 18px; opacity: .7; transition: transform .2s ease; }
+.pied__bouton[aria-expanded="true"] .pied__chevron { transform: rotate(180deg); }
 
 /* Page À propos */
 .apropos-entete { padding-block: 44px 28px; }
@@ -581,11 +585,18 @@ a { color: var(--vert); }
   .notion h2 { font-size: 22px; }
   .notion__texte { font-size: 16px; }
   .grille-ateliers--deux { grid-template-columns: 1fr; }
-  .pied__haut { grid-template-columns: 1fr 1fr; }
-  .pied__colonne--themes { display: none; }
-  .pied__marque { grid-column: 1 / -1; }
+  /* Pied de page en accordéon sur téléphone : une ligne par section, qui s’ouvre avec le chevron. */
+  .pied__haut { display: block; padding-block: 36px 0; }
+  .pied__marque { margin-bottom: 28px; }
   .pied__slogan { font-size: 19px; }
-  .pied__bas { flex-direction: column; }
+  .pied__colonne { border-top: 1px solid rgba(23, 33, 28, .12); }
+  .pied__colonne:last-child { border-bottom: 1px solid rgba(23, 33, 28, .12); }
+  .js .pied__titre { margin: 0; }
+  .js .pied__titre, .pied__bouton { font-size: 17px; font-weight: 500; letter-spacing: 0; text-transform: none; }
+  .pied__colonne ul { gap: 14px; padding-bottom: 22px; }
+  .pied__colonne a { font-size: 16px; }
+  .js .pied__colonne:not(.pied__colonne--ouverte) ul { display: none; }
+  .pied__bas { flex-direction: column; border-top: 0; padding-top: 28px; }
   .bientot { padding-block: 40px 56px; }
   .bientot__choix { grid-template-columns: 1fr; }
   .bientot__carte .bouton { align-self: stretch; }

@@ -125,3 +125,39 @@ document.querySelectorAll('.bouton-depli').forEach(function (bouton) {
   sections.forEach(function (s) { if (s) obs.observe(s); });
   window.addEventListener('scroll', marquer, { passive: true });
 })();
+
+// Pied de page sur téléphone : chaque section devient un accordéon qui s'ouvre avec un chevron.
+// Sur ordinateur, les colonnes restent ouvertes et le titre redevient un simple titre.
+(function () {
+  var colonnes = document.querySelectorAll('.pied__colonne');
+  if (!colonnes.length || !window.matchMedia) return;
+  var mobile = window.matchMedia('(max-width: 640px)');
+  var chevron = '<svg class="pied__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg>';
+  function maj() {
+    colonnes.forEach(function (col) {
+      var titre = col.querySelector('.pied__titre');
+      var liste = col.querySelector('ul');
+      var bouton = titre.querySelector('.pied__bouton');
+      if (mobile.matches && !bouton) {
+        var texte = titre.textContent;
+        bouton = document.createElement('button');
+        bouton.type = 'button';
+        bouton.className = 'pied__bouton';
+        bouton.setAttribute('aria-controls', liste.id);
+        bouton.setAttribute('aria-expanded', col.classList.contains('pied__colonne--ouverte') ? 'true' : 'false');
+        bouton.innerHTML = '<span></span>' + chevron;
+        bouton.firstChild.textContent = texte;
+        bouton.addEventListener('click', function () {
+          var ouvert = col.classList.toggle('pied__colonne--ouverte');
+          bouton.setAttribute('aria-expanded', ouvert ? 'true' : 'false');
+        });
+        titre.textContent = '';
+        titre.appendChild(bouton);
+      } else if (!mobile.matches && bouton) {
+        titre.textContent = bouton.textContent;
+      }
+    });
+  }
+  maj();
+  if (mobile.addEventListener) mobile.addEventListener('change', maj); else mobile.addListener(maj);
+})();
