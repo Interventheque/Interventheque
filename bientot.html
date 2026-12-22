@@ -5,9 +5,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Interventhèque&nbsp;: Bientôt</title>
+  <title>Interventhèque&nbsp;: Disponible bientôt</title>
   <meta name="robots" content="noindex, nofollow">
-  <meta name="theme-color" content="#1B5B3E">
+  <meta name="theme-color" content="#134530">
 
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
@@ -15,6 +15,7 @@
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 
   <link rel="stylesheet" href="styles.css?v=61">
+  <link rel="stylesheet" href="bientot.css?v=1">
 </head>
 <body>
   <a class="lien-evitement" href="#contenu">Aller au contenu</a>
@@ -22,29 +23,22 @@
 {% include entete.html %}
 
   <main id="contenu">
-    <section class="bientot" aria-labelledby="titre-bientot">
-      <div class="conteneur bientot__contenu">
-        <p class="surtitre surtitre--ico"><svg class="surtitre__ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2" y="6" width="20" height="8" rx="1" /><path d="M17 14v7" /><path d="M7 14v7" /><path d="M17 3v3" /><path d="M7 3v3" /><path d="M10 14 2.3 6.3" /><path d="m14 6 7.7 7.7" /><path d="m8 6 8 8" /></svg>En construction</p>
-        <h1 id="titre-bientot">Cette section arrive bientôt</h1>
-        <p class="bientot__texte">Nous travaillons sur cette page. Merci de votre patience.</p>
-        <div class="bientot__choix">
-          <div class="bientot__carte">
-            <h2>Une suggestion&nbsp;?</h2>
-            <p>Dites-nous quels ateliers ou quels thèmes vous seraient utiles.</p>
-            <a class="bouton bouton--principal" href="mailto:interventheque@gmail.com?subject=Suggestion">Nous écrire</a>
-          </div>
-          <div class="bientot__carte">
-            <h2>Envie de contribuer&nbsp;?</h2>
-            <p>Partagez un atelier qui fonctionne avec vos jeunes. Votre fiche telle quelle suffit.</p>
-            <a class="bouton bouton--principal" href="https://forms.gle/kcJ83u1S3pxpbQCv7" target="_blank" rel="noopener">Partager un atelier</a>
-          </div>
+    <section class="attente" aria-labelledby="titre-bientot">
+      <div class="conteneur">
+        <div class="attente__rond">
+          <img src="images/bientot-illustration.svg" width="408" height="296" alt="">
         </div>
-        <a class="lien lien--souligne bientot__retour" href="./">Retour à l’accueil</a>
+        <h1 id="titre-bientot">On y travaille</h1>
+        <p>Cette page n’est pas prête. Un atelier que vous animez déjà pourrait aider à la remplir.</p>
+        <div class="attente__actions">
+          <a class="bouton bouton--principal bouton--grand" href="https://forms.gle/kcJ83u1S3pxpbQCv7" target="_blank" rel="noopener">Partager un atelier</a>
+          <a class="lien lien--souligne" href="ateliers/japprends-les-emotions.html">Voir l’atelier disponible</a>
+        </div>
       </div>
     </section>
   </main>
 
-{% include pied.html %}
+{% include pied-plan.html %}
 
   <script src="menu.js?v=17"></script>
 </body>

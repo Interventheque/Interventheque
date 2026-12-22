@@ -1,0 +1,69 @@
+/* Pages « Disponible bientôt » et 404 : en-tête, haut de page et pied de page en vert foncé, comme l’accueil. */
+:root { --creme: #F6F3EC; }
+
+.entete { background: var(--vert-fonce); }
+.entete--defile { background: #fff; }
+.entete:not(.entete--defile) .entete__logo img { filter: brightness(0) invert(1); opacity: .95; }
+.entete:not(.entete--defile) .menu-mobile { color: var(--creme); }
+.entete:not(.entete--defile) .menu-mobile:hover { background: rgba(255, 255, 255, .1); }
+@media (min-width: 641px) {
+  .entete:not(.entete--defile) .menu__liens > li > a,
+  .entete:not(.entete--defile) .menu__bouton { color: var(--creme); }
+  .entete:not(.entete--defile) .menu > .bouton--principal { background: var(--creme); color: var(--vert-fonce); }
+  .entete:not(.entete--defile) .menu > .bouton--principal:hover { background: #fff; }
+}
+
+.attente { background: var(--vert-fonce); color: var(--creme); text-align: center; padding-block: 48px 72px; }
+.attente__rond { width: 300px; aspect-ratio: 1; margin: 0 auto 30px; border-radius: 50%; background: var(--creme); display: flex; align-items: center; justify-content: center; }
+.attente__rond img { width: 82%; height: auto; }
+.attente h1 { font-size: clamp(36px, 5vw, 56px); line-height: 1.08; color: var(--creme); }
+.attente p { max-width: 520px; margin: 16px auto 0; font-size: 19px; color: rgba(246, 243, 236, .84); }
+.attente__actions { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 20px; margin-top: 28px; }
+.attente .bouton--principal { background: var(--creme); color: var(--vert-fonce); }
+.attente .bouton--principal:hover { background: #fff; }
+.attente .lien { color: var(--creme); }
+@media (max-width: 640px) {
+  .attente { padding-block: 28px 52px; }
+  .attente__rond { width: 240px; margin-bottom: 24px; }
+  .attente__actions { flex-direction: column; gap: 16px; }
+}
+
+/* Pied de page du même vert foncé que le haut de page; le mot Interventhèque en blanc pur pour ressortir */
+.pied { background: var(--vert-fonce); color: var(--creme); border-top: 1px solid rgba(246, 243, 236, .16); margin-top: 0; }
+.pied__slogan { color: var(--creme); }
+/* Titres de section du même crème atténué que le petit texte du bas */
+.pied__titre { color: rgba(246, 243, 236, .62); }
+/* Slogan en vert menthe, le mot Interventhèque en blanc pour ressortir */
+.pied .pied__slogan { color: #A9CDB6; }
+.pied__logo-texte { background: #FFFFFF; }
+.pied__logo-texte:hover { background: var(--creme); }
+.pied__colonne a { color: rgba(246, 243, 236, .75); }
+.pied__colonne a:hover { color: var(--creme); }
+.pied__bas { color: rgba(246, 243, 236, .62); border-top-color: rgba(246, 243, 236, .16); }
+
+/* Grand écran : les 4 colonnes serrées à droite, le slogan sur 2 lignes,
+   et le © aligné sur la colonne Légal (même grille en haut et en bas) */
+@media (min-width: 1000px) {
+  .pied .pied__haut, .pied .pied__bas { display: grid; grid-template-columns: minmax(0, 1fr) 200px 150px 110px 230px; column-gap: 40px; }
+  .pied__bas p:first-child { grid-column: 1 / 5; max-width: none; }
+  .pied__droits { grid-column: 5; }
+}
+/* Écran d’ordinateur plus étroit : le slogan n’a plus la place, il passe sur sa propre ligne au-dessus des 4 colonnes */
+@media (min-width: 1000px) and (max-width: 1399px) {
+  .pied .pied__haut, .pied .pied__bas { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .pied__marque { grid-column: 1 / -1; margin-bottom: 8px; }
+  .pied__bas p:first-child { grid-column: 1 / 4; }
+  .pied__droits { grid-column: 4; }
+}
+
+/* Pied de page « plan du site » : le slogan et 4 colonnes sur ordinateur */
+.pied__haut { grid-template-columns: minmax(0, 1.3fr) repeat(4, minmax(0, 1fr)); }
+@media (min-width: 641px) and (max-width: 1000px) {
+  .pied__haut { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .pied__marque { grid-column: 1 / -1; }
+}
+
+@media (max-width: 640px) {
+  .pied__colonne { border-color: rgba(246, 243, 236, .16); }
+  .js .pied__titre, .pied__bouton { color: rgba(246, 243, 236, .62); }
+}

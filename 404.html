@@ -1,0 +1,48 @@
+---
+---
+<!doctype html>
+<html lang="fr-CA">
+<head>
+  <meta charset="utf-8">
+  <!-- Cette page est servie à n’importe quelle adresse : les liens partent de la racine du site. À changer si le site change d’hébergement. -->
+  <base href="/Interventheque/">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Interventhèque&nbsp;: Page introuvable</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#134530">
+
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="assets/favicon-16.png" sizes="16x16" type="image/png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+
+  <link rel="stylesheet" href="styles.css?v=61">
+  <link rel="stylesheet" href="bientot.css?v=1">
+</head>
+<body>
+  <a class="lien-evitement" href="#contenu">Aller au contenu</a>
+  <script>document.querySelector('.lien-evitement').href = location.pathname + '#contenu';</script>
+
+{% include entete.html %}
+
+  <main id="contenu">
+    <section class="attente" aria-labelledby="titre-404">
+      <div class="conteneur">
+        <div class="attente__rond">
+          <img src="images/bientot-illustration.svg" width="408" height="296" alt="">
+        </div>
+        <h1 id="titre-404">Cette page n’existe pas</h1>
+        <p>Le lien est peut-être brisé, ou la page a changé d’adresse.</p>
+        <div class="attente__actions">
+          <a class="bouton bouton--principal bouton--grand" href="./">Retour à l’accueil</a>
+          <a class="lien lien--souligne" href="ateliers/japprends-les-emotions.html">Voir l’atelier disponible</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+{% include pied-plan.html %}
+
+  <script src="menu.js?v=17"></script>
+</body>
+</html>

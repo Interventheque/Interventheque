@@ -461,20 +461,6 @@ a { color: var(--vert); }
 .grille-ateliers--deux { grid-template-columns: repeat(2, 1fr); margin-top: 4px; }
 .notion__ateliers .carte { border-color: rgba(23, 33, 28, .12); }
 
-/* Page « Bientôt » */
-.surtitre--ico { display: inline-flex; align-items: center; gap: 8px; line-height: 20px; }
-.surtitre__ico { display: block; flex: none; width: 20px; height: 20px; }
-.bientot { padding-block: 72px 96px; }
-.bientot__contenu { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 18px; }
-.bientot h1 { font-size: clamp(32px, 6vw, 46px); line-height: 1.1; }
-.bientot__texte { font-size: clamp(17px, 2.2vw, 19px); max-width: 560px; color: var(--texte-2); }
-.bientot__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 8px; }
-.bientot__choix { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; width: 100%; max-width: 760px; margin-top: 10px; text-align: left; }
-.bientot__carte { display: flex; flex-direction: column; gap: 10px; background: var(--carte); border: 1px solid rgba(23, 33, 28, .08); border-radius: 16px; padding: 22px; }
-.bientot__carte h2 { font-size: 22px; line-height: 1.2; }
-.bientot__carte p { color: var(--texte-2); }
-.bientot__carte .bouton { align-self: flex-start; margin-top: auto; }
-.bientot__retour { margin-top: 8px; }
 .bouton--contour { background: transparent; color: var(--vert); box-shadow: inset 0 0 0 1.5px var(--vert); }
 .bouton--contour:hover { background: var(--doux); }
 
@@ -600,9 +586,6 @@ a { color: var(--vert); }
   .pied__colonne a { font-size: 16px; }
   .js .pied__colonne:not(.pied__colonne--ouverte) ul { display: none; }
   .pied__bas { flex-direction: column; border-top: 0; padding-top: 28px; }
-  .bientot { padding-block: 40px 56px; }
-  .bientot__choix { grid-template-columns: 1fr; }
-  .bientot__carte .bouton { align-self: stretch; }
   .apropos-entete__rangee, .apropos-corps { grid-template-columns: 1fr; }
   .apropos-entete { padding-block: 44px 32px; }
 }
@@ -677,7 +660,7 @@ a { color: var(--vert); }
 .atelier__auteur { font-size: 15px; font-weight: 600; }
 .atelier__revision { font-size: 13px; color: var(--texte-2); }
 /* Couleurs de l’accueil (essai B) sur tout le site : haut de page crème, contenu blanc cassé */
-.accueil, .theme-entete, .apropos-entete, .bientot { background: var(--haut); }
+.accueil, .theme-entete, .apropos-entete { background: var(--haut); }
 .carte__visuel { background: #F3EFE6; }
 .carte { border-color: rgba(23, 33, 28, .10); }
 .nouveautes { padding-top: 40px; }
