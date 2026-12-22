@@ -147,6 +147,7 @@
     .themes-rapides .puce { white-space: nowrap; }
     .themes-rapides ul { justify-content: flex-start; }
     .accueil--d .accueil__contenu > .accueil__illustration { grid-column: 2; grid-row: 1 / span 6; align-self: end; margin: 0 0 calc(-1 * var(--debord-illu)); }
+    .accueil--d .recherche, .themes-rapides { max-width: var(--larg-phrase, 560px); }
     /* Grand écran : le haut de l’image s’aligne sur le haut du titre */
     @media (min-width: 1280px) {
       .accueil--d .accueil__contenu > .accueil__illustration { align-self: start; margin-top: 28px; }
@@ -267,5 +268,24 @@
 {% include pied-plan.html %}
 
   <script src="menu.js?v=17"></script>
+  <script>
+  /* Ordinateur : la recherche et les bulles finissent au bout de la phrase d’accroche */
+  (function () {
+    var texte = document.querySelector('.accueil--d .accueil__texte');
+    if (!texte) return;
+    var mq = window.matchMedia('(min-width: 1000px)');
+    function ajuster() {
+      var racine = document.documentElement;
+      if (!mq.matches) { racine.style.removeProperty('--larg-phrase'); return; }
+      var r = document.createRange(); r.selectNodeContents(texte);
+      var rects = r.getClientRects(), g = Infinity, d = 0;
+      for (var i = 0; i < rects.length; i++) { g = Math.min(g, rects[i].left); d = Math.max(d, rects[i].right); }
+      if (d > g) racine.style.setProperty('--larg-phrase', Math.round(d - g) + 'px');
+    }
+    ajuster();
+    window.addEventListener('resize', ajuster);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(ajuster);
+  })();
+  </script>
 </body>
 </html>
