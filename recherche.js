@@ -150,13 +150,28 @@
   var effacer = document.querySelector('.liste__effacer');
   var etat = { age: '', theme: '' };
 
-  // Un filtre n’est offert que si au moins un atelier y répond ; une rangée, que s’il y a un vrai choix.
-  boutons.forEach(function (b) {
-    var v = b.dataset.valeur;
-    if (v) b.hidden = !ateliers.some(function (f) { return b.dataset.filtre === 'age' ? convient(f, trancheDe(v)) : f.theme === v; });
+  /* Menus des filtres : un seul ouvert à la fois ; Échap ou un clic ailleurs le ferme. */
+  var menus = Array.prototype.slice.call(document.querySelectorAll('.filtre__bouton'));
+  function choixDe(menu) { return document.getElementById(menu.getAttribute('aria-controls')); }
+  function ouvrir(menu) {
+    menus.forEach(function (m) {
+      m.setAttribute('aria-expanded', String(m === menu));
+      choixDe(m).hidden = m !== menu;
+    });
+    if (!menu) return;
+    // Près du bord droit, le menu s’aligne à droite de son bouton pour ne pas sortir de l’écran.
+    var choix = choixDe(menu), large = document.documentElement.clientWidth;
+    choix.style.left = '0px';
+    var trop = choix.getBoundingClientRect().right - (large - 12);
+    if (trop > 0) choix.style.left = -trop + 'px';
+  }
+  menus.forEach(function (m) {
+    m.addEventListener('click', function () { ouvrir(m.getAttribute('aria-expanded') === 'true' ? null : m); });
   });
-  document.querySelectorAll('.filtres__rangee').forEach(function (r) {
-    r.hidden = r.querySelectorAll('button:not([hidden])').length < 3;
+  document.addEventListener('click', function (e) { if (!e.target.closest('.filtre')) ouvrir(null); });
+  document.addEventListener('keydown', function (e) {
+    var ouvert = menus.filter(function (m) { return m.getAttribute('aria-expanded') === 'true'; })[0];
+    if (e.key === 'Escape' && ouvert) { ouvrir(null); ouvert.focus(); }
   });
   document.querySelector('.filtres').hidden = false;
 
@@ -179,19 +194,28 @@
       .sort(function (a, b) { return b.points - a.points || ateliers.indexOf(a) - ateliers.indexOf(b); })
       .forEach(function (f) { grille.insertBefore(f.li, aVenir[0] || null); });
 
-    // Âge écrit dans la recherche : le bouton de la même tranche s’allume.
-    var allume = etat.age;
-    if (!allume && ecrit.bornes) {
+    // Âge écrit dans la recherche : le menu affiche la même tranche.
+    var ageChoisi = etat.age;
+    if (!ageChoisi && ecrit.bornes) {
       var t = fiches.ages.filter(function (a) { return ecrit.bornes.min === a.min && ecrit.bornes.max === a.max; })[0];
-      allume = t ? t.id : null;
+      ageChoisi = t ? t.id : '';
     }
     boutons.forEach(function (b) {
       var v = b.dataset.valeur, parAge = b.dataset.filtre === 'age';
-      var choisi = v === (parAge ? allume : etat.theme);
+      var choisi = v === (parAge ? ageChoisi : etat.theme);
+      // Nombre d’ateliers avec ce choix, selon la recherche et l’autre filtre.
+      var nombre = ateliers.filter(function (f) {
+        return f.garde && convient(f, parAge ? trancheDe(v) : age) && (parAge ? !etat.theme || f.theme === etat.theme : !v || f.theme === v);
+      }).length;
       b.setAttribute('aria-pressed', String(choisi));
-      b.disabled = !!v && !choisi && !ateliers.some(function (f) {
-        return f.garde && convient(f, parAge ? trancheDe(v) : age) && (parAge ? !etat.theme || f.theme === etat.theme : f.theme === v);
-      });
+      b.disabled = !!v && !choisi && !nombre;
+      b.querySelector('.filtre__nombre').textContent = nombre;
+    });
+    menus.forEach(function (m) {
+      var nom = m.querySelector('[data-nom]'), choix = choixDe(m).querySelector('[aria-pressed="true"]');
+      var valeur = choix && choix.dataset.valeur ? choix.firstElementChild.textContent : '';
+      nom.textContent = nom.dataset.nom + (valeur ? '\u00a0: ' + valeur : '');
+      m.classList.toggle('filtre__bouton--actif', !!valeur);
     });
 
     var actif = !!(champ.value.trim() || etat.age || etat.theme);
@@ -269,7 +293,7 @@
     if (h && !/^(q|age|theme)=/.test(h)) return false; // une ancre, comme « Aller au contenu »
     var p = new URLSearchParams(h);
     champ.value = p.get('q') || '';
-    var existe = function (filtre, v) { return boutons.some(function (b) { return !b.hidden && b.dataset.filtre === filtre && b.dataset.valeur === v; }) ? v : ''; };
+    var existe = function (filtre, v) { return boutons.some(function (b) { return b.dataset.filtre === filtre && b.dataset.valeur === v; }) ? v : ''; };
     etat.age = existe('age', p.get('age') || '');
     etat.theme = existe('theme', p.get('theme') || '');
     return true;
@@ -289,10 +313,12 @@
   formulaire.addEventListener('submit', function (e) { e.preventDefault(); clearTimeout(delai); changer(); champ.blur(); });
   boutons.forEach(function (b) {
     b.addEventListener('click', function () {
-      // Le bouton d’âge remplace l’âge écrit dans la recherche.
+      // Le choix d’âge remplace l’âge écrit dans la recherche.
       if (b.dataset.filtre === 'age') champ.value = nettoyer(ageEcrit(champ.value).reste);
       etat[b.dataset.filtre] = b.dataset.valeur;
       changer();
+      ouvrir(null);
+      menus.filter(function (m) { return choixDe(m).contains(b); })[0].focus();
     });
   });
   effacer.addEventListener('click', function () { champ.value = ''; etat.age = etat.theme = ''; changer(); champ.focus(); });

@@ -39,6 +39,13 @@ Pour changer le menu ou le pied de page, il suffit de modifier le fichier dans `
 L'accueil (« Ajoutés récemment »), la page du thème et la page « Ateliers et outils » se mettent à jour seuls à la publication.
 La section « Autres ateliers » au bas d'une page d'atelier reste écrite à la main.
 
-Un filtre ne s'affiche que si au moins un atelier y répond. La rangée des thèmes apparaît seule quand les ateliers couvrent au moins deux thèmes.
+Dans les menus Âge et Thème de la page « Ateliers et outils », un choix sans atelier reste gris.
+
+### Ajouter un filtre (durée, type, matériel…)
+
+1. Ajouter le champ à la fiche de chaque atelier (ou à chaque version, si la réponse change selon l'âge).
+2. `ateliers.html` : copier un bloc `<div class="filtre">`, changer `choix-…` et `data-filtre`, puis ajouter le champ aux fiches lues par la recherche, au bas de la page.
+3. `recherche.js` : ajouter le filtre à `etat`, à la sélection des ateliers, au calcul des nombres et à l'adresse (`lire` et `ecrire`).
+4. À partir de quatre filtres, les regrouper sur téléphone dans un panneau ouvert par un bouton « Filtrer » (maquette A, `page-ateliers/idees-filtres.png` dans les fichiers du projet).
 
 Pour ajouter ou renommer un sous-thème : modifier la page du thème, puis `_data/themes.yml`. La définition affichée dans les résultats de recherche est lue directement dans la page du thème.

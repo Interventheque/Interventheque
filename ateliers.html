@@ -47,27 +47,28 @@
           </div>
         </form>
         </div>
-        <img class="liste-haut__image" src="images/ateliers-entete.svg?v=1" width="528" height="408" alt="">
+        <img class="liste-haut__image" src="images/ateliers-entete.svg?v=1" width="446" height="390" alt="">
       </div>
     </section>
 
     <div class="conteneur liste">
-      <div class="filtres" hidden>
-        <div class="filtres__rangee" role="group" aria-labelledby="filtre-age">
-          <span class="filtres__nom" id="filtre-age">Âge</span>
-          <div class="filtres__choix">
-            <button type="button" data-filtre="age" data-valeur="" aria-pressed="true">Tous</button>
+      <!-- Un menu par filtre. Pour en ajouter un : voir « Ajouter un filtre » dans le README. -->
+      <div class="filtres" role="group" aria-label="Filtrer les ateliers" hidden>
+        <div class="filtre">
+          <button class="filtre__bouton" type="button" aria-expanded="false" aria-controls="choix-age"><span data-nom="Âge">Âge</span><svg class="menu__fleche" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.5 4.5 L6 8 L9.5 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <div class="filtre__choix" id="choix-age" role="group" aria-label="Âge" hidden>
+            <button type="button" data-filtre="age" data-valeur="" aria-pressed="true"><span>Tous les âges</span><span class="filtre__nombre"></span></button>
 {% for a in site.data.ages %}
-            <button type="button" data-filtre="age" data-valeur="{{ a.id }}" aria-pressed="false">{{ a.nom | replace: " ", "&nbsp;" }}&nbsp;ans</button>
+            <button type="button" data-filtre="age" data-valeur="{{ a.id }}" aria-pressed="false"><span>{{ a.nom | replace: " ", "&nbsp;" }}&nbsp;ans</span><span class="filtre__nombre"></span></button>
 {% endfor %}
           </div>
         </div>
-        <div class="filtres__rangee" role="group" aria-labelledby="filtre-theme">
-          <span class="filtres__nom" id="filtre-theme">Thème</span>
-          <div class="filtres__choix">
-            <button type="button" data-filtre="theme" data-valeur="" aria-pressed="true">Tous</button>
+        <div class="filtre">
+          <button class="filtre__bouton" type="button" aria-expanded="false" aria-controls="choix-theme"><span data-nom="Thème">Thème</span><svg class="menu__fleche" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.5 4.5 L6 8 L9.5 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <div class="filtre__choix" id="choix-theme" role="group" aria-label="Thème" hidden>
+            <button type="button" data-filtre="theme" data-valeur="" aria-pressed="true"><span>Tous les thèmes</span><span class="filtre__nombre"></span></button>
 {% for t in site.data.themes %}
-            <button type="button" data-filtre="theme" data-valeur="{{ t.id }}" aria-pressed="false">{{ t.nom }}</button>
+            <button type="button" data-filtre="theme" data-valeur="{{ t.id }}" aria-pressed="false"><span>{{ t.nom }}</span><span class="filtre__nombre"></span></button>
 {% endfor %}
           </div>
         </div>

@@ -5,7 +5,7 @@
 .liste-haut__grille { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 56px; align-items: end; }
 .liste-haut__grille > div { padding-bottom: 48px; }
 /* Les pieds dépassent un peu sur le blanc cassé, comme sur les pages de thème */
-.liste-haut__image { width: auto; height: 300px; margin: -12px 0 -16px; position: relative; z-index: 1; }
+.liste-haut__image { width: auto; height: 290px; margin: -12px 0 -14px; position: relative; z-index: 1; }
 .liste-haut .fil ol { margin-bottom: 22px; }
 .liste-haut .recherche { max-width: 640px; margin-top: 24px; }
 .liste-haut .recherche__champ { border-color: transparent; }
@@ -13,17 +13,23 @@
 
 .liste { padding-block: 40px 72px; }
 
-/* Filtres */
-.filtres { display: grid; gap: 14px; margin-bottom: 36px; }
-.filtres__rangee { display: grid; grid-template-columns: 64px minmax(0, 1fr); align-items: center; }
-.filtres__nom { font-size: 15px; font-weight: 600; color: var(--texte-2); }
-.filtres__choix { display: flex; flex-wrap: wrap; gap: 8px; }
-.filtres button { flex: none; min-height: 44px; padding: 0 17px; border-radius: 999px; font: 600 15px/1 var(--texte); cursor: pointer;
+/* Filtres : un menu par filtre, sur une ligne */
+.filtres { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 32px; }
+.filtre { position: relative; }
+.filtre__bouton { display: inline-flex; align-items: center; gap: 9px; min-height: 44px; padding: 0 18px; border-radius: 999px; font: 600 15px/1.2 var(--texte); text-align: left; cursor: pointer;
   background: #fff; color: var(--encre); border: 1px solid rgba(23, 33, 28, .24); transition: background-color .15s ease; }
-.filtres button:hover { background: var(--doux); }
-.filtres button[aria-pressed="true"] { background: var(--vert-fonce); border-color: var(--vert-fonce); color: #fff; }
-/* Ne donnerait aucun atelier avec la recherche ou l’autre filtre en cours */
-.filtres button:disabled { background: transparent; color: rgba(74, 90, 81, .7); border-style: dashed; cursor: default; }
+.filtre__bouton:hover { background: var(--doux); }
+.filtre__bouton--actif, .filtre__bouton--actif:hover { background: var(--vert-fonce); border-color: var(--vert-fonce); color: #fff; }
+.filtre__bouton[aria-expanded="true"] .menu__fleche { transform: rotate(180deg); }
+.filtre__bouton .menu__fleche { flex: none; }
+.filtre__choix { position: absolute; top: calc(100% + 8px); left: 0; z-index: 20; width: max-content; min-width: 230px; max-width: calc(100vw - 2 * var(--marge)); padding: 6px;
+  background: var(--carte); border: 1px solid rgba(23, 33, 28, .12); border-radius: 12px; box-shadow: 0 12px 32px rgba(23, 33, 28, .16); }
+.filtre__choix button { display: flex; align-items: center; justify-content: space-between; gap: 24px; width: 100%; min-height: 44px; padding: 8px 12px; border: 0; border-radius: 8px; background: none; font: 500 15px/1.3 var(--texte); color: var(--encre); text-align: left; cursor: pointer; }
+.filtre__choix button:hover { background: var(--fond); }
+.filtre__choix button[aria-pressed="true"] { background: var(--doux); font-weight: 600; }
+.filtre__nombre { font-weight: 400; font-size: 14px; color: var(--texte-2); }
+/* Aucun atelier pour l’instant, avec la recherche ou l’autre filtre en cours */
+.filtre__choix button:disabled { background: none; color: rgba(74, 90, 81, .75); cursor: default; }
 
 /* Résultats */
 .liste__entete { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 20px; margin-bottom: 16px; }
@@ -68,11 +74,7 @@
   .liste__entete h2, .notions-liste h2, .notions-trouvees h2 { font-size: 24px; }
   .notions-trouvees { margin-top: 44px; }
   .liste__vide { font-size: 16px; }
-  /* Une ligne par filtre, qui défile de côté jusqu’au bord de l’écran */
-  .filtres { margin-bottom: 26px; }
-  .filtres__rangee { grid-template-columns: minmax(0, 1fr); gap: 6px; }
-  .filtres__choix { flex-wrap: nowrap; overflow-x: auto; margin-inline: calc(-1 * var(--marge)); padding: 3px var(--marge); scrollbar-width: none; }
-  .filtres__choix::-webkit-scrollbar { display: none; }
+  .filtres { margin-bottom: 26px; gap: 8px; }
   .notions-liste { margin-top: 48px; }
 }
 @media (max-width: 560px) {
