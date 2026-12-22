@@ -17,3 +17,15 @@ Le site est fait en HTML et CSS tout simples (palette Pousse), publié avec GitH
 - `polices/` : les polices Young Serif et Instrument Sans, hébergées sur le site (licence OFL), pour ne pas passer par Google Fonts
 
 Pour changer le menu ou le pied de page, il suffit de modifier le fichier dans `_includes/` : toutes les pages suivent.
+
+## Ajouter un atelier
+
+1. Mettre le PDF et la page de l'atelier dans `ateliers/` (copier `japprends-les-emotions.html`), et l'aperçu dans `images/ateliers/`.
+2. Remplir la fiche en tête de la page :
+   - `type_page: atelier`, `titre`, `theme` (`emotions`, `connaissance-de-soi`, `sante` ou `communication-relations`)
+   - `sous_theme` : l'ancre du sous-thème dans la page du thème (ex. `nommer`)
+   - `age` (sans « ans »), `duree`, `apercu` (nom du fichier), `ajoute` (AAAA-MM-JJ)
+   - `apercu_vertical: true` si l'aperçu est en hauteur
+
+L'accueil (« Ajoutés récemment ») et la page du thème se mettent à jour seuls à la publication.
+La section « Autres ateliers » au bas d'une page d'atelier reste écrite à la main.

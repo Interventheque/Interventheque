@@ -15,7 +15,7 @@
   <link rel="icon" href="assets/favicon-16.png" sizes="16x16" type="image/png">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 
-  <link rel="stylesheet" href="styles.css?v=61">
+  <link rel="stylesheet" href="styles.css?v=62">
   <style>
   /* Page d’accueil (issue de l’essai D) : haut de page vert foncé. */
   :root { --creme: #F6F3EC; }
@@ -119,6 +119,9 @@
     .pied__haut { grid-template-columns: repeat(4, minmax(0, 1fr)); }
     .pied__marque { grid-column: 1 / -1; }
   }
+
+  /* Cartes récentes : même hauteur de visuel, qu’il y ait un aperçu ou une vignette */
+  .nouveautes .carte__visuel { height: auto; aspect-ratio: 16 / 9; }
 
   /* Textes propres à l’ordinateur ou au téléphone */
   .ordi-seul { display: none; }
@@ -232,32 +235,7 @@
           <a class="lien" href="bientot.html">Tous les ateliers</a>
         </div>
 
-        <ul class="grille-ateliers">
-          <li>
-            <article class="carte">
-              <div class="carte__visuel"><img class="carte__vignette" src="images/vignettes/nommer.webp?v=1" width="125" height="160" alt=""><a class="etiquette etiquette--lien" href="emotions.html">Émotions</a></div>
-              <h3 class="carte__titre">[À venir]</h3>
-              <p class="carte__infos"><span><svg class="ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></svg><span class="visuellement-cache">Âge : </span>8 à 12&nbsp;ans</span><span><svg class="ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><span class="visuellement-cache">Durée : </span>45 à 60&nbsp;min</span></p>
-              <a class="lien lien--souligne" href="bientot.html">Voir l'atelier<span class="visuellement-cache"> : atelier à venir</span></a>
-            </article>
-          </li>
-          <li>
-            <article class="carte">
-              <div class="carte__visuel"><img class="carte__vignette" src="images/vignettes/strategies.webp?v=2" width="156" height="160" alt=""><a class="etiquette etiquette--lien" href="emotions.html">Émotions</a></div>
-              <h3 class="carte__titre">[À venir]</h3>
-              <p class="carte__infos"><span><svg class="ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></svg><span class="visuellement-cache">Âge : </span>12 à 17&nbsp;ans</span><span><svg class="ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><span class="visuellement-cache">Durée : </span>45 à 60&nbsp;min</span></p>
-              <a class="lien lien--souligne" href="bientot.html">Voir l'atelier<span class="visuellement-cache"> : atelier à venir</span></a>
-            </article>
-          </li>
-          <li>
-            <article class="carte">
-              <div class="carte__visuel"><img class="carte__vignette" src="images/vignettes/pleine-conscience.webp?v=1" width="106" height="160" alt=""><a class="etiquette etiquette--lien" href="emotions.html">Émotions</a></div>
-              <h3 class="carte__titre">[À venir]</h3>
-              <p class="carte__infos"><span><svg class="ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></svg><span class="visuellement-cache">Âge : </span>14 à 17&nbsp;ans</span><span><svg class="ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><span class="visuellement-cache">Durée : </span>30 à 45&nbsp;min</span></p>
-              <a class="lien lien--souligne" href="bientot.html">Voir l'atelier<span class="visuellement-cache"> : atelier à venir</span></a>
-            </article>
-          </li>
-        </ul>
+{% include cartes-recentes.html %}
       </div>
     </section>
 

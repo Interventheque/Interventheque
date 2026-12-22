@@ -1,0 +1,20 @@
+{% comment %}
+  Ateliers d'un sous-thème, du plus récent au plus ancien.
+  places : nombre minimal de cartes, complété par des cartes « Atelier à venir ».
+{% endcomment %}
+{% assign liste = site.pages | where: "type_page", "atelier" | where: "theme", include.theme | where: "sous_theme", include.sous_theme | sort: "ajoute" | reverse %}
+            <ul class="grille-ateliers grille-ateliers--deux">
+{% for atelier in liste %}
+              <li>
+{% include carte-atelier.html atelier=atelier niveau="h4" %}
+              </li>
+{% endfor %}
+{% assign manque = include.places | minus: liste.size %}
+{% if manque > 0 %}{% for i in (1..manque) %}
+              <li>
+                <article class="carte carte--venir">
+                  <h4 class="carte__titre">Atelier à venir</h4>
+                </article>
+              </li>
+{% endfor %}{% endif %}
+            </ul>
