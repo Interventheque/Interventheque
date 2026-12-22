@@ -143,7 +143,9 @@
   /* ---- Affichage ---- */
   var boutons = Array.prototype.slice.call(document.querySelectorAll('[data-filtre]'));
   var titre = document.getElementById('titre-resultats');
-  var titreNotions = document.getElementById('titre-notions');
+  var liste = document.getElementById('notions');
+  var bloc = document.getElementById('notions-trouvees');
+  var plus = document.querySelector('.notions-trouvees__plus');
   var vide = document.querySelector('.liste__vide');
   var effacer = document.querySelector('.liste__effacer');
   var etat = { age: '', theme: '' };
@@ -202,29 +204,63 @@
     aVenir.forEach(function (li) { li.hidden = actif; });
     grille.hidden = !n;
 
-    // Notions : toutes au départ, puis seulement celles qui répondent aux mots cherchés.
-    var nb = 0;
-    notions.forEach(function (f) {
-      f.li.hidden = !(f.garde && (!etat.theme || f.theme === etat.theme));
-      if (!f.li.hidden) nb++;
-    });
-    var secours = !nb; // rien nulle part : on propose les quatre thèmes
-    if (secours) notions.forEach(function (f) { f.li.hidden = false; });
+    // Notions : en cartes si la recherche en trouve, sinon la liste complète par thème.
+    var trouvees = mots.length ? notions.filter(function (f) { return f.garde && (!etat.theme || f.theme === etat.theme); })
+      .sort(function (a, b) { return b.points - a.points || notions.indexOf(a) - notions.indexOf(b); }) : [];
+    montrerNotions(trouvees);
+    liste.hidden = trouvees.length > 0;
+    notions.forEach(function (f) { f.li.hidden = !!etat.theme && !mots.length && f.theme !== etat.theme; });
     document.querySelectorAll('.notions-liste__theme').forEach(function (d) { d.hidden = !d.querySelector('li:not([hidden])'); });
-    titreNotions.textContent = mots.length && !secours ? (nb > 1 ? 'Notions liées' : 'Notion liée') : 'Explorer par thème';
-    // Sur téléphone, seuls les quatre thèmes s’affichent tant qu’on ne cherche rien de précis.
-    document.getElementById('notions').classList.toggle('notions-liste--courte', secours || (!mots.length && !etat.theme));
+    // Sur téléphone, seuls les quatre thèmes s’affichent tant qu’on ne choisit pas un thème.
+    liste.classList.toggle('notions-liste--courte', !etat.theme || mots.length > 0);
 
     vide.hidden = n > 0;
     if (!n) {
-      vide.textContent = (!mots.length || secours ? 'Essayez un autre mot, ou explorez les thèmes ci-dessous.'
-        : (nb > 1 ? 'Des notions du site en parlent' : 'Une notion du site en parle') + ', juste en dessous.')
-        + ' Vous animez déjà un atelier sur ce sujet\u00a0? ';
+      vide.textContent = (trouvees.length ? 'Il n’y a pas encore d’atelier sur ce sujet, mais le site l’explique ci-dessous.'
+        : 'Essayez un autre mot, ou explorez les thèmes ci-dessous.') + ' Vous en animez un\u00a0? ';
       var lien = document.createElement('a');
       lien.href = 'https://forms.gle/kcJ83u1S3pxpbQCv7'; lien.target = '_blank'; lien.rel = 'noopener';
       lien.textContent = 'Partagez-le';
       vide.append(lien, '.');
     }
+  }
+
+  /* ---- Cartes de notion ---- */
+  function element(balise, classe, texte) {
+    var e = document.createElement(balise);
+    e.className = classe;
+    if (texte) e.textContent = texte;
+    return e;
+  }
+  // Début de la définition affichée sur la page du thème, sans les numéros de référence.
+  function extrait(html) {
+    var texte = new DOMParser().parseFromString(String(html || '').replace(/<sup>.*?<\/sup>/g, ''), 'text/html').body.textContent.trim();
+    var phrases = texte.match(/[^.!?]+[.!?]+(?=\s|$)/g) || [texte], garde = '';
+    while (phrases.length && garde.length < 60) garde += phrases.shift();
+    return garde.trim();
+  }
+  function carteNotion(f) {
+    var li = document.createElement('li'), carte = element('article', 'carte carte--notion');
+    var lien = element('a', 'lien lien--souligne', 'Lire la notion');
+    lien.href = f.lien;
+    lien.append(element('span', 'visuellement-cache', ' : ' + f.titre));
+    carte.append(element('p', 'carte__genre', 'Notion · ' + f.nomTheme), element('h3', 'carte__titre', f.titre), element('p', 'carte__definition', extrait(f.definition)), lien);
+    li.append(carte);
+    return li;
+  }
+  function montrerNotions(trouvees) {
+    var ul = bloc.querySelector('ul'), PREMIERES = 3;
+    bloc.hidden = !trouvees.length;
+    ul.replaceChildren.apply(ul, trouvees.slice(0, PREMIERES).map(carteNotion));
+    var reste = trouvees.slice(PREMIERES);
+    plus.hidden = !reste.length;
+    plus.textContent = reste.length > 1 ? 'Voir ' + reste.length + ' autres notions' : 'Voir une autre notion';
+    plus.onclick = function () {
+      var cartes = reste.map(carteNotion);
+      ul.append.apply(ul, cartes);
+      plus.hidden = true;
+      cartes[0].querySelector('a').focus();
+    };
   }
 
   /* ---- Adresse ---- */

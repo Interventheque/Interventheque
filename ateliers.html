@@ -29,7 +29,8 @@
 
   <main id="contenu">
     <section class="theme-haut liste-haut" aria-labelledby="titre-page">
-      <div class="conteneur">
+      <div class="conteneur liste-haut__grille">
+        <div>
         <nav class="fil" aria-label="Fil d’Ariane">
           <ol>
             <li><a href="./">Accueil</a></li>
@@ -45,6 +46,8 @@
             <input id="champ-recherche" type="search" enterkeyhint="search" placeholder="Fatigue, colère, 12 à 14 ans…" autocomplete="off">
           </div>
         </form>
+        </div>
+        <img class="liste-haut__image" src="images/ateliers-entete.svg?v=1" width="528" height="408" alt="">
       </div>
     </section>
 
@@ -92,6 +95,13 @@
         <p class="liste__vide" hidden></p>
       </section>
 
+      <section class="notions-trouvees" id="notions-trouvees" aria-labelledby="titre-trouvees" hidden>
+        <h2 id="titre-trouvees">Pour comprendre</h2>
+        <p class="notions-trouvees__note">Des explications courtes sur ce sujet. Ce ne sont pas des ateliers.</p>
+        <ul class="grille-ateliers"></ul>
+        <button class="bouton bouton--contour notions-trouvees__plus" type="button" hidden></button>
+      </section>
+
       <section class="notions-liste notions-liste--courte" id="notions" aria-labelledby="titre-notions">
         <h2 id="titre-notions">Explorer par thème</h2>
         <div class="notions-liste__themes">
@@ -128,8 +138,8 @@
 {"ages": {{ site.data.ages | jsonify }},
 "ateliers": [{% for a in ateliers %}{% assign t = site.data.themes | where: "id", a.theme | first %}{% assign s = t.sous_themes | where: "id", a.sous_theme | first %}{% capture textes %}{{ a.texte }}{% for v in a.versions %} {{ v.texte }} {{ v.objectifs | join: " " }}{% endfor %}{% endcapture %}
 {"titre": {{ a.titre | jsonify }}, "theme": {{ a.theme | jsonify }}, "nomTheme": {{ t.nom | jsonify }}, "notion": {{ s.nom | jsonify }}, "age": {{ a.age | jsonify }}, "mots": {{ a.mots_cles | jsonify }}, "competence": {{ a.competence | jsonify }}, "texte": {{ textes | strip_html | jsonify }}, "versions": [{% for v in a.versions %}{"id": {{ v.id | jsonify }}, "age": {{ v.age | jsonify }}, "duree": {{ v.duree | jsonify }}, "apercu": {{ v.apercu | jsonify }}}{% unless forloop.last %}, {% endunless %}{% endfor %}]}{% unless forloop.last %},{% endunless %}{% endfor %}],
-"notions": [{% for t in site.data.themes %}{% for s in t.sous_themes %}
-{"titre": {{ s.nom | jsonify }}, "theme": {{ t.id | jsonify }}, "nomTheme": {{ t.nom | jsonify }}, "mots": {{ s.mots | jsonify }}}{% unless forloop.last and forloop.parentloop.last %},{% endunless %}{% endfor %}{% endfor %}]}
+"notions": [{% for t in site.data.themes %}{% assign fichier = t.id | append: ".html" %}{% assign p = site.pages | where: "path", fichier | first %}{% for s in t.sous_themes %}{% capture ancre %}id="{{ s.id }}"{% endcapture %}{% assign definition = p.content | split: ancre | slice: 1, 1 | first | split: 'class="sous-theme__texte">' | slice: 1, 1 | first | split: "</p>" | first %}
+{"lien": "{{ t.id }}.html#{{ s.id }}", "definition": {{ definition | jsonify }}, "titre": {{ s.nom | jsonify }}, "theme": {{ t.id | jsonify }}, "nomTheme": {{ t.nom | jsonify }}, "mots": {{ s.mots | jsonify }}}{% unless forloop.last and forloop.parentloop.last %},{% endunless %}{% endfor %}{% endfor %}]}
   </script>
   <script src="menu.js?v=17"></script>
   <script src="recherche.js?v=1"></script>

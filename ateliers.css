@@ -2,7 +2,10 @@
    À charger après styles.css, bientot.css et theme.css. */
 [hidden] { display: none !important; }
 
-.liste-haut { padding-bottom: 48px; }
+.liste-haut__grille { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 56px; align-items: end; }
+.liste-haut__grille > div { padding-bottom: 48px; }
+/* Les pieds dépassent un peu sur le blanc cassé, comme sur les pages de thème */
+.liste-haut__image { width: auto; height: 300px; margin: -12px 0 -16px; position: relative; z-index: 1; }
 .liste-haut .fil ol { margin-bottom: 22px; }
 .liste-haut .recherche { max-width: 640px; margin-top: 24px; }
 .liste-haut .recherche__champ { border-color: transparent; }
@@ -30,6 +33,15 @@
 .liste__vide { font-size: 17px; max-width: 62ch; color: var(--texte-2); }
 .liste__vide a { font-weight: 600; }
 
+/* Notions trouvées : cartes crème sans image, pour ne pas les confondre avec un atelier */
+.notions-trouvees { margin-top: 56px; }
+.notions-trouvees h2 { font-size: 28px; line-height: 1.2; }
+.notions-trouvees__note { margin: 4px 0 16px; color: var(--texte-2); }
+.notions-trouvees__plus { margin-top: 18px; }
+.carte--notion { background: var(--haut); border-color: rgba(27, 91, 62, .18); gap: 10px; }
+.carte__genre { font-size: 14px; font-weight: 600; color: var(--vert); }
+.carte__definition { font-size: 16px; color: var(--texte-2); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 5; overflow: hidden; }
+
 /* Notions : quatre colonnes, une par thème */
 .notions-liste { margin-top: 64px; }
 .notions-liste h2 { margin-bottom: 20px; }
@@ -46,11 +58,15 @@
   .liste__a-venir { display: none; }
 }
 @media (max-width: 760px) {
-  .liste-haut { padding-bottom: 32px; }
+  .liste-haut__grille { grid-template-columns: minmax(0, 1fr); }
+  .liste-haut__grille > div { padding-bottom: 32px; }
+  /* Téléphone : pas d’image, pour voir les ateliers sans défiler */
+  .liste-haut__image { display: none; }
   .liste-haut .fil ol { margin-bottom: 16px; }
   .liste-haut .recherche { margin-top: 18px; }
   .liste { padding-block: 26px 52px; }
-  .liste__entete h2, .notions-liste h2 { font-size: 24px; }
+  .liste__entete h2, .notions-liste h2, .notions-trouvees h2 { font-size: 24px; }
+  .notions-trouvees { margin-top: 44px; }
   .liste__vide { font-size: 16px; }
   /* Une ligne par filtre, qui défile de côté jusqu’au bord de l’écran */
   .filtres { margin-bottom: 26px; }
@@ -67,3 +83,4 @@
   .js .notions-liste--courte h3 { padding: 0; }
   .js .notions-liste--courte h3 a { display: block; padding: 14px 0; }
 }
+@media (min-width: 761px) and (max-width: 900px) { .liste-haut__image { height: 230px; } .liste-haut__grille { column-gap: 32px; } }

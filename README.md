@@ -41,4 +41,4 @@ La section « Autres ateliers » au bas d'une page d'atelier reste écrite à la
 
 Un filtre ne s'affiche que si au moins un atelier y répond. La rangée des thèmes apparaît seule quand les ateliers couvrent au moins deux thèmes.
 
-Pour ajouter ou renommer un sous-thème : modifier la page du thème, puis `_data/themes.yml`.
+Pour ajouter ou renommer un sous-thème : modifier la page du thème, puis `_data/themes.yml`. La définition affichée dans les résultats de recherche est lue directement dans la page du thème.
