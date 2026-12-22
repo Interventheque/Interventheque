@@ -144,7 +144,7 @@
     .accueil--d .recherche .bouton { position: absolute; top: 6px; right: 6px; bottom: 6px; padding: 0 18px; font-size: 15px; border-radius: 9px; }
     .themes-rapides { display: flex; flex-wrap: nowrap; align-items: center; gap: 8px; max-width: 560px; width: 100%; margin-top: 16px; margin-bottom: 64px; }
     .themes-rapides ul { display: contents; }
-    .themes-rapides .puce { white-space: nowrap; }
+    .themes-rapides .puce { white-space: nowrap; padding-inline: 12px; }
     .themes-rapides ul { justify-content: flex-start; }
     .accueil--d .accueil__contenu > .accueil__illustration { grid-column: 2; grid-row: 1 / span 6; align-self: end; margin: 0 0 calc(-1 * var(--debord-illu)); }
     .accueil--d .recherche, .themes-rapides { max-width: var(--larg-phrase, 560px); }
@@ -162,6 +162,10 @@
     .themes-rapides { gap: 6px; }
     .themes-rapides .puce { font-size: 14px; padding: 6px 11px; }
   }
+  @media (min-width: 1000px) and (max-width: 1179px) {
+    .themes-rapides { gap: 5px; }
+    .themes-rapides .puce { font-size: 13px; padding: 6px 7px; }
+  }
 
   /* Téléphone : titre plus compact, pour voir la recherche et les thèmes sans défiler */
   @media (max-width: 640px) {
@@ -170,7 +174,7 @@
     .accueil--d .surtitre { font-size: 12px; }
     .accueil--d h1 { font-size: 31px; line-height: 1.12; margin-block: 2px; }
     .accueil--d .accueil__texte { font-size: 16px; }
-    .themes-rapides ul { flex-wrap: nowrap; gap: 6px; }
+    .themes-rapides ul { display: grid; grid-template-columns: auto auto; gap: 6px; }
     .puce { font-size: 14px; min-height: 36px; padding: 6px 13px; white-space: nowrap; }
     :root { --larg-illu: min(340px, calc(100vw - 48px)); }
     .accueil__illustration { margin-top: 10px; }
@@ -206,8 +210,9 @@
         <nav class="themes-rapides" aria-label="Explorer par thème">
           <ul>
             <li><a class="puce" href="emotions.html">Émotions</a></li>
+            <li><a class="puce" href="connaissance-de-soi.html">Connaissance de soi</a></li>
             <li><a class="puce" href="sante.html">Santé</a></li>
-            <li><a class="puce" href="communication-relations.html">Communication<span class="ordi-seul">&nbsp;et relations</span></a></li>
+            <li><a class="puce" href="communication-relations.html">Communication</a></li>
           </ul>
         </nav>
 

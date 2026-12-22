@@ -16,6 +16,8 @@
 .theme-haut__image { width: var(--larg-image); height: auto; position: relative; z-index: 1; margin-bottom: calc(var(--larg-image) * -.045); }
 /* Santé : illustration presque carrée */
 .theme-haut__image--sante { width: calc(var(--larg-image) * .74); justify-self: center; margin-bottom: calc(var(--larg-image) * -.022); }
+/* Connaissance de soi : illustration presque carrée, ombre à cheval sur la ligne */
+.theme-haut__image--soi { width: calc(var(--larg-image) * .78); justify-self: center; margin-bottom: calc(var(--larg-image) * -.045); }
 /* Communication : personnages coupés aux jambes, posés sur la ligne */
 .theme-haut__image--ligne { margin-bottom: 0; }
 
