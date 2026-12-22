@@ -40,7 +40,7 @@ mots_cles: "persévérance, effort, but, étapes, projet, papier mâché, masque
   <link rel="stylesheet" href="styles.css?v=64">
   <link rel="stylesheet" href="bientot.css?v=3">
   <link rel="stylesheet" href="theme.css?v=11">
-  <link rel="stylesheet" href="atelier.css?v=7">
+  <link rel="stylesheet" href="atelier.css?v=8">
   <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
@@ -60,7 +60,7 @@ mots_cles: "persévérance, effort, but, étapes, projet, papier mâché, masque
         </nav>
         <div class="atelier-haut__grille">
           <div class="atelier-haut__texte">
-            <h1 id="titre-atelier">Je persévère&nbsp;!</h1>
+{% include titre-atelier.html %}
             <p class="theme-haut__texte">{{ page.texte }}</p>
             <p class="atelier-haut__actions"><a class="bouton bouton--principal bouton--grand" href="ateliers/{{ page.pdf }}" target="_blank" rel="noopener">Ouvrir le PDF</a>{% include bouton-courriel.html atelier=page %}</p>
           </div>

@@ -1,0 +1,120 @@
+---
+# Fiche de l'atelier : remplit l'accueil et la page de thème
+type_page: atelier
+titre: "Pas de dodo pour Léo&nbsp;: j’apprends à m’apaiser"
+theme: sante
+sous_theme: sommeil
+age: "5 à 6"
+duree: "30 à 45 min"
+apercu: "pas-de-dodo-pour-leo-apercu.webp?v=1"
+apercu_vertical: true
+ajoute: 2026-12-22
+type_ressource: atelier
+texte: "Léo a trop d’énergie pour aller dormir. Avec lui, les enfants essaient trois façons de s’apaiser&nbsp;: la respiration bedon, les mouvements conscients et le sablier."
+competence: "Utiliser des habitudes de vie qui contribuent au bien-être."
+niveau: "maternelle 5&nbsp;ans"
+groupe: "Groupe-classe"
+materiel: "Une peluche, une poupée ou une figurine par enfant, un gros sablier (ou un pot d’eau et de paillettes), fiche à colorier (dans le PDF). Facultatif&nbsp;: musique douce."
+pdf: "Pas-de-dodo-pour-Leo_5-6-ans_HORS-PISTE.pdf"
+auteur: "Programme HORS-PISTE, Centre RBC, Université de Sherbrooke"
+licence: "Diffusion non commerciale permise, avec mention de la source"
+# Mots-clés de la recherche : jamais affichés, mais visibles dans le code (rien de privé)
+mots_cles: "dodo, coucher, calme, respiration, peluche, sablier, relaxation, détente, histoire, énergie, routine, HORS-PISTE"
+---
+<!doctype html>
+<html lang="fr-CA">
+<head>
+  <meta charset="utf-8">
+  <base href="../">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Interventhèque&nbsp;: Pas de dodo pour Léo&nbsp;: j’apprends à m’apaiser</title>
+  <meta name="description" content="Léo a trop d’énergie pour aller dormir. Avec lui, les enfants essaient trois façons de s’apaiser&nbsp;: la respiration bedon, les mouvements conscients et le sablier. 5 à 6 ans, 30 à 45 min.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#134530">
+
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="assets/favicon-16.png" sizes="16x16" type="image/png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+
+  <link rel="stylesheet" href="styles.css?v=64">
+  <link rel="stylesheet" href="bientot.css?v=3">
+  <link rel="stylesheet" href="theme.css?v=11">
+  <link rel="stylesheet" href="atelier.css?v=8">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <a class="lien-evitement" href="ateliers/pas-de-dodo-pour-leo.html#contenu">Aller au contenu</a>
+
+{% include entete.html %}
+
+  <main id="contenu">
+    <section class="theme-haut atelier-haut" aria-labelledby="titre-atelier">
+      <div class="conteneur">
+        <nav class="fil" aria-label="Fil d’Ariane">
+          <ol>
+            <li><a href="./">Accueil</a></li>
+            <li><a href="sante.html">Santé</a></li>
+            <li><a href="sante.html#sommeil">Le sommeil</a></li>
+          </ol>
+        </nav>
+        <div class="atelier-haut__grille">
+          <div class="atelier-haut__texte">
+{% include titre-atelier.html %}
+            <p class="theme-haut__texte">{{ page.texte }}</p>
+            <p class="atelier-haut__actions"><a class="bouton bouton--principal bouton--grand" href="ateliers/{{ page.pdf }}" target="_blank" rel="noopener">Ouvrir le PDF</a>{% include bouton-courriel.html atelier=page %}</p>
+          </div>
+          <a class="atelier-haut__apercu atelier-haut__apercu--vertical" href="ateliers/{{ page.pdf }}" target="_blank" rel="noopener">
+          <img src="images/ateliers/{{ page.apercu }}" width="1000" height="1294" alt="Aperçu de la première page de l’atelier&nbsp;: Pas de dodo pour Léo&nbsp;: j’apprends à m’apaiser" loading="eager">
+        </a>
+        </div>
+        <div class="atelier-haut__bas">
+          <p class="atelier__signature"><span class="atelier__signature-texte"><span class="atelier__auteur">Par le Programme HORS-PISTE, Université de Sherbrooke</span><span class="atelier__revision">Ressource externe, publiée en août&nbsp;2023</span></span></p>
+          {% include infos-atelier.html age=page.age niveau=page.niveau groupe=page.groupe duree=page.duree %}
+        </div>
+      </div>
+    </section>
+
+    <div class="conteneur animer">
+      <section aria-labelledby="titre-bref">
+        <h2 id="titre-bref">L’atelier en bref</h2>
+        <dl class="animer__liste">
+          <div><dt>Compétence</dt><dd>{{ page.competence }}</dd></div>
+          <div><dt>Objectifs</dt><dd><ul><li>Essayer trois façons de s’apaiser.</li><li>Dire laquelle fait le plus de bien.</li><li>Dessiner son propre moyen de se calmer.</li></ul></dd></div>
+          <div><dt>Évaluation</dt><dd>Échange en groupe et fiche à colorier.</dd></div>
+          <div><dt>Matériel requis</dt><dd>{{ page.materiel }}</dd></div>
+          {% include credits-externe.html intro="PDF original, sans modification, de" titre="Pas de dodo pour Léo&nbsp;: j’apprends à m’apaiser" lien="https://sante-mentale-jeunesse.usherbrooke.ca/wp-content/uploads/2023/08/M5.4_Pas_de_dodo_pour_Leo_2023-2024.pdf" auteur="Programme HORS-PISTE, Centre RBC d’expertise universitaire en santé mentale, Université de Sherbrooke" date="2023" sous="dont" licence="l’avis aux lecteurs" lien_licence="https://sante-mentale-jeunesse.usherbrooke.ca/" suite="permet la diffusion non commerciale, avec mention de la source" %}
+        </dl>
+      </section>
+      <section aria-labelledby="titre-deroulement">
+        <h2 id="titre-deroulement">Déroulement</h2>
+        <ol class="animer__etapes">
+          <li>Au besoin, revenir sur l’atelier précédent du programme. Lire l’histoire&nbsp;: au camp, c’est l’heure de dormir, mais Léo danse comme une tornade et n’arrive pas à s’arrêter.</li>
+          <li>Demander aux enfants s’il leur arrive de se sentir comme Léo quand il faudrait être calme.</li>
+          <li>Respiration bedon&nbsp;: couchés sur le dos, une peluche sur le ventre, les enfants inspirent par le nez pour la faire monter, puis relâchent. Guider au moins dix respirations.</li>
+          <li>Mouvements conscients&nbsp;: serrer les poings cinq secondes, puis relâcher, trois fois. Faire de même en pressant les mains l’une contre l’autre. Enlacer ensuite ses genoux et se bercer doucement.</li>
+          <li>Sablier&nbsp;: assis, regarder le sable couler ou les paillettes se déposer, en refaisant la respiration bedon. Recommencer au moins trois fois.</li>
+          <li>Demander quelle activité a fait le plus de bien. Remettre la fiche à colorier, où chacun dessine son propre moyen de se calmer, puis lancer le défi&nbsp;: refaire une des activités avec l’aide de quelqu’un, à la maison ou à l’école.</li>
+        </ol>
+      </section>
+    </div>
+
+{% include autres-ateliers.html %}
+
+    <section class="conteneur" aria-labelledby="titre-partage">
+      <div class="bandeau">
+        <a class="bandeau__lien-illu" href="https://forms.gle/kcJ83u1S3pxpbQCv7" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img class="bandeau__illu" src="images/partage-idees.svg?v=1" width="900" height="857" alt=""></a>
+        <div class="bandeau__texte">
+          <h2 id="titre-partage">Vous avez un atelier qui fonctionne&nbsp;?</h2>
+          <p>Interventhèque mise sur l’entraide entre collègues. Partagez vos fiches ou vos idées, nous les rendrons accessibles gratuitement à toute la communauté.</p>
+        </div>
+        <a class="bouton bouton--clair" href="https://forms.gle/kcJ83u1S3pxpbQCv7" target="_blank" rel="noopener">Partager un atelier</a>
+      </div>
+    </section>
+  </main>
+
+{% include pied-plan.html %}
+
+  <script src="menu.js?v=17"></script>
+</body>
+</html>

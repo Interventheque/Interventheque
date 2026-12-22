@@ -1,0 +1,120 @@
+---
+# Fiche de l'atelier : remplit l'accueil et la page de thème
+type_page: atelier
+titre: "Prendre sa place&nbsp;!"
+theme: communication-relations
+sous_theme: cercles-sociaux
+age: "12 à 14"
+duree: "45 à 60 min"
+apercu: "prendre-sa-place-apercu.webp?v=1"
+apercu_vertical: true
+ajoute: 2026-12-22
+type_ressource: atelier
+texte: "En équipe, les jeunes font un dessin collectif où chacun a une mission secrète, puis réfléchissent à leur place dans un groupe et à la qualité de leurs amitiés."
+competence: "Entretenir des relations d’amitié de qualité."
+niveau: "secondaire 1 et 2"
+groupe: "Équipes de 6, puis en groupe"
+materiel: "Missions secrètes à découper (dans le PDF, trois copies), une grande feuille par équipe de six, crayons feutres, affiche «&nbsp;Amitiés&nbsp;», diaporama, deux capsules, tableau."
+pdf: "Prendre-sa-place_12-14-ans_HORS-PISTE.pdf"
+auteur: "Programme HORS-PISTE, Centre RBC, Université de Sherbrooke"
+licence: "Contenu écrit sous licence CC BY-NC 4.0"
+# Mots-clés de la recherche : jamais affichés, mais visibles dans le code (rien de privé)
+mots_cles: "amitié, ami, groupe, appartenance, dessin collectif, missions secrètes, coopération, rejet, solitude, réseaux sociaux, soutien, HORS-PISTE"
+---
+<!doctype html>
+<html lang="fr-CA">
+<head>
+  <meta charset="utf-8">
+  <base href="../">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Interventhèque&nbsp;: Prendre sa place&nbsp;!</title>
+  <meta name="description" content="En équipe, les jeunes font un dessin collectif où chacun a une mission secrète, puis réfléchissent à leur place dans un groupe et à la qualité de leurs amitiés. 12 à 14 ans, 45 à 60 min.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#134530">
+
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="assets/favicon-16.png" sizes="16x16" type="image/png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+
+  <link rel="stylesheet" href="styles.css?v=64">
+  <link rel="stylesheet" href="bientot.css?v=3">
+  <link rel="stylesheet" href="theme.css?v=11">
+  <link rel="stylesheet" href="atelier.css?v=8">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <a class="lien-evitement" href="ateliers/prendre-sa-place.html#contenu">Aller au contenu</a>
+
+{% include entete.html %}
+
+  <main id="contenu">
+    <section class="theme-haut atelier-haut" aria-labelledby="titre-atelier">
+      <div class="conteneur">
+        <nav class="fil" aria-label="Fil d’Ariane">
+          <ol>
+            <li><a href="./">Accueil</a></li>
+            <li><a href="communication-relations.html">Communication et relations</a></li>
+            <li><a href="communication-relations.html#cercles-sociaux">Les cercles sociaux</a></li>
+          </ol>
+        </nav>
+        <div class="atelier-haut__grille">
+          <div class="atelier-haut__texte">
+{% include titre-atelier.html %}
+            <p class="theme-haut__texte">{{ page.texte }}</p>
+            <p class="atelier-haut__actions"><a class="bouton bouton--principal bouton--grand" href="ateliers/{{ page.pdf }}" target="_blank" rel="noopener">Ouvrir le PDF</a>{% include bouton-courriel.html atelier=page %}</p>
+          </div>
+          <a class="atelier-haut__apercu atelier-haut__apercu--vertical" href="ateliers/{{ page.pdf }}" target="_blank" rel="noopener">
+          <img src="images/ateliers/{{ page.apercu }}" width="1000" height="1294" alt="Aperçu de la première page de l’atelier&nbsp;: Prendre sa place&nbsp;!" loading="eager">
+        </a>
+        </div>
+        <div class="atelier-haut__bas">
+          <p class="atelier__signature"><span class="atelier__signature-texte"><span class="atelier__auteur">Par le Programme HORS-PISTE, Université de Sherbrooke</span><span class="atelier__revision">Ressource externe, publiée en 2025</span></span></p>
+          {% include infos-atelier.html age=page.age niveau=page.niveau groupe=page.groupe duree=page.duree %}
+        </div>
+      </div>
+    </section>
+
+    <div class="conteneur animer">
+      <section aria-labelledby="titre-bref">
+        <h2 id="titre-bref">L’atelier en bref</h2>
+        <dl class="animer__liste">
+          <div><dt>Compétence</dt><dd>{{ page.competence }}</dd></div>
+          <div><dt>Objectifs</dt><dd><ul><li>Décrire comment on a pris sa place dans un travail d’équipe.</li><li>Expliquer ce qu’est une amitié de qualité.</li><li>Choisir des stratégies pour créer ou améliorer ses relations, ou se sortir d’une relation inconfortable.</li></ul></dd></div>
+          <div><dt>Évaluation</dt><dd>Échanges en groupe, sans évaluation formelle.</dd></div>
+          <div><dt>Matériel requis</dt><dd>{{ page.materiel }}</dd></div>
+          {% include credits-externe.html intro="PDF original, sans modification, de" titre="Prendre sa place&nbsp;!" lien="https://sante-mentale-jeunesse.usherbrooke.ca/wp-content/uploads/2025/08/HPs11_atelier_9_amitie_2025-08-18.pdf" auteur="Programme HORS-PISTE, Centre RBC d’expertise universitaire en santé mentale, Université de Sherbrooke" date="2025" licence="CC&nbsp;BY-NC&nbsp;4.0" lien_licence="https://creativecommons.org/licenses/by-nc/4.0/deed.fr" suite="pour le contenu écrit" %}
+        </dl>
+      </section>
+      <section aria-labelledby="titre-deroulement">
+        <h2 id="titre-deroulement">Déroulement</h2>
+        <ol class="animer__etapes">
+          <li>En équipes de six, réaliser un dessin collectif en huit minutes. Chaque jeune pige une mission secrète, par exemple rester négatif ou imposer une couleur. Discuter ensuite&nbsp;: chacun a-t-il réussi à prendre sa place malgré les obstacles&nbsp;? (15 à 20&nbsp;min)</li>
+          <li>Écouter la première partie de la capsule (5&nbsp;min).</li>
+          <li>Parler du rôle protecteur de l’amitié. À partir de deux images, comparer les relations virtuelles et en personne, puis se demander ce qui compte le plus&nbsp;: la quantité ou la qualité des amitiés (10&nbsp;min).</li>
+          <li>Debout au fond de la classe, les jeunes font un pas en avant quand un énoncé leur ressemble, par exemple «&nbsp;Je n’ose pas toujours dire ce que je pense par peur de me faire juger&nbsp;». Revenir sur les émotions ressenties et les conseils à donner (15&nbsp;min).</li>
+          <li>Présenter des stratégies pour créer des amitiés, les maintenir et se sortir de relations inconfortables (5&nbsp;min).</li>
+          <li>Écouter la deuxième partie de la capsule (5&nbsp;min), puis lancer le défi de la semaine&nbsp;: réfléchir à ses amitiés et mettre deux stratégies en pratique.</li>
+        </ol>
+      </section>
+    </div>
+
+{% include autres-ateliers.html %}
+
+    <section class="conteneur" aria-labelledby="titre-partage">
+      <div class="bandeau">
+        <a class="bandeau__lien-illu" href="https://forms.gle/kcJ83u1S3pxpbQCv7" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img class="bandeau__illu" src="images/partage-idees.svg?v=1" width="900" height="857" alt=""></a>
+        <div class="bandeau__texte">
+          <h2 id="titre-partage">Vous avez un atelier qui fonctionne&nbsp;?</h2>
+          <p>Interventhèque mise sur l’entraide entre collègues. Partagez vos fiches ou vos idées, nous les rendrons accessibles gratuitement à toute la communauté.</p>
+        </div>
+        <a class="bouton bouton--clair" href="https://forms.gle/kcJ83u1S3pxpbQCv7" target="_blank" rel="noopener">Partager un atelier</a>
+      </div>
+    </section>
+  </main>
+
+{% include pied-plan.html %}
+
+  <script src="menu.js?v=17"></script>
+</body>
+</html>

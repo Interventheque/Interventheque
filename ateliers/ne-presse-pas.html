@@ -1,0 +1,120 @@
+---
+# Fiche de l'atelier : remplit l'accueil et la page de thème
+type_page: atelier
+titre: "Ne presse pas&nbsp;! Je ne suis pas un citron…"
+theme: communication-relations
+sous_theme: habiletes-sociales
+age: "12 à 14"
+duree: "45 à 60 min"
+apercu: "ne-presse-pas-apercu.webp?v=1"
+apercu_vertical: true
+ajoute: 2026-12-22
+type_ressource: atelier
+texte: "Les jeunes repèrent les pressions sociales qui les influencent, puis s’exercent à faire une pause et à s’affirmer dans une mise en situation jouée en classe."
+competence: "S’affirmer et composer avec les influences sociales."
+niveau: "secondaire 1 et 2"
+groupe: "Groupe-classe"
+materiel: "Fiche de mises en situation à découper (dans le PDF, une copie), affiche «&nbsp;Stratégies pour t’affirmer&nbsp;», diaporama, deux capsules, tableau."
+pdf: "Ne-presse-pas_12-14-ans_HORS-PISTE.pdf"
+auteur: "Programme HORS-PISTE, Centre RBC, Université de Sherbrooke"
+licence: "Contenu écrit sous licence CC BY-NC 4.0"
+# Mots-clés de la recherche : jamais affichés, mais visibles dans le code (rien de privé)
+mots_cles: "pression des pairs, influence, dire non, s’affirmer, choix, limites, conformité, réseaux sociaux, alcool, confiance en soi, courage, HORS-PISTE"
+---
+<!doctype html>
+<html lang="fr-CA">
+<head>
+  <meta charset="utf-8">
+  <base href="../">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Interventhèque&nbsp;: Ne presse pas&nbsp;! Je ne suis pas un citron…</title>
+  <meta name="description" content="Les jeunes repèrent les pressions sociales qui les influencent, puis s’exercent à faire une pause et à s’affirmer dans une mise en situation jouée en classe. 12 à 14 ans, 45 à 60 min.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#134530">
+
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="assets/favicon-16.png" sizes="16x16" type="image/png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+
+  <link rel="stylesheet" href="styles.css?v=64">
+  <link rel="stylesheet" href="bientot.css?v=3">
+  <link rel="stylesheet" href="theme.css?v=11">
+  <link rel="stylesheet" href="atelier.css?v=8">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <a class="lien-evitement" href="ateliers/ne-presse-pas.html#contenu">Aller au contenu</a>
+
+{% include entete.html %}
+
+  <main id="contenu">
+    <section class="theme-haut atelier-haut" aria-labelledby="titre-atelier">
+      <div class="conteneur">
+        <nav class="fil" aria-label="Fil d’Ariane">
+          <ol>
+            <li><a href="./">Accueil</a></li>
+            <li><a href="communication-relations.html">Communication et relations</a></li>
+            <li><a href="communication-relations.html#habiletes-sociales">Les habiletés sociales</a></li>
+          </ol>
+        </nav>
+        <div class="atelier-haut__grille">
+          <div class="atelier-haut__texte">
+{% include titre-atelier.html %}
+            <p class="theme-haut__texte">{{ page.texte }}</p>
+            <p class="atelier-haut__actions"><a class="bouton bouton--principal bouton--grand" href="ateliers/{{ page.pdf }}" target="_blank" rel="noopener">Ouvrir le PDF</a>{% include bouton-courriel.html atelier=page %}</p>
+          </div>
+          <a class="atelier-haut__apercu atelier-haut__apercu--vertical" href="ateliers/{{ page.pdf }}" target="_blank" rel="noopener">
+          <img src="images/ateliers/{{ page.apercu }}" width="1000" height="1294" alt="Aperçu de la première page de l’atelier&nbsp;: Ne presse pas&nbsp;! Je ne suis pas un citron…" loading="eager">
+        </a>
+        </div>
+        <div class="atelier-haut__bas">
+          <p class="atelier__signature"><span class="atelier__signature-texte"><span class="atelier__auteur">Par le Programme HORS-PISTE, Université de Sherbrooke</span><span class="atelier__revision">Ressource externe, publiée en 2025</span></span></p>
+          {% include infos-atelier.html age=page.age niveau=page.niveau groupe=page.groupe duree=page.duree %}
+        </div>
+      </div>
+    </section>
+
+    <div class="conteneur animer">
+      <section aria-labelledby="titre-bref">
+        <h2 id="titre-bref">L’atelier en bref</h2>
+        <dl class="animer__liste">
+          <div><dt>Compétence</dt><dd>{{ page.competence }}</dd></div>
+          <div><dt>Objectifs</dt><dd><ul><li>Expliquer dans ses mots ce que sont les pressions sociales.</li><li>Prendre une décision et l’affirmer dans une mise en situation.</li><li>Nommer des stratégies pour s’affirmer.</li></ul></dd></div>
+          <div><dt>Évaluation</dt><dd>Mise en situation et échanges en groupe, sans évaluation formelle.</dd></div>
+          <div><dt>Matériel requis</dt><dd>{{ page.materiel }}</dd></div>
+          {% include credits-externe.html intro="PDF original, sans modification, de" titre="Ne presse pas&nbsp;! Je ne suis pas un citron…" lien="https://sante-mentale-jeunesse.usherbrooke.ca/wp-content/uploads/2025/08/HPs11_atelier_5_pression_2025-08-13.pdf" auteur="Programme HORS-PISTE, Centre RBC d’expertise universitaire en santé mentale, Université de Sherbrooke" date="2025" licence="CC&nbsp;BY-NC&nbsp;4.0" lien_licence="https://creativecommons.org/licenses/by-nc/4.0/deed.fr" suite="pour le contenu écrit" %}
+        </dl>
+      </section>
+      <section aria-labelledby="titre-deroulement">
+        <h2 id="titre-deroulement">Déroulement</h2>
+        <ol class="animer__etapes">
+          <li>Présenter une tenue vestimentaire et les opinions de différents personnages (parents, amis, société). Demander si on peut satisfaire tout le monde et si déplaire peut affecter nos relations (10&nbsp;min).</li>
+          <li>Écouter la première partie de la capsule (5&nbsp;min).</li>
+          <li>Les jeunes expliquent dans leurs mots ce que sont les pressions sociales. Comparer ensuite deux situations, l’une où un jeune cède à la pression et l’autre où il y résiste, puis présenter l’affirmation de soi (10&nbsp;min).</li>
+          <li>Une personne volontaire avance dans une allée qui représente le cours de sa vie. À chacune des trois étapes de la mise en situation, elle fait la pause «&nbsp;Presse-toi pas&nbsp;!&nbsp;»&nbsp;: s’arrêter et respirer, s’observer, puis se décider et s’affirmer. Le groupe peut l’aider (15 à 25&nbsp;min).</li>
+          <li>Nommer des stratégies pour mieux composer avec les pressions sociales et s’affirmer devant les autres (5&nbsp;min).</li>
+          <li>Écouter la deuxième partie de la capsule (5&nbsp;min), puis lancer le défi de la semaine&nbsp;: repérer une pression sociale dans sa vie, faire la pause et essayer au moins une autre stratégie.</li>
+        </ol>
+      </section>
+    </div>
+
+{% include autres-ateliers.html %}
+
+    <section class="conteneur" aria-labelledby="titre-partage">
+      <div class="bandeau">
+        <a class="bandeau__lien-illu" href="https://forms.gle/kcJ83u1S3pxpbQCv7" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img class="bandeau__illu" src="images/partage-idees.svg?v=1" width="900" height="857" alt=""></a>
+        <div class="bandeau__texte">
+          <h2 id="titre-partage">Vous avez un atelier qui fonctionne&nbsp;?</h2>
+          <p>Interventhèque mise sur l’entraide entre collègues. Partagez vos fiches ou vos idées, nous les rendrons accessibles gratuitement à toute la communauté.</p>
+        </div>
+        <a class="bouton bouton--clair" href="https://forms.gle/kcJ83u1S3pxpbQCv7" target="_blank" rel="noopener">Partager un atelier</a>
+      </div>
+    </section>
+  </main>
+
+{% include pied-plan.html %}
+
+  <script src="menu.js?v=17"></script>
+</body>
+</html>
