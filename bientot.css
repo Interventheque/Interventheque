@@ -14,7 +14,7 @@
 }
 
 .attente { background: var(--vert-fonce); color: var(--creme); text-align: center; padding-block: 48px 72px; }
-.attente__rond { width: 300px; aspect-ratio: 1; margin: 0 auto 30px; border-radius: 50%; background: var(--creme); display: flex; align-items: center; justify-content: center; }
+.attente__rond { width: 266px; aspect-ratio: 1; margin: 0 auto 30px; border-radius: 50%; background: var(--creme); display: flex; align-items: center; justify-content: center; }
 .attente__rond img { width: 82%; height: auto; }
 .attente h1 { font-size: clamp(36px, 5vw, 56px); line-height: 1.08; color: var(--creme); }
 .attente p { max-width: 520px; margin: 16px auto 0; font-size: 19px; color: rgba(246, 243, 236, .84); }
@@ -24,7 +24,7 @@
 .attente .lien { color: var(--creme); }
 @media (max-width: 640px) {
   .attente { padding-block: 28px 52px; }
-  .attente__rond { width: 240px; margin-bottom: 24px; }
+  .attente__rond { width: 214px; margin-bottom: 24px; }
   .attente__actions { flex-direction: column; gap: 16px; }
 }
 
