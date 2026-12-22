@@ -1,0 +1,120 @@
+---
+# Fiche de l'atelier : remplit l'accueil et la page de thème
+type_page: atelier
+titre: "Saute-cerceau à deux"
+theme: sante
+sous_theme: activite-physique
+age: "6 à 12"
+duree: "15 à 30 min"
+apercu: "saute-cerceau-a-deux-apercu.webp?v=1"
+apercu_vertical: true
+ajoute: 2026-12-22
+type_ressource: atelier
+texte: "En équipe de deux, les jeunes relèvent un défi de sauts avec un cerceau, puis découvrent ce que bouger apporte au corps et au moral."
+competence: "Bouger de façon variée pour prendre soin de sa santé."
+niveau: "1<sup>re</sup> à 6<sup>e</sup>&nbsp;année"
+groupe: "Équipes de 2"
+materiel: "Un cerceau pour deux jeunes, un espace pour sauter, feuille pour la liste d’activités (dans le PDF)."
+pdf: "Saute-cerceau-a-deux_6-12-ans_eduscol.pdf"
+auteur: "ministère de l’Éducation nationale (France), éduscol"
+licence: "Licence Ouverte&nbsp;2.0"
+# Mots-clés de la recherche : jamais affichés, mais visibles dans le code (rien de privé)
+mots_cles: "cerceau, sauter, bouger, défi, cour d’école, gymnase, coopération, coordination, valeurs olympiques, sport, équipe, pause active"
+---
+<!doctype html>
+<html lang="fr-CA">
+<head>
+  <meta charset="utf-8">
+  <base href="../">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Interventhèque&nbsp;: Saute-cerceau à deux</title>
+  <meta name="description" content="En équipe de deux, les jeunes relèvent un défi de sauts avec un cerceau, puis découvrent ce que bouger apporte au corps et au moral. 6 à 12 ans, 15 à 30 min.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#134530">
+
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="assets/favicon-16.png" sizes="16x16" type="image/png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+
+  <link rel="stylesheet" href="styles.css?v=64">
+  <link rel="stylesheet" href="bientot.css?v=3">
+  <link rel="stylesheet" href="theme.css?v=11">
+  <link rel="stylesheet" href="atelier.css?v=8">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <a class="lien-evitement" href="ateliers/saute-cerceau-a-deux.html#contenu">Aller au contenu</a>
+
+{% include entete.html %}
+
+  <main id="contenu">
+    <section class="theme-haut atelier-haut" aria-labelledby="titre-atelier">
+      <div class="conteneur">
+        <nav class="fil" aria-label="Fil d’Ariane">
+          <ol>
+            <li><a href="./">Accueil</a></li>
+            <li><a href="sante.html">Santé</a></li>
+            <li><a href="sante.html#activite-physique">L’activité physique</a></li>
+          </ol>
+        </nav>
+        <div class="atelier-haut__grille">
+          <div class="atelier-haut__texte">
+{% include titre-atelier.html %}
+            <p class="theme-haut__texte">{{ page.texte }}</p>
+            <p class="atelier-haut__actions"><a class="bouton bouton--principal bouton--grand" href="ateliers/{{ page.pdf }}" target="_blank" rel="noopener">Ouvrir le PDF</a>{% include bouton-courriel.html atelier=page %}</p>
+          </div>
+          <a class="atelier-haut__apercu atelier-haut__apercu--vertical" href="ateliers/{{ page.pdf }}" target="_blank" rel="noopener">
+          <img src="images/ateliers/{{ page.apercu }}" width="1000" height="1413" alt="Aperçu de la page du défi «&nbsp;Saute-cerceau à deux&nbsp;»." loading="eager">
+        </a>
+        </div>
+        <div class="atelier-haut__bas">
+          <p class="atelier__signature"><span class="atelier__signature-texte"><span class="atelier__auteur">Par le ministère de l’Éducation nationale (France), éduscol</span><span class="atelier__revision">Ressource externe, publiée en janvier&nbsp;2025</span></span></p>
+          {% include infos-atelier.html age=page.age niveau=page.niveau groupe=page.groupe duree=page.duree %}
+        </div>
+      </div>
+    </section>
+
+    <div class="conteneur animer">
+      <section aria-labelledby="titre-bref">
+        <h2 id="titre-bref">L’atelier en bref</h2>
+        <dl class="animer__liste">
+          <div><dt>Compétence</dt><dd>{{ page.competence }}</dd></div>
+          <div><dt>Objectifs</dt><dd><ul><li>Réussir une série de sauts en coopérant avec un partenaire.</li><li>Nommer des bienfaits de l’activité physique.</li><li>Faire la liste de ses activités physiques.</li></ul></dd></div>
+          <div><dt>Évaluation</dt><dd>Défi réussi en équipe et liste d’activités du jeune.</dd></div>
+          <div><dt>Matériel requis</dt><dd>{{ page.materiel }}</dd></div>
+          {% include credits-externe.html intro="Extraits, sans modification, des" titre="Défis olympiques des 30&nbsp;minutes d’activité physique quotidienne, cycles&nbsp;2 et 3" lien="https://eduscol.education.gouv.fr/5982/30-minutes-d-activite-physique-quotidienne-en-complement-de-l-eps" auteur="éduscol" date="2025" licence=page.licence lien_licence="https://www.data.gouv.fr/pages/legal/licences/etalab-2.0" %}
+        </dl>
+      </section>
+      <section aria-labelledby="titre-deroulement">
+        <h2 id="titre-deroulement">Déroulement</h2>
+        <ol class="animer__etapes">
+          <li>Demander aux jeunes s’ils connaissent les valeurs olympiques et paralympiques, puis les présenter&nbsp;: l’excellence, le respect et l’amitié; le courage, la détermination, l’inspiration et l’équité.</li>
+          <li>Placer les jeunes par deux, avec un cerceau au sol. L’un se place dans le cerceau, l’autre se tient à côté.</li>
+          <li>Au signal, celui qui est à côté relève le cerceau, le passe par-dessus son partenaire et le dépose devant lui. Le partenaire saute dedans à pieds joints.</li>
+          <li>Répéter, puis changer de rôle&nbsp;: 8&nbsp;sauts en 1<sup>re</sup>&nbsp;année, 10 en 2<sup>e</sup>, 12 en 3<sup>e</sup> et 4<sup>e</sup>, 14 en 5<sup>e</sup>. Pour varier, éloigner le cerceau, changer le nombre ou le type de sauts, ou organiser une course.</li>
+          <li>Présenter les bienfaits de l’activité physique variée&nbsp;: un corps plus fort, une meilleure coordination, moins de stress et de meilleures relations avec les autres.</li>
+          <li>Demander aux jeunes quelles activités physiques ils font et leur faire écrire leur liste. Les inviter à refaire le défi plusieurs fois dans la semaine.</li>
+        </ol>
+      </section>
+    </div>
+
+{% include autres-ateliers.html %}
+
+    <section class="conteneur" aria-labelledby="titre-partage">
+      <div class="bandeau">
+        <a class="bandeau__lien-illu" href="https://forms.gle/kcJ83u1S3pxpbQCv7" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img class="bandeau__illu" src="images/partage-idees.svg?v=1" width="900" height="857" alt=""></a>
+        <div class="bandeau__texte">
+          <h2 id="titre-partage">Vous avez un atelier qui fonctionne&nbsp;?</h2>
+          <p>Interventhèque mise sur l’entraide entre collègues. Partagez vos fiches ou vos idées, nous les rendrons accessibles gratuitement à toute la communauté.</p>
+        </div>
+        <a class="bouton bouton--clair" href="https://forms.gle/kcJ83u1S3pxpbQCv7" target="_blank" rel="noopener">Partager un atelier</a>
+      </div>
+    </section>
+  </main>
+
+{% include pied-plan.html %}
+
+  <script src="menu.js?v=17"></script>
+</body>
+</html>
