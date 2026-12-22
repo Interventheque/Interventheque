@@ -13,6 +13,7 @@ ajoute: 2026-12-22
 revise: "22&nbsp;décembre&nbsp;2026"
 competence: "Reconnaître ses besoins et y répondre."
 type_ressource: atelier
+auteur: "l’équipe d’Interventhèque"
 # Mots-clés de la recherche : jamais affichés, mais visibles dans le code (rien de privé)
 mots_cles: "fatigue, énergie, batterie, stress, repos, sommeil, se recharger, autosoins, bien-être, épuisement, surcharge, demander de l’aide"
 # Une version par tranche d'âge, de la plus jeune à la plus vieille. Le lien d'une version finit par #6-a-8-ans.
@@ -146,23 +147,9 @@ versions:
         <div class="atelier-haut__grille">
           <div class="atelier-haut__texte">
             <h1 id="titre-atelier">{{ page.titre }}</h1>
-{% for v in page.versions %}{% capture courriel %}Bonjour,
-
-Voici l’atelier que vous avez demandé sur Interventhèque.
-
-{{ page.titre }} ({{ v.age }} ans)
-{{ v.texte }}
-
-Voir le PDF :
-https://interventheque.github.io/Interventheque/ateliers/{{ v.pdf }}
-
-Voir les objectifs et les étapes :
-https://interventheque.github.io/Interventheque{{ page.url }}#{{ v.id }}
-
-Bonne animation,
-L’équipe Interventhèque{% endcapture %}{% capture sujet %}Atelier Interventhèque : {{ page.titre }} ({{ v.age }} ans){% endcapture %}
+{% for v in page.versions %}
             <p class="theme-haut__texte" data-age="{{ v.id }}"{% unless forloop.first %} hidden{% endunless %}>{{ v.texte }}</p>
-            <p class="atelier-haut__actions" data-age="{{ v.id }}"{% unless forloop.first %} hidden{% endunless %}><a class="bouton bouton--principal bouton--grand" href="ateliers/{{ v.pdf }}" target="_blank" rel="noopener">Ouvrir le PDF<span class="visuellement-cache"> ({{ v.age }} ans)</span></a><a class="bouton bouton--contour bouton--grand" href="mailto:?subject={{ sujet | url_encode | replace: "+", "%20" }}&amp;body={{ courriel | url_encode | replace: "+", "%20" | replace: "%0A", "%0D%0A" }}">Me l’envoyer par courriel</a></p>
+            <p class="atelier-haut__actions" data-age="{{ v.id }}"{% unless forloop.first %} hidden{% endunless %}><a class="bouton bouton--principal bouton--grand" href="ateliers/{{ v.pdf }}" target="_blank" rel="noopener">Ouvrir le PDF<span class="visuellement-cache"> ({{ v.age }} ans)</span></a>{% include bouton-courriel.html atelier=v id=v.id %}</p>
 {% endfor %}
           </div>
           <div class="versions{% if page.versions.size > 3 %} versions--serrees{% endif %}">

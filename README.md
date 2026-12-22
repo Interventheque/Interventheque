@@ -33,8 +33,13 @@ Pour changer le menu ou le pied de page, il suffit de modifier le fichier dans `
    - `apercu_vertical: true` si l'aperçu est en hauteur
    - `mots_cles` : de 8 à 12 mots séparés par des virgules (synonymes, mots du terrain, situations). Ils servent à la recherche et ne s'affichent pas, mais restent visibles dans le code : rien de privé. Inutile d'y remettre le titre ou le thème, ni les pluriels
    - `texte` (la phrase sous le titre) et `competence` : aussi lus par la recherche. Avec `versions`, le texte est dans chaque version
+   - `niveau`, `groupe`, `materiel` et `pdf` (nom du fichier) : affichés sur la page et repris dans le courriel. Avec `versions`, ils sont dans chaque version
+   - `auteur` : `l’équipe d’Interventhèque`, ou l'organisme pour une ressource externe. À omettre pour un atelier de la communauté : le courriel dit alors « Partagé par un·e membre de la communauté »
+   - `licence` : seulement si ce n'est pas CC BY-NC-SA 4.0
    - `type_ressource` : `atelier`, ou `outil` pour un petit outil, comme un questionnaire. Pas encore affiché
 3. Atelier offert à plusieurs âges : copier plutôt `prendre-soin-de-soi.html` et remplir `versions` (une entrée par tranche d'âge). `age` et `duree` donnent alors l'étendue complète, et la carte affiche le nombre de versions.
+
+Le bouton « Me l'envoyer par courriel » (`_includes/bouton-courriel.html`) se remplit avec la fiche. Le lien complet doit rester sous 2 000 caractères, sinon certains logiciels de courriel le coupent : garder `texte` et `materiel` courts.
 
 L'accueil (« Ajoutés récemment »), la page du thème et la page « Ateliers et outils » se mettent à jour seuls à la publication.
 La section « Autres ateliers » au bas des pages d’atelier aussi (`{% include autres-ateliers.html %}`, à garder dans toute nouvelle page) : même sous-thème, sinon même thème. Le titre vient du champ `autres` de `_data/themes.yml`.
