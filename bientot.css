@@ -21,11 +21,13 @@
 .attente__actions { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 20px; margin-top: 28px; }
 .attente .bouton--principal { background: var(--creme); color: var(--vert-fonce); }
 .attente .bouton--principal:hover { background: #fff; }
-.attente .lien { color: var(--creme); }
+.attente .bouton--ligne { background: transparent; color: var(--creme); box-shadow: inset 0 0 0 1.5px var(--creme); }
+.attente .bouton--ligne:hover { background: rgba(246, 243, 236, .12); }
 @media (max-width: 640px) {
   .attente { padding-block: 28px 52px; }
   .attente__rond { width: 214px; margin-bottom: 24px; }
-  .attente__actions { flex-direction: column; gap: 16px; }
+  .attente__actions { flex-direction: column; gap: 12px; }
+  .attente__actions .bouton { width: 100%; max-width: 280px; justify-content: center; text-align: center; }
 }
 
 /* Pied de page du même vert foncé que le haut de page; le mot Interventhèque en blanc pur pour ressortir */
