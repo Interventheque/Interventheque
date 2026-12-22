@@ -23,9 +23,11 @@
 
 /* Liste des sous-thèmes et contenu */
 .theme-choix { display: grid; grid-template-columns: 270px minmax(0, 1fr); column-gap: 64px; align-items: start; padding-block: 72px 64px; }
-.choix { position: sticky; top: calc(var(--haut-entete, 90px) + 24px); }
+/* Même décalage que scroll-margin-top (styles.css), pour que la liste et le titre restent alignés en haut */
+.choix { position: sticky; top: calc(var(--haut-entete, 90px) + 16px); }
 .choix a { display: block; font-family: var(--titres); font-size: 21px; line-height: 1.3; color: var(--texte-2); text-decoration: none; padding: 13px 0; border-bottom: 1px solid rgba(23, 33, 28, .14); }
 .choix a:hover { color: var(--vert); }
+.choix li:first-child a { padding-top: 0; }
 .sous-theme + .sous-theme { margin-top: 56px; }
 .sous-theme__titre { font-size: 32px; line-height: 1.15; margin-bottom: 14px; }
 .sous-theme__texte { font-size: 17px; line-height: 1.6; max-width: 68ch; }
