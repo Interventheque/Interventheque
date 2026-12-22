@@ -1,0 +1,120 @@
+---
+# Fiche de l'atelier : remplit l'accueil et la page de thème
+type_page: atelier
+titre: "Le jeu des qualités"
+theme: connaissance-de-soi
+sous_theme: forces-defis
+age: "6 à 12"
+duree: "30 à 45 min"
+apercu: "jeu-des-qualites-apercu.webp?v=1"
+apercu_vertical: true
+ajoute: 2026-12-22
+type_ressource: atelier
+texte: "En équipe de deux, les jeunes colorient dans un tableau les qualités qu’ils pensent avoir, en découvrent d’autres grâce à leur partenaire, puis les expliquent par écrit."
+competence: "Reconnaître ses qualités pour renforcer son estime de soi."
+niveau: "1<sup>re</sup> à 6<sup>e</sup>&nbsp;année"
+groupe: "Équipes de 2, puis en groupe"
+materiel: "Tableau des qualités (à imprimer, dans le PDF), crayons de couleur, cahier."
+pdf: "Le-jeu-des-qualites_6-12-ans_eduscol.pdf"
+auteur: "ministère de l’Éducation nationale (France), éduscol"
+licence: "Licence Ouverte&nbsp;2.0"
+# Mots-clés de la recherche : jamais affichés, mais visibles dans le code (rien de privé)
+mots_cles: "qualité, adjectifs, vocabulaire, colorier, estime de soi, confiance, généreux, créatif, patient, duo, regard positif, tableau"
+---
+<!doctype html>
+<html lang="fr-CA">
+<head>
+  <meta charset="utf-8">
+  <base href="../">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Interventhèque&nbsp;: Le jeu des qualités</title>
+  <meta name="description" content="En équipe de deux, les jeunes colorient dans un tableau les qualités qu’ils pensent avoir, en découvrent d’autres grâce à leur partenaire, puis les expliquent par écrit. 6 à 12 ans, 30 à 45 min.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#134530">
+
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="assets/favicon-16.png" sizes="16x16" type="image/png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+
+  <link rel="stylesheet" href="styles.css?v=64">
+  <link rel="stylesheet" href="bientot.css?v=3">
+  <link rel="stylesheet" href="theme.css?v=11">
+  <link rel="stylesheet" href="atelier.css?v=7">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <a class="lien-evitement" href="ateliers/jeu-des-qualites.html#contenu">Aller au contenu</a>
+
+{% include entete.html %}
+
+  <main id="contenu">
+    <section class="theme-haut atelier-haut" aria-labelledby="titre-atelier">
+      <div class="conteneur">
+        <nav class="fil" aria-label="Fil d’Ariane">
+          <ol>
+            <li><a href="./">Accueil</a></li>
+            <li><a href="connaissance-de-soi.html">Connaissance de soi</a></li>
+            <li><a href="connaissance-de-soi.html#forces-defis">Les forces et les défis</a></li>
+          </ol>
+        </nav>
+        <div class="atelier-haut__grille">
+          <div class="atelier-haut__texte">
+            <h1 id="titre-atelier">Le jeu des qualités</h1>
+            <p class="theme-haut__texte">{{ page.texte }}</p>
+            <p class="atelier-haut__actions"><a class="bouton bouton--principal bouton--grand" href="ateliers/{{ page.pdf }}" target="_blank" rel="noopener">Ouvrir le PDF</a>{% include bouton-courriel.html atelier=page %}</p>
+          </div>
+          <a class="atelier-haut__apercu atelier-haut__apercu--vertical" href="ateliers/{{ page.pdf }}" target="_blank" rel="noopener">
+          <img src="images/ateliers/{{ page.apercu }}" width="1000" height="1413" alt="Aperçu de la première page de la fiche «&nbsp;Le jeu des qualités&nbsp;»." loading="eager">
+        </a>
+        </div>
+        <div class="atelier-haut__bas">
+          <p class="atelier__signature"><span class="atelier__signature-texte"><span class="atelier__auteur">Par le ministère de l’Éducation nationale (France), éduscol</span><span class="atelier__revision">Ressource externe, publiée en janvier&nbsp;2024</span></span></p>
+          {% include infos-atelier.html age=page.age niveau=page.niveau groupe=page.groupe duree=page.duree %}
+        </div>
+      </div>
+    </section>
+
+    <div class="conteneur animer">
+      <section aria-labelledby="titre-bref">
+        <h2 id="titre-bref">L’atelier en bref</h2>
+        <dl class="animer__liste">
+          <div><dt>Compétence</dt><dd>{{ page.competence }}</dd></div>
+          <div><dt>Objectifs</dt><dd><ul><li>Nommer au moins trois de ses qualités.</li><li>Reconnaître des qualités chez une autre personne.</li><li>Expliquer pourquoi on a une qualité, à l’aide d’un exemple.</li></ul></dd></div>
+          <div><dt>Évaluation</dt><dd>Bilan en groupe à la fin.</dd></div>
+          <div><dt>Matériel requis</dt><dd>{{ page.materiel }}</dd></div>
+          {% include credits-externe.html titre="Kit pédagogique pour les séances d’empathie à l’école, volume&nbsp;1" lien="https://eduscol.education.gouv.fr/sites/default/files/document/kit-pour-des-seances-d-empathie-destination-des-professeurs-vol-1-102759.pdf" auteur="éduscol" date="janvier&nbsp;2024" licence=page.licence lien_licence="https://www.data.gouv.fr/pages/legal/licences/etalab-2.0" %}
+        </dl>
+      </section>
+      <section aria-labelledby="titre-deroulement">
+        <h2 id="titre-deroulement">Déroulement</h2>
+        <ol class="animer__etapes">
+          <li>Rappeler ce qui a été fait précédemment et présenter l’objectif de l’activité. S’assurer que les jeunes connaissent le vocabulaire.</li>
+          <li>Placer les jeunes en équipe de deux et distribuer le tableau. Chacun colorie au moins trois qualités qu’il pense avoir. Il peut en ajouter dans les cases vides.</li>
+          <li>Chacun discute avec son partenaire des cases coloriées. Le partenaire peut colorier d’autres qualités qu’il voit chez lui.</li>
+          <li>Chacun rédige dans son cahier des phrases avec une ou plusieurs de ses qualités, en expliquant pourquoi. Par exemple&nbsp;: «&nbsp;Je suis créative, j’aime beaucoup dessiner et faire du bricolage.&nbsp;»</li>
+          <li>Quatre ou cinq volontaires partagent avec le groupe les qualités qu’ils pensent avoir et qui leur semblent importantes.</li>
+          <li>Faire le bilan&nbsp;: demander ce que l’activité a apporté et souligner l’importance de connaître ses qualités pour avoir une bonne estime de soi. Terminer par&nbsp;: «&nbsp;Qu’avez-vous appris aujourd’hui au travers de cette activité&nbsp;?&nbsp;»</li>
+        </ol>
+      </section>
+    </div>
+
+{% include autres-ateliers.html %}
+
+    <section class="conteneur" aria-labelledby="titre-partage">
+      <div class="bandeau">
+        <a class="bandeau__lien-illu" href="https://forms.gle/kcJ83u1S3pxpbQCv7" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img class="bandeau__illu" src="images/partage-idees.svg?v=1" width="900" height="857" alt=""></a>
+        <div class="bandeau__texte">
+          <h2 id="titre-partage">Vous avez un atelier qui fonctionne&nbsp;?</h2>
+          <p>Interventhèque mise sur l’entraide entre collègues. Partagez vos fiches ou vos idées, nous les rendrons accessibles gratuitement à toute la communauté.</p>
+        </div>
+        <a class="bouton bouton--clair" href="https://forms.gle/kcJ83u1S3pxpbQCv7" target="_blank" rel="noopener">Partager un atelier</a>
+      </div>
+    </section>
+  </main>
+
+{% include pied-plan.html %}
+
+  <script src="menu.js?v=17"></script>
+</body>
+</html>
