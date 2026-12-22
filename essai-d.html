@@ -49,6 +49,10 @@
     border: 1px solid rgba(246, 243, 236, .38); color: var(--creme); font-size: 15px; font-weight: 600; text-decoration: none;
     transition: background-color .15s ease, color .15s ease; }
   .puce:hover { background: var(--creme); color: var(--vert-fonce); border-color: var(--creme); }
+  /* Les bulles s’étirent pour que la rangée finisse au même endroit que la barre de recherche */
+  .themes-rapides { width: 100%; max-width: 680px; }
+  .themes-rapides li { flex: 1 1 auto; display: flex; }
+  .themes-rapides .puce { width: 100%; justify-content: center; }
 
   /* Illustration : posée directement sur le vert, au bas du haut de page */
   /* Le milieu du rond au sol (à 65 % de la hauteur de l’image) tombe sur la ligne entre le vert et le blanc cassé. */
@@ -115,11 +119,18 @@
     .accueil--d .recherche { max-width: 560px; margin-top: 36px; position: relative; }
     .accueil--d .recherche__champ { padding-right: 118px; }
     .accueil--d .recherche .bouton { position: absolute; top: 6px; right: 6px; bottom: 6px; padding: 0 18px; font-size: 15px; border-radius: 9px; }
-    .themes-rapides { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; max-width: 560px; margin-top: 16px; margin-bottom: 64px; }
+    .themes-rapides { display: flex; flex-wrap: nowrap; align-items: center; gap: 8px; max-width: 560px; width: 100%; margin-top: 16px; margin-bottom: 64px; }
     .themes-rapides ul { display: contents; }
-    .themes-rapides__titre { font-size: 14px; font-weight: 600; color: rgba(246, 243, 236, .7); margin-right: 4px; }
+    .themes-rapides .puce { white-space: nowrap; }
+    .themes-rapides__titre { flex: none; font-size: 14px; font-weight: 600; color: rgba(246, 243, 236, .7); margin-right: 4px; }
     .themes-rapides ul { justify-content: flex-start; }
     .accueil--d .accueil__contenu > .accueil__illustration { grid-column: 2; grid-row: 1 / span 6; align-self: end; margin: 0 0 calc(-1 * var(--debord-illu)); }
+  }
+
+  /* Petit ordinateur : bulles un peu plus compactes pour rester sur une ligne */
+  @media (min-width: 1000px) and (max-width: 1199px) {
+    .themes-rapides { gap: 6px; }
+    .themes-rapides .puce { font-size: 14px; padding: 6px 11px; }
   }
 
   /* Téléphone : titre plus compact, pour voir la recherche et les thèmes sans défiler */
