@@ -17,7 +17,7 @@
 
   <link rel="stylesheet" href="styles.css?v=63">
   <link rel="stylesheet" href="bientot.css?v=3">
-  <link rel="stylesheet" href="theme.css?v=9">
+  <link rel="stylesheet" href="theme.css?v=10">
   <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
@@ -37,12 +37,8 @@
             </ol>
           </nav>
           <h1 id="titre-theme">Connaissance de&nbsp;soi</h1>
-          <p class="theme-haut__texte">La connaissance de soi, c’est mieux savoir qui on est&nbsp;: ses caractéristiques, ses attitudes, ce qui nous motive, ainsi que ses forces et ses faiblesses<sup>1</sup>. Pour chaque sous-thème, vous trouverez une explication et des ateliers à utiliser avec vos jeunes.</p>
+          <p class="theme-haut__texte">La connaissance de soi, c’est mieux savoir qui on est&nbsp;: ses caractéristiques, ses attitudes, ce qui nous motive, ainsi que ses forces et ses faiblesses<sup><a class="appel-ref" href="#refs-intro" aria-label="Référence 1">1</a></sup>. Pour chaque sous-thème, vous trouverez une explication et des ateliers à utiliser avec vos jeunes.</p>
           <p class="theme-haut__ekip"><a href="methode.html#competence">Compétence d’ÉKIP</a></p>
-          <button class="bouton-depli bouton-depli--texte theme-haut__refs-bouton" type="button" aria-expanded="false" aria-controls="refs-intro" data-ouvrir="Références de l’introduction" data-fermer="Masquer les références">Références de l’introduction</button>
-          <ol class="references theme-haut__refs" id="refs-intro">
-              <li value="1">American Psychological Association. (s.d.). Self-understanding. Dans <em>APA dictionary of psychology</em>. Consulté le 22 décembre 2026, à <a href="https://dictionary.apa.org/self-understanding">https://dictionary.apa.org/self-understanding</a></li>
-          </ol>
         </div>
         <img class="theme-haut__image theme-haut__image--soi" src="images/connaissance-de-soi-entete.svg?v=1" width="374" height="391" alt="">
         <a class="theme-haut__defiler" href="#sous-themes" aria-label="Défiler vers les sous-thèmes"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg></a>
@@ -263,11 +259,22 @@
         <a class="bouton bouton--clair" href="https://forms.gle/kcJ83u1S3pxpbQCv7" target="_blank" rel="noopener">Partager un atelier</a>
       </div>
     </section>
+
+    <!-- Références de l’introduction : repliées, ouvertes aussi par les numéros du haut de page (theme.js). -->
+    <div class="conteneur refs-intro">
+      <button class="bouton-depli refs-intro__bouton" type="button" aria-expanded="false" aria-controls="refs-intro" data-ouvrir="Références de l’introduction" data-fermer="Références de l’introduction">Références de l’introduction</button>
+      <div id="refs-intro">
+        <ol class="references">
+          <li value="1">American Psychological Association. (s.d.). Self-understanding. Dans <em>APA dictionary of psychology</em>. Consulté le 22 décembre 2026, à <a href="https://dictionary.apa.org/self-understanding">https://dictionary.apa.org/self-understanding</a></li>
+        </ol>
+        <a class="refs-intro__retour" href="#titre-theme">Retour au texte</a>
+      </div>
+    </div>
   </main>
 
 {% include pied-plan.html %}
 
   <script src="menu.js?v=17"></script>
-  <script src="theme.js?v=2"></script>
+  <script src="theme.js?v=3"></script>
 </body>
 </html>

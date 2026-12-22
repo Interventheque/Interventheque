@@ -121,8 +121,13 @@
   .bandeau h2 { font-size: 30px; }
 }
 
-/* Références de l’introduction, dans le haut vert */
-.theme-haut .theme-haut__refs-bouton { color: #A9CDB6; font-size: 14px; padding: 8px 0 0; }
-.theme-haut .theme-haut__refs-bouton:hover, .theme-haut .theme-haut__refs-bouton[aria-expanded="true"], .theme-haut .theme-haut__refs-bouton[aria-expanded="true"]:hover { color: var(--creme); }
-.theme-haut__refs { max-width: 600px; margin-top: 10px; color: rgba(246, 243, 236, .78); }
-.theme-haut__refs a { color: var(--creme); }
+/* Références de l’introduction : numéros cliquables en haut, liste discrète repliée au-dessus du pied de page */
+.appel-ref { position: relative; color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+.appel-ref::after { content: ""; position: absolute; inset: -12px -11px; }
+.appel-ref:hover { color: #fff; }
+.refs-intro { margin-top: -40px; padding-bottom: 28px; }
+.refs-intro .refs-intro__bouton { border: 0; padding: 12px 0; font-size: 13px; font-weight: 400; color: var(--texte-2); }
+.refs-intro .refs-intro__bouton::after { width: 5px; height: 5px; border-width: 0 1.5px 1.5px 0; }
+.refs-intro .refs-intro__bouton:hover, .refs-intro .refs-intro__bouton[aria-expanded="true"], .refs-intro .refs-intro__bouton[aria-expanded="true"]:hover { background: none; color: var(--vert); }
+.refs-intro .references { font-size: 13px; max-width: 760px; padding-left: 20px; }
+.refs-intro__retour { display: inline-block; padding: 10px 0; font-size: 13px; color: var(--vert); text-underline-offset: 3px; }

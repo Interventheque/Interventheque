@@ -17,7 +17,7 @@
 
   <link rel="stylesheet" href="styles.css?v=63">
   <link rel="stylesheet" href="bientot.css?v=3">
-  <link rel="stylesheet" href="theme.css?v=9">
+  <link rel="stylesheet" href="theme.css?v=10">
   <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
@@ -37,13 +37,8 @@
             </ol>
           </nav>
           <h1 id="titre-theme">Santé</h1>
-          <p class="theme-haut__texte">La santé, c’est l’état de son corps et de son esprit, quand on est libre de maladie, de blessure, de douleur et de détresse<sup>1</sup>. Les habitudes de vie, comme bouger, dormir et bien manger, font partie de ce qui influence la santé<sup>2</sup>. Pour chaque sous-thème, vous trouverez une explication et des ateliers à utiliser avec vos jeunes.</p>
+          <p class="theme-haut__texte">La santé, c’est l’état de son corps et de son esprit, quand on est libre de maladie, de blessure, de douleur et de détresse<sup><a class="appel-ref" href="#refs-intro" aria-label="Référence 1">1</a></sup>. Les habitudes de vie, comme bouger, dormir et bien manger, font partie de ce qui influence la santé<sup><a class="appel-ref" href="#refs-intro" aria-label="Référence 2">2</a></sup>. Pour chaque sous-thème, vous trouverez une explication et des ateliers à utiliser avec vos jeunes.</p>
           <p class="theme-haut__ekip"><a href="methode.html#competence">Compétence d’ÉKIP</a>&nbsp;: choix éclairés en matière d’habitudes de vie</p>
-          <button class="bouton-depli bouton-depli--texte theme-haut__refs-bouton" type="button" aria-expanded="false" aria-controls="refs-intro" data-ouvrir="Références de l’introduction" data-fermer="Masquer les références">Références de l’introduction</button>
-          <ol class="references theme-haut__refs" id="refs-intro">
-              <li value="1">American Psychological Association. (s.d.). Health. Dans <em>APA dictionary of psychology</em>. Consulté le 22 décembre 2026, à <a href="https://dictionary.apa.org/health">https://dictionary.apa.org/health</a></li>
-              <li value="2">Traoré, I., Simard, M. et Julien, D. (2024). <em>Enquête québécoise sur la santé des jeunes du secondaire. Résultats de la troisième édition – 2022-2023</em>. Institut de la statistique du Québec. <a href="https://statistique.quebec.ca/fr/fichier/enquete-quebecoise-sante-jeunes-secondaire-2022-2023.pdf">https://statistique.quebec.ca/fr/fichier/enquete-quebecoise-sante-jeunes-secondaire-2022-2023.pdf</a></li>
-          </ol>
         </div>
         <img class="theme-haut__image theme-haut__image--sante" src="images/sante-entete.svg?v=1" width="842" height="743" alt="">
         <a class="theme-haut__defiler" href="#sous-themes" aria-label="Défiler vers les sous-thèmes"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg></a>
@@ -190,11 +185,23 @@
         <a class="bouton bouton--clair" href="https://forms.gle/kcJ83u1S3pxpbQCv7" target="_blank" rel="noopener">Partager un atelier</a>
       </div>
     </section>
+
+    <!-- Références de l’introduction : repliées, ouvertes aussi par les numéros du haut de page (theme.js). -->
+    <div class="conteneur refs-intro">
+      <button class="bouton-depli refs-intro__bouton" type="button" aria-expanded="false" aria-controls="refs-intro" data-ouvrir="Références de l’introduction" data-fermer="Références de l’introduction">Références de l’introduction</button>
+      <div id="refs-intro">
+        <ol class="references">
+          <li value="1">American Psychological Association. (s.d.). Health. Dans <em>APA dictionary of psychology</em>. Consulté le 22 décembre 2026, à <a href="https://dictionary.apa.org/health">https://dictionary.apa.org/health</a></li>
+          <li value="2">Traoré, I., Simard, M. et Julien, D. (2024). <em>Enquête québécoise sur la santé des jeunes du secondaire. Résultats de la troisième édition – 2022-2023</em>. Institut de la statistique du Québec. <a href="https://statistique.quebec.ca/fr/fichier/enquete-quebecoise-sante-jeunes-secondaire-2022-2023.pdf">https://statistique.quebec.ca/fr/fichier/enquete-quebecoise-sante-jeunes-secondaire-2022-2023.pdf</a></li>
+        </ol>
+        <a class="refs-intro__retour" href="#titre-theme">Retour au texte</a>
+      </div>
+    </div>
   </main>
 
 {% include pied-plan.html %}
 
   <script src="menu.js?v=17"></script>
-  <script src="theme.js?v=2"></script>
+  <script src="theme.js?v=3"></script>
 </body>
 </html>

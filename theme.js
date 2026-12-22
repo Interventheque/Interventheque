@@ -69,4 +69,26 @@
     window.addEventListener('scroll', selonDefilement, { passive: true });
     selonDefilement();
   }
+
+  // Numéros de l’introduction : ouvrent la liste des références au bas de la page, puis « Retour au texte » ramène au numéro.
+  var refs = document.getElementById('refs-intro');
+  var boutonRefs = document.querySelector('.refs-intro__bouton');
+  var appels = document.querySelectorAll('.appel-ref');
+  if (refs && boutonRefs && appels.length) {
+    var dernier = appels[0];
+    appels.forEach(function (a) {
+      a.addEventListener('click', function (e) {
+        e.preventDefault();
+        dernier = a;
+        if (boutonRefs.getAttribute('aria-expanded') !== 'true') boutonRefs.click();
+        boutonRefs.focus({ preventScroll: true });
+        refs.scrollIntoView({ block: 'center' });
+      });
+    });
+    refs.querySelector('.refs-intro__retour').addEventListener('click', function (e) {
+      e.preventDefault();
+      dernier.focus({ preventScroll: true });
+      window.scrollTo(0, 0);
+    });
+  }
 })();
