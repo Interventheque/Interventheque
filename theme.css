@@ -3,7 +3,7 @@
 
 /* Haut de page vert, illustration à cheval sur la ligne entre le vert et le blanc cassé */
 .theme-haut { background: var(--vert-fonce); color: var(--creme); padding-top: 24px; }
-.theme-haut__grille { --larg-image: min(560px, 44vw); display: grid; grid-template-columns: minmax(0, 1fr) var(--larg-image); column-gap: 56px; align-items: end; }
+.theme-haut__grille { --larg-image: min(520px, 44vw); display: grid; grid-template-columns: minmax(0, 1fr) var(--larg-image); column-gap: 56px; align-items: end; }
 .theme-haut__intro { padding-bottom: 60px; }
 .theme-haut .fil ol { color: rgba(246, 243, 236, .7); margin-bottom: 30px; }
 .theme-haut .fil a { color: var(--creme); }
