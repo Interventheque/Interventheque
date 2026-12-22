@@ -48,8 +48,10 @@
 .animer__liste dd { margin: 0; font-size: 17px; line-height: 1.6; }
 .animer__liste ul { list-style: disc; padding-left: 20px; }
 .animer__etapes { list-style: none; margin: 0; padding: 0; display: grid; gap: 24px; counter-reset: etape; }
-.animer__etapes li { counter-increment: etape; display: grid; grid-template-columns: 56px minmax(0, 1fr); align-items: baseline; font-size: 17px; line-height: 1.6; }
-.animer__etapes li::before { content: counter(etape); font-family: var(--titres); font-size: 36px; line-height: 1; color: var(--vert); }
+/* Chiffre de la taille des sous-titres (dt), posé sur la première ligne du texte.
+   lining-nums : sans ça, les chiffres de Young Serif montent ou descendent sous la ligne. */
+.animer__etapes li { counter-increment: etape; padding-left: 36px; font-size: 17px; line-height: 1.6; }
+.animer__etapes li::before { content: counter(etape); font-family: var(--titres); font-size: 21px; line-height: 1; font-variant-numeric: lining-nums; color: var(--vert); display: inline-block; width: 36px; margin-left: -36px; }
 
 /* Autres ateliers du même sous-thème */
 .autres { padding-bottom: 64px; }
@@ -71,8 +73,7 @@
   .animer h2, .autres h2 { font-size: 27px; }
   .animer h2 { margin-bottom: 18px; }
   .animer__liste dt { font-size: 20px; }
-  .animer__etapes li { grid-template-columns: 46px minmax(0, 1fr); }
-  .animer__etapes li::before { font-size: 30px; }
+  .animer__etapes li::before { font-size: 20px; }
   .animer__liste dd, .animer__etapes li { font-size: 16px; }
   .autres { padding-bottom: 48px; }
 }
