@@ -1,0 +1,120 @@
+---
+# Fiche de l'atelier : remplit l'accueil et la page de thème
+type_page: atelier
+titre: "Mangeons ensemble&nbsp;!"
+theme: sante
+sous_theme: alimentation
+age: "7 à 8"
+duree: "45 à 60 min"
+apercu: "mangeons-ensemble-apercu.webp?v=1"
+apercu_vertical: true
+ajoute: 2026-12-22
+type_ressource: atelier
+texte: "Les enfants discutent des traditions alimentaires de leur maison, puis créent leur propre table de cuisine avec des circulaires, des dessins et du collage."
+competence: "Découvrir la diversité des habitudes alimentaires."
+niveau: "2<sup>e</sup> et 3<sup>e</sup>&nbsp;année"
+groupe: "Individuel, puis petits groupes"
+materiel: "Feuille d’activité (une par enfant), Guide alimentaire en bref, 4 ou 5 circulaires d’épicerie par groupe, colle, ciseaux, crayons, matériel de bricolage."
+lien_web: "https://www.canada.ca/fr/sante-canada/services/guide-alimentaire/educateurs-professionnels/trousse/activites-7-8/mangeons-ensemble.html"
+auteur: "Santé Canada, Guide alimentaire canadien"
+licence: "Reproduction non commerciale permise, avec mention de la source"
+# Mots-clés de la recherche : jamais affichés, mais visibles dans le code (rien de privé)
+mots_cles: "culture, traditions, repas en famille, guide alimentaire, circulaire, collage, table, souvenir, plat préféré, diversité, légumes et fruits, partage"
+---
+<!doctype html>
+<html lang="fr-CA">
+<head>
+  <meta charset="utf-8">
+  <base href="../">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Interventhèque&nbsp;: Mangeons ensemble&nbsp;!</title>
+  <meta name="description" content="Les enfants discutent des traditions alimentaires de leur maison, puis créent leur propre table de cuisine avec des circulaires, des dessins et du collage. 7 à 8 ans, 45 à 60 min.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#134530">
+
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="assets/favicon-16.png" sizes="16x16" type="image/png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+
+  <link rel="stylesheet" href="styles.css?v=64">
+  <link rel="stylesheet" href="bientot.css?v=3">
+  <link rel="stylesheet" href="theme.css?v=11">
+  <link rel="stylesheet" href="atelier.css?v=8">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <a class="lien-evitement" href="ateliers/mangeons-ensemble.html#contenu">Aller au contenu</a>
+
+{% include entete.html %}
+
+  <main id="contenu">
+    <section class="theme-haut atelier-haut" aria-labelledby="titre-atelier">
+      <div class="conteneur">
+        <nav class="fil" aria-label="Fil d’Ariane">
+          <ol>
+            <li><a href="./">Accueil</a></li>
+            <li><a href="sante.html">Santé</a></li>
+            <li><a href="sante.html#alimentation">L’alimentation et les repas partagés</a></li>
+          </ol>
+        </nav>
+        <div class="atelier-haut__grille">
+          <div class="atelier-haut__texte">
+{% include titre-atelier.html %}
+            <p class="theme-haut__texte">{{ page.texte }}</p>
+            <p class="atelier-haut__actions"><a class="bouton bouton--principal bouton--grand" href="{{ page.lien_web }}" target="_blank" rel="noopener">Ouvrir l’atelier</a>{% include bouton-courriel.html atelier=page %}</p>
+          </div>
+          <a class="atelier-haut__apercu atelier-haut__apercu--vertical" href="{{ page.lien_web }}" target="_blank" rel="noopener">
+          <img src="images/ateliers/{{ page.apercu }}" width="1000" height="1404" alt="Aperçu de la page de l’activité «&nbsp;Mangeons ensemble&nbsp;!&nbsp;» de Santé Canada." loading="eager">
+        </a>
+        </div>
+        <div class="atelier-haut__bas">
+          <p class="atelier__signature"><span class="atelier__signature-texte"><span class="atelier__auteur">Par Santé Canada, Guide alimentaire canadien</span><span class="atelier__revision">Ressource externe, mise à jour en avril&nbsp;2026</span></span></p>
+          {% include infos-atelier.html age=page.age niveau=page.niveau groupe=page.groupe duree=page.duree %}
+        </div>
+      </div>
+    </section>
+
+    <div class="conteneur animer">
+      <section aria-labelledby="titre-bref">
+        <h2 id="titre-bref">L’atelier en bref</h2>
+        <dl class="animer__liste">
+          <div><dt>Compétence</dt><dd>{{ page.competence }}</dd></div>
+          <div><dt>Objectifs</dt><dd><ul><li>Nommer une tradition alimentaire de sa maison ou un repas préféré.</li><li>Créer un repas avec des aliments importants pour soi.</li><li>Repérer dans son repas des aliments du guide alimentaire canadien.</li></ul></dd></div>
+          <div><dt>Évaluation</dt><dd>Présentation de la feuille d’activité en petit groupe.</dd></div>
+          <div><dt>Matériel requis</dt><dd>{{ page.materiel | replace: "Feuille d’activité", '<a class="lien lien--souligne" href="https://www.canada.ca/content/dam/hc-sc/documents/services/food-guide/educators-professionals/toolkit/activities-7-8/lets-have-dinner-together/activity-sheet/fiche-activite.pdf" target="_blank" rel="noopener">Feuille d’activité</a>' }}</dd></div>
+          {% include credits-externe.html intro="Atelier original&nbsp;:" titre="Trousse pour les éducateurs&nbsp;: Mangeons ensemble&nbsp;!" lien=page.lien_web auteur="Santé Canada" date="avril&nbsp;2026" sous="dont" licence="l’avis de Canada.ca" lien_licence="https://www.canada.ca/fr/transparence/avis.html" suite="permet la reproduction non commerciale, avec mention de la source" original="L’atelier s’ouvre sur le site de l’organisme." %}
+        </dl>
+      </section>
+      <section aria-labelledby="titre-deroulement">
+        <h2 id="titre-deroulement">Déroulement</h2>
+        <ol class="animer__etapes">
+          <li>Montrer le guide alimentaire en bref. Expliquer que nos préférences dépendent entre autres de notre culture et de nos traditions, avec des exemples&nbsp;: manger avec des baguettes, une fourchette ou les mains, ou des tacos tous les mardis soir.</li>
+          <li>Demander&nbsp;: quelles sont les traditions culturelles ou alimentaires de votre maison&nbsp;? Y a-t-il des aliments qui en font partie&nbsp;? Savez-vous comment elles ont commencé&nbsp;? Ceux qui le veulent partagent un souvenir ou un repas préféré.</li>
+          <li>Remettre la feuille d’activité. Chaque enfant choisit une tradition ou un plat préféré, puis ajoute ce qu’il faut pour servir le repas&nbsp;: nappe, assiettes, ustensiles, plats.</li>
+          <li>Découper dans les circulaires des aliments importants pour soi, les coller et les étiqueter. Dessiner ceux qui manquent. Aider les enfants à repérer ceux du guide alimentaire, puis décorer la table.</li>
+          <li>Afficher les feuilles. En petits groupes, chacun présente ses aliments et répond aux questions des autres.</li>
+          <li>Tout au long de l’activité, éviter de qualifier les aliments de «&nbsp;bons&nbsp;» ou de «&nbsp;mauvais&nbsp;», et garder en tête que les enfants n’ont pas tous le même accès à la nourriture.</li>
+        </ol>
+      </section>
+    </div>
+
+{% include autres-ateliers.html %}
+
+    <section class="conteneur" aria-labelledby="titre-partage">
+      <div class="bandeau">
+        <a class="bandeau__lien-illu" href="https://forms.gle/kcJ83u1S3pxpbQCv7" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img class="bandeau__illu" src="images/partage-idees.svg?v=1" width="900" height="857" alt=""></a>
+        <div class="bandeau__texte">
+          <h2 id="titre-partage">Vous avez un atelier qui fonctionne&nbsp;?</h2>
+          <p>Interventhèque mise sur l’entraide entre collègues. Partagez vos fiches ou vos idées, nous les rendrons accessibles gratuitement à toute la communauté.</p>
+        </div>
+        <a class="bouton bouton--clair" href="https://forms.gle/kcJ83u1S3pxpbQCv7" target="_blank" rel="noopener">Partager un atelier</a>
+      </div>
+    </section>
+  </main>
+
+{% include pied-plan.html %}
+
+  <script src="menu.js?v=17"></script>
+</body>
+</html>
