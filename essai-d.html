@@ -50,8 +50,8 @@
     transition: background-color .15s ease, color .15s ease; }
   .puce:hover { background: var(--creme); color: var(--vert-fonce); border-color: var(--creme); }
 
-  /* Illustration : une arche crème qui chevauche le bas du haut de page */
-  .accueil__illustration { width: min(440px, 100%); margin: 14px auto -64px; padding: 20px 26px 0; background: var(--creme);
+  /* Illustration : une arche du même blanc cassé que la section en dessous qui chevauche le bas du haut de page */
+  .accueil__illustration { width: min(440px, 100%); margin: 14px auto -64px; padding: 20px 26px 0; background: var(--fond);
     border-radius: 999px 999px 24px 24px; position: relative; z-index: 1; }
   .accueil__illustration img { width: 100%; height: auto; }
   .nouveautes { padding-top: 104px; }
@@ -73,7 +73,8 @@
     .accueil--d .surtitre { font-size: 12px; }
     .accueil--d h1 { font-size: 31px; line-height: 1.12; margin-block: 2px; }
     .accueil--d .accueil__texte { font-size: 16px; }
-    .puce { font-size: 14px; min-height: 36px; padding: 6px 13px; }
+    .themes-rapides ul { flex-wrap: nowrap; gap: 6px; }
+    .puce { font-size: 14px; min-height: 36px; padding: 6px 13px; white-space: nowrap; }
     .accueil__illustration { width: min(300px, 86%); margin: 8px auto -48px; padding: 14px 18px 0; }
     .nouveautes { padding-top: 80px; }
     .pied__colonne { border-color: rgba(246, 243, 236, .14); }
@@ -107,7 +108,7 @@
           <ul>
             <li><a class="puce" href="emotions.html">Émotions</a></li>
             <li><a class="puce" href="sante.html">Santé</a></li>
-            <li><a class="puce" href="communication-relations.html">Communication et relations</a></li>
+            <li><a class="puce" href="communication-relations.html">Communication</a></li>
           </ul>
         </nav>
 
