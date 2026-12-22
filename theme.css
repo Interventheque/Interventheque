@@ -120,3 +120,9 @@
   .bandeau__illu { display: block; height: clamp(160px, 18vw, 230px); width: auto; }
   .bandeau h2 { font-size: 30px; }
 }
+
+/* Références de l’introduction, dans le haut vert */
+.theme-haut .theme-haut__refs-bouton { color: #A9CDB6; font-size: 14px; padding: 8px 0 0; }
+.theme-haut .theme-haut__refs-bouton:hover, .theme-haut .theme-haut__refs-bouton[aria-expanded="true"], .theme-haut .theme-haut__refs-bouton[aria-expanded="true"]:hover { color: var(--creme); }
+.theme-haut__refs { max-width: 600px; margin-top: 10px; color: rgba(246, 243, 236, .78); }
+.theme-haut__refs a { color: var(--creme); }
