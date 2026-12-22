@@ -35,7 +35,6 @@
 
   /* Haut de page */
   .accueil.accueil--d { background: var(--vert-fonce); color: var(--creme); padding-block: 56px 0; }
-  .accueil--d .surtitre { color: #A9CDB6; }
   .accueil--d h1 { color: var(--creme); font-size: clamp(40px, 6.6vw, 66px); max-width: 980px; }
   .accueil--d .accueil__texte { color: rgba(246, 243, 236, .82); }
   .accueil--d .recherche__champ { border-color: transparent; }
@@ -137,7 +136,6 @@
     .accueil--d .accueil__contenu { display: grid; grid-template-columns: minmax(0, 1fr) var(--larg-illu); column-gap: 40px; row-gap: 0;
       align-items: start; justify-items: start; text-align: left; }
     .accueil--d .accueil__contenu > * { grid-column: 1; }
-    .accueil--d .surtitre { display: none; }
     /* Groupe 1 : le titre et sa phrase */
     .accueil--d h1 { font-size: clamp(38px, 3.5vw, 50px); margin: 28px 0 16px; }
     .accueil--d .accueil__texte { max-width: 560px; }
@@ -176,7 +174,6 @@
   @media (max-width: 640px) {
     .accueil.accueil--d { padding-block: 32px 0; }
     .accueil--d .accueil__contenu { gap: 14px; }
-    .accueil--d .surtitre { font-size: 12px; }
     .accueil--d h1 { font-size: 31px; line-height: 1.12; margin-block: 2px; }
     .accueil--d .accueil__texte { font-size: 16px; }
     /* Deux colonnes égales qui prennent toute la largeur de la barre de recherche */
@@ -201,7 +198,6 @@
   <main id="contenu">
     <section class="accueil accueil--d" aria-labelledby="titre-accueil">
       <div class="conteneur accueil__contenu">
-        <p class="surtitre">Ressources d'intervention jeunesse</p>
         <h1 id="titre-accueil">Des ateliers prêts à animer, partagés entre intervenant·es</h1>
         <p class="accueil__texte"><span class="mobile-seul">Trouvez gratuitement l’atelier qu’il vous faut ou partagez-en un avec la communauté.</span><span class="ordi-seul">Trouvez gratuitement un atelier d’intervention jeunesse, ou partagez le vôtre.</span></p>
 
