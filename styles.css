@@ -643,7 +643,10 @@ a { color: var(--vert); }
 .carte__visuel--apercu { height: auto; aspect-ratio: 16 / 9; padding: 10px; overflow: hidden; text-decoration: none; }
 .carte__apercu { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .carte__lien-image { position: absolute; inset: 0; border-radius: inherit; overflow: hidden; }
-.carte__apercu--vertical { object-fit: contain; padding: 6px; }
+/* Aperçu en hauteur : le haut de la page dans un rectangle sauge */
+.carte__apercu--vertical { inset: 14px auto auto 50%; width: 62%; height: auto; transform: translateX(-50%); border-radius: 4px 4px 0 0; }
+/* Atelier offert à plusieurs âges */
+.carte__visuel .carte__versions { position: absolute; top: 10px; right: 10px; background: var(--vert-fonce); color: var(--creme); }
 .atelier__actions { display: flex; flex-wrap: wrap; gap: 10px; }
 @media (max-width: 640px) { .atelier__actions .bouton { flex: 1 1 100%; } }
 /* Page d’un atelier sur grand écran : l’aperçu est un carré à droite, du haut du fil d’Ariane au bas des boutons */
@@ -664,6 +667,7 @@ a { color: var(--vert); }
 /* Couleurs de l’accueil (essai B) sur tout le site : haut de page crème, contenu blanc cassé */
 .accueil, .theme-entete, .apropos-entete { background: var(--haut); }
 .carte__visuel { background: #F3EFE6; }
+.carte__visuel--vertical { background: #A9CDB6; }
 .carte { border-color: rgba(23, 33, 28, .10); }
 .nouveautes { padding-top: 40px; }
 /* Titre de l’accueil un peu plus grand : entre l’essai B et l’essai D */
