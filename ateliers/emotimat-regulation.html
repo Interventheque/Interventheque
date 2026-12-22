@@ -6,7 +6,7 @@ theme: emotions
 sous_theme: strategies
 age: "4 à 8"
 duree: "Plusieurs rencontres"
-apercu: "emotimat-regulation-apercu.webp?v=1"
+apercu: "emotimat-regulation-apercu.webp?v=3"
 apercu_vertical: true
 ajoute: 2026-12-22
 type_ressource: atelier
@@ -14,10 +14,10 @@ texte: "En huit séances d’environ 20&nbsp;minutes, les enfants apprennent à 
 competence: "Réguler ses émotions avec une stratégie adaptée."
 niveau: "maternelle à 2<sup>e</sup>&nbsp;année"
 groupe: "Sous-groupes de 4 à 8 enfants"
-materiel: "Cartes et supports du livret à imprimer, pince à linge, jetons."
+materiel: "Livret, cartes et échelles d’intensité à imprimer (annexe gratuite en ligne), pinces à linge, jetons."
 lien_pdf: "https://lpnc.univ-grenoble-alpes.fr/sites/default/files/2026-04/EMOTIMAT_2_Livret.pdf"
 auteur: "S. Angonin, C. Berger, A. Lafay et A. Brun, LPNC"
-licence: "CC BY-NC-ND 4.0, illustrations exclues"
+licence: "CC BY-NC-ND 4.0"
 # Mots-clés de la recherche : jamais affichés, mais visibles dans le code (rien de privé)
 mots_cles: "intensité, vocabulaire, cartes, jeu, mime, joie, tristesse, peur, colère, langage, échelle, maternelle"
 ---
@@ -65,7 +65,7 @@ mots_cles: "intensité, vocabulaire, cartes, jeu, mime, joie, tristesse, peur, c
             <p class="atelier-haut__actions"><a class="bouton bouton--principal bouton--grand" href="{{ page.lien_pdf }}" target="_blank" rel="noopener">Ouvrir le PDF</a>{% include bouton-courriel.html atelier=page %}</p>
           </div>
           <a class="atelier-haut__apercu atelier-haut__apercu--vertical" href="{{ page.lien_pdf }}" target="_blank" rel="noopener">
-          <img src="images/ateliers/{{ page.apercu }}" width="1000" height="1414" alt="Titre du livret&nbsp;: EMOTIMAT&nbsp;: enseigner la régulation des émotions en classe." loading="eager">
+          <img src="images/ateliers/{{ page.apercu }}" width="1000" height="1387" alt="Page des objectifs du livret&nbsp;2 d’EMOTIMAT." loading="eager">
         </a>
         </div>
         <div class="atelier-haut__bas">
@@ -82,19 +82,19 @@ mots_cles: "intensité, vocabulaire, cartes, jeu, mime, joie, tristesse, peur, c
           <div><dt>Compétence</dt><dd>{{ page.competence }}</dd></div>
           <div><dt>Objectifs</dt><dd><ul><li>Situer l’intensité d’une émotion sur une échelle.</li><li>Nommer des stratégies de régulation.</li><li>Choisir une stratégie adaptée à une situation.</li></ul></dd></div>
           <div><dt>Évaluation</dt><dd>Observation pendant les jeux de cartes et de mime, sans évaluation formelle.</dd></div>
-          <div><dt>Matériel requis</dt><dd>{{ page.materiel }}</dd></div>
-          {% include credits-externe.html intro="Tiré du" titre="Livret&nbsp;2 d’EMOTIMAT" lien=page.lien_pdf auteur="S. Angonin, C. Berger, A. Lafay et A. Brun, LPNC, Université Savoie Mont Blanc" date="2026" licence="CC&nbsp;BY-NC-ND&nbsp;4.0" lien_licence="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.fr" suite="(illustrations de Jean-Claude Drost, tous droits réservés)" original="Le PDF s’ouvre sur le site de l’organisme." %}
+          <div><dt>Matériel requis</dt><dd>{{ page.materiel | replace: "annexe gratuite en ligne", '<a class="lien lien--souligne" href="https://savoie-educ.web.ac-grenoble.fr/maternelle/emotimat" target="_blank" rel="noopener">annexe gratuite en ligne</a>' }}</dd></div>
+          {% include credits-externe.html intro="Tiré du" titre="Livret&nbsp;2 d’EMOTIMAT" lien=page.lien_pdf auteur="S. Angonin, C. Berger, A. Lafay et A. Brun, dessins de J.-C. Drost, LPNC, Université Savoie Mont Blanc" date="2026" licence="CC&nbsp;BY-NC-ND&nbsp;4.0" lien_licence="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.fr" original="Le PDF s’ouvre sur le site de l’organisme." %}
         </dl>
       </section>
       <section aria-labelledby="titre-deroulement">
         <h2 id="titre-deroulement">Déroulement</h2>
         <ol class="animer__etapes">
-          <li>Remobilisation&nbsp;: revoir les émotions avec les émoticônes et les images de personnages (livret&nbsp;1).</li>
+          <li>Remobilisation&nbsp;: revoir les émotions avec les émoticônes, puis associer des images de personnages à une émotion en expliquant pourquoi.</li>
           <li>Séance&nbsp;1&nbsp;: apprendre les mots qui disent l’intensité, par exemple content, heureux et fou de joie.</li>
           <li>Séances&nbsp;2 et 3&nbsp;: placer la joie et la tristesse, puis la peur et la colère, sur une échelle d’intensité, avec une pince à linge comme curseur.</li>
-          <li>Séances&nbsp;4 et 5&nbsp;: découvrir des stratégies de régulation avec des cartes, puis réfléchir à leur effet&nbsp;: font-elles monter ou baisser l’intensité&nbsp;?</li>
+          <li>Séances&nbsp;4 et 5&nbsp;: découvrir des stratégies de régulation avec des cartes, puis se demander si elles font monter ou baisser l’intensité de l’émotion.</li>
           <li>Séance&nbsp;6&nbsp;: classer les stratégies en deux groupes, «&nbsp;Je peux le faire seul&nbsp;» et «&nbsp;J’ai besoin des autres&nbsp;».</li>
-          <li>Séances&nbsp;7 et 8&nbsp;: à partir d’une situation piochée ou d’une émotion mimée, choisir une stratégie et expliquer son choix.</li>
+          <li>Séances&nbsp;7 et 8&nbsp;: à partir d’une situation piochée ou d’une émotion mimée, choisir une stratégie et expliquer son choix. Le groupe en discute et propose d’autres idées.</li>
         </ol>
       </section>
     </div>
