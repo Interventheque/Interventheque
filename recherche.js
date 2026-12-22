@@ -268,7 +268,7 @@
     var lien = element('a', 'lien lien--souligne', 'Lire la notion');
     lien.href = f.lien;
     lien.append(element('span', 'visuellement-cache', ' : ' + f.titre));
-    carte.append(element('p', 'carte__genre', 'Notion · ' + f.nomTheme), element('h3', 'carte__titre', f.titre), element('p', 'carte__definition', extrait(f.definition)), lien);
+    carte.append(element('h3', 'carte__titre', f.titre), element('p', 'carte__definition', extrait(f.definition)), lien);
     li.append(carte);
     return li;
   }
