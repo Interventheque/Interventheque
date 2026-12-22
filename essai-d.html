@@ -69,11 +69,22 @@
   .pied__slogan { color: var(--creme); }
   /* Titres de section du même crème atténué que le petit texte du bas */
   .pied__titre { color: rgba(246, 243, 236, .62); }
-  .pied__logo-texte { background: #FFFFFF; }
-  .pied__logo-texte:hover { background: var(--accent); }
+  /* Le mot Interventhèque : en crème, souligné d’un trait jaune (couleur d’accent) */
+  .pied__logo-texte { background: var(--creme); }
+  .pied__logo-cadre { display: inline-block; padding-inline: 4px; margin-inline: -2px;
+    background: linear-gradient(to bottom, transparent 76%, var(--accent) 76%, var(--accent) 88%, transparent 88%); }
+  .pied__logo-cadre:hover .pied__logo-texte { background: #fff; }
   .pied__colonne a { color: rgba(246, 243, 236, .75); }
   .pied__colonne a:hover { color: var(--creme); }
   .pied__bas { color: rgba(246, 243, 236, .62); border-top-color: rgba(246, 243, 236, .16); }
+
+  /* Grand écran : les 4 colonnes serrées à droite, le slogan sur 2 lignes,
+     et le © aligné sur la colonne Légal (même grille en haut et en bas) */
+  @media (min-width: 1000px) {
+    .pied .pied__haut, .pied .pied__bas { display: grid; grid-template-columns: minmax(0, 1fr) 200px 150px 110px 230px; column-gap: 40px; }
+    .pied__bas p:first-child { grid-column: 1 / 5; max-width: 760px; }
+    .pied__droits { grid-column: 5; }
+  }
 
   /* Pied de page « plan du site » : le slogan et 4 colonnes sur ordinateur */
   .pied__haut { grid-template-columns: minmax(0, 1.3fr) repeat(4, minmax(0, 1fr)); }
