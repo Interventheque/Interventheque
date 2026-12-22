@@ -37,8 +37,14 @@
 .sous-theme__bouton { display: none; }
 .bouton-depli--texte { border: 0; padding: 10px 0; margin-top: 4px; text-decoration: underline; text-underline-offset: 3px; }
 .bouton-depli--texte:hover, .bouton-depli--texte[aria-expanded="true"], .bouton-depli--texte[aria-expanded="true"]:hover { background: none; color: var(--vert-fonce); }
-.carte--venir { background: transparent; border: 1px dashed rgba(23, 33, 28, .24); justify-content: center; }
+.carte--venir { background: transparent; border: 1px dashed rgba(23, 33, 28, .24); position: relative; }
 .carte--venir .carte__titre { color: var(--texte-2); }
+/* Même hauteur que la carte d’un vrai atelier : deux blocs invisibles reprennent l’aperçu 16:9,
+   puis le titre, l’âge et la durée, et le lien (12 + 25,2 + 12 + 20 + 12 + 22,5 px).
+   Le titre « Atelier à venir » reste centré en hauteur par-dessus. */
+.carte--venir::before { content: ""; aspect-ratio: 16 / 9; }
+.carte--venir::after { content: ""; height: 91.7px; }
+.carte--venir .carte__titre { position: absolute; inset: 0; display: flex; align-items: center; padding: 20px; }
 
 @media (min-width: 861px) {
   .js .sous-theme:not(.sous-theme--actif) { display: none; }
@@ -71,6 +77,25 @@
   .theme-haut__image { justify-self: center; }
 }
 @media (max-width: 360px) { .theme-haut h1 { font-size: 34px; } }
+
+/* Petite flèche sur téléphone, à droite sur la ligne entre le vert et le blanc cassé : invite à défiler */
+.theme-haut { position: relative; }
+.theme-haut__defiler { display: none; }
+@media (max-width: 760px) {
+  .theme-haut__defiler {
+    display: flex; align-items: center; justify-content: center;
+    position: absolute; right: 10px; bottom: -17px; z-index: 2;
+    width: 34px; height: 34px; border-radius: 50%;
+    background: var(--fond); color: var(--vert); border: 1px solid rgba(23, 33, 28, .14);
+    box-shadow: 0 2px 6px rgba(23, 33, 28, .10);
+    transition: opacity .3s ease;
+    animation: defiler-rebond 2.4s ease-in-out 1s 3;
+  }
+  .theme-haut__defiler svg { width: 18px; height: 18px; }
+  .theme-haut__defiler--cache { opacity: 0; pointer-events: none; }
+}
+@keyframes defiler-rebond { 0%, 60%, 100% { transform: translateY(0); } 30% { transform: translateY(4px); } }
+@media (prefers-reduced-motion: reduce) { .theme-haut__defiler { animation: none; } }
 
 /* Encadré de partage, comme sur l’accueil */
 /* Bloc « Vous avez un atelier qui fonctionne ? » en crème, pour ne pas coller deux verts foncés */

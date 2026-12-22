@@ -17,7 +17,7 @@
 
   <link rel="stylesheet" href="styles.css?v=61">
   <link rel="stylesheet" href="bientot.css?v=3">
-  <link rel="stylesheet" href="theme.css?v=7">
+  <link rel="stylesheet" href="theme.css?v=8">
   <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
@@ -41,11 +41,12 @@
           <p class="theme-haut__ekip"><a href="methode.html#competence">Compétence d’ÉKIP</a></p>
         </div>
         <img class="theme-haut__image theme-haut__image--soi" src="images/connaissance-de-soi-entete.svg?v=1" width="374" height="391" alt="">
+        <a class="theme-haut__defiler" href="#sous-themes" aria-label="Défiler vers les sous-thèmes"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg></a>
       </div>
     </section>
 
     <!-- Un sous-thème à la fois : liste à gauche sur ordinateur, sections qui s’ouvrent sur téléphone (theme.js). -->
-    <div class="conteneur theme-choix">
+    <div class="conteneur theme-choix" id="sous-themes">
       <nav class="choix" aria-label="Sous-thèmes">
         <ul>
           <li><a href="#gouts-interets" aria-current="true">Les goûts et les intérêts</a></li>
@@ -146,7 +147,6 @@
           <h2 class="sous-theme__titre" id="titre-identite"><span class="sous-theme__long">L’identité</span></h2>
           <div class="sous-theme__corps" id="corps-identite">
             <p class="sous-theme__texte">L’identité, c’est le sentiment d’être soi et de rester la même personne avec le temps&nbsp;: ses caractéristiques, ce qui compte pour soi et les groupes auxquels on appartient<sup>10</sup>. Selon une méta-analyse, l’identité se construit lentement&nbsp;: de l’adolescence au début de l’âge adulte, environ un tiers des personnes progressaient, la moitié restaient stables et environ une sur sept revenait en arrière<sup>11</sup>. Plusieurs n’avaient pas encore une identité bien définie au début de l’âge adulte<sup>11</sup>.</p>
-            <p class="sous-theme__renvoi">Voir aussi&nbsp;: <a href="#valeurs">Les valeurs</a></p>
             <button class="bouton-depli bouton-depli--texte" type="button" aria-expanded="false" aria-controls="suite-identite" data-ouvrir="En savoir plus" data-fermer="Réduire">En savoir plus</button>
             <div class="notion__contenu" id="suite-identite">
             <h3>Pourquoi c’est pertinent pour les jeunes</h3>
@@ -202,7 +202,6 @@
           <h2 class="sous-theme__titre" id="titre-estime-de-soi"><span class="sous-theme__long">L’estime de soi</span></h2>
           <div class="sous-theme__corps" id="corps-estime-de-soi">
             <p class="sous-theme__texte">L’estime de soi, c’est à quel point on voit de façon positive ses qualités et ses caractéristiques<sup>15</sup>. Elle comprend l’image de son corps, la façon dont on voit ses réussites et ses capacités, et la façon dont les autres nous voient et nous traitent<sup>15</sup>.</p>
-            <p class="sous-theme__renvoi">Voir aussi&nbsp;: <a href="#image-corporelle">L’image corporelle</a> et <a href="#autocompassion">L’autocompassion</a></p>
             <button class="bouton-depli bouton-depli--texte" type="button" aria-expanded="false" aria-controls="suite-estime-de-soi" data-ouvrir="En savoir plus" data-fermer="Réduire">En savoir plus</button>
             <div class="notion__contenu" id="suite-estime-de-soi">
             <p>En moyenne, l’estime de soi augmente de 4 à 11 ans, reste stable de 11 à 15 ans, puis augmente fortement jusqu’à 30 ans<sup>16</sup>. La période de 11 à 15 ans, autour du passage au secondaire, mérite donc une attention particulière, même si chaque jeune peut suivre un parcours différent.</p>
@@ -238,7 +237,6 @@
           <h2 class="sous-theme__titre" id="titre-image-corporelle"><span class="sous-theme__long">L’image corporelle</span></h2>
           <div class="sous-theme__corps" id="corps-image-corporelle">
             <p class="sous-theme__texte">L’image corporelle, c’est l’image qu’on se fait de son corps et les attitudes qu’on a envers ses caractéristiques<sup>23</sup>.</p>
-            <p class="sous-theme__renvoi">Voir aussi&nbsp;: <a href="#estime-de-soi">L’estime de soi</a></p>
             <button class="bouton-depli bouton-depli--texte" type="button" aria-expanded="false" aria-controls="suite-image-corporelle" data-ouvrir="En savoir plus" data-fermer="Réduire">En savoir plus</button>
             <div class="notion__contenu" id="suite-image-corporelle">
             <h3>Pourquoi c’est pertinent pour les jeunes</h3>
@@ -257,13 +255,11 @@
               <li>
                 <article class="carte carte--venir">
                   <h4 class="carte__titre">Atelier à venir</h4>
-                  <p class="carte__infos"><span><svg class="ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></svg><span class="visuellement-cache">Âge : </span>12 à 14&nbsp;ans</span><span><svg class="ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><span class="visuellement-cache">Durée : </span>45 à 60&nbsp;min</span></p>
                 </article>
               </li>
               <li>
                 <article class="carte carte--venir">
                   <h4 class="carte__titre">Atelier à venir</h4>
-                  <p class="carte__infos"><span><svg class="ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></svg><span class="visuellement-cache">Âge : </span>14 à 17&nbsp;ans</span><span><svg class="ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><span class="visuellement-cache">Durée : </span>45 à 60&nbsp;min</span></p>
                 </article>
               </li>
             </ul>
@@ -274,7 +270,6 @@
           <h2 class="sous-theme__titre" id="titre-autocompassion"><span class="sous-theme__long">L’autocompassion</span></h2>
           <div class="sous-theme__corps" id="corps-autocompassion">
             <p class="sous-theme__texte">L’autocompassion, c’est poser un regard sans critique sur ses limites et ses échecs<sup>26</sup>. Selon certains auteurs, elle pourrait favoriser le bien-être en protégeant des émotions négatives qui accompagnent les échecs<sup>26</sup>.</p>
-            <p class="sous-theme__renvoi">Voir aussi&nbsp;: <a href="#estime-de-soi">L’estime de soi</a></p>
             <button class="bouton-depli bouton-depli--texte" type="button" aria-expanded="false" aria-controls="suite-autocompassion" data-ouvrir="En savoir plus" data-fermer="Réduire">En savoir plus</button>
             <div class="notion__contenu" id="suite-autocompassion">
             <h3>Pourquoi c’est pertinent pour les jeunes</h3>
@@ -293,13 +288,11 @@
               <li>
                 <article class="carte carte--venir">
                   <h4 class="carte__titre">Atelier à venir</h4>
-                  <p class="carte__infos"><span><svg class="ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></svg><span class="visuellement-cache">Âge : </span>12 à 17&nbsp;ans</span><span><svg class="ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><span class="visuellement-cache">Durée : </span>45 à 60&nbsp;min</span></p>
                 </article>
               </li>
               <li>
                 <article class="carte carte--venir">
                   <h4 class="carte__titre">Atelier à venir</h4>
-                  <p class="carte__infos"><span><svg class="ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></svg><span class="visuellement-cache">Âge : </span>10 à 14&nbsp;ans</span><span><svg class="ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><span class="visuellement-cache">Durée : </span>30 à 45&nbsp;min</span></p>
                 </article>
               </li>
             </ul>
@@ -323,6 +316,6 @@
 {% include pied-plan.html %}
 
   <script src="menu.js?v=17"></script>
-  <script src="theme.js?v=1"></script>
+  <script src="theme.js?v=2"></script>
 </body>
 </html>

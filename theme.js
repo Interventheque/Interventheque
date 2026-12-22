@@ -56,4 +56,17 @@
   }
   window.addEventListener('hashchange', selonAdresse);
   selonAdresse();
+
+  // Flèche du haut de page (téléphone) : descend aux sous-thèmes, puis s’efface dès qu’on a défilé.
+  var fleche = document.querySelector('.theme-haut__defiler');
+  if (fleche) {
+    fleche.addEventListener('click', function (e) {
+      e.preventDefault();
+      var doux = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      document.getElementById('sous-themes').scrollIntoView({ behavior: doux ? 'smooth' : 'auto' });
+    });
+    var selonDefilement = function () { fleche.classList.toggle('theme-haut__defiler--cache', window.scrollY > 40); };
+    window.addEventListener('scroll', selonDefilement, { passive: true });
+    selonDefilement();
+  }
 })();

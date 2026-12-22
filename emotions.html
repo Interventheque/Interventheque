@@ -17,7 +17,7 @@
 
   <link rel="stylesheet" href="styles.css?v=61">
   <link rel="stylesheet" href="bientot.css?v=3">
-  <link rel="stylesheet" href="theme.css?v=7">
+  <link rel="stylesheet" href="theme.css?v=8">
   <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
@@ -41,11 +41,12 @@
           <p class="theme-haut__ekip"><a href="methode.html#competence">Compétence d’ÉKIP</a>&nbsp;: gestion des émotions et du stress</p>
         </div>
         <img class="theme-haut__image" src="images/emotions-entete.webp?v=3" width="993" height="598" alt="">
+        <a class="theme-haut__defiler" href="#sous-themes" aria-label="Défiler vers les sous-thèmes"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg></a>
       </div>
     </section>
 
     <!-- Un sous-thème à la fois : liste à gauche sur ordinateur, sections qui s’ouvrent sur téléphone (theme.js). -->
-    <div class="conteneur theme-choix">
+    <div class="conteneur theme-choix" id="sous-themes">
       <nav class="choix" aria-label="Sous-thèmes">
         <ul>
           <li><a href="#nommer" aria-current="true">Nommer ses émotions</a></li>
@@ -62,7 +63,6 @@
           <h2 class="sous-theme__titre" id="titre-nommer"><span class="sous-theme__long">Reconnaître et nommer ses émotions</span></h2>
           <div class="sous-theme__corps" id="corps-nommer">
             <p class="sous-theme__texte">La connaissance des émotions, c’est savoir reconnaître les émotions chez soi et chez les autres. Les jeunes qui connaissent mieux les émotions ont en général de meilleures habiletés sociales, moins de problèmes de comportement et moins de difficultés comme l’anxiété ou la tristesse<sup>1</sup>.</p>
-            <p class="sous-theme__renvoi">Voir aussi&nbsp;: <a href="#colere">La colère et l’agressivité</a></p>
             <button class="bouton-depli bouton-depli--texte" type="button" aria-expanded="false" aria-controls="suite-nommer" data-ouvrir="En savoir plus" data-fermer="Réduire">En savoir plus</button>
             <div class="notion__contenu" id="suite-nommer">
             <h3>Pourquoi c’est pertinent pour les jeunes</h3>
@@ -89,7 +89,6 @@
               <li>
                 <article class="carte carte--venir">
                   <h4 class="carte__titre">Atelier à venir</h4>
-                  <p class="carte__infos"><span><svg class="ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></svg><span class="visuellement-cache">Âge : </span>12 à 14&nbsp;ans</span><span><svg class="ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><span class="visuellement-cache">Durée : </span>30 à 45&nbsp;min</span></p>
                 </article>
               </li>
             </ul>
@@ -121,13 +120,11 @@
               <li>
                 <article class="carte carte--venir">
                   <h4 class="carte__titre">Atelier à venir</h4>
-                  <p class="carte__infos"><span><svg class="ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></svg><span class="visuellement-cache">Âge : </span>12 à 17&nbsp;ans</span><span><svg class="ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><span class="visuellement-cache">Durée : </span>45 à 60&nbsp;min</span></p>
                 </article>
               </li>
               <li>
                 <article class="carte carte--venir">
                   <h4 class="carte__titre">Atelier à venir</h4>
-                  <p class="carte__infos"><span><svg class="ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></svg><span class="visuellement-cache">Âge : </span>8 à 12&nbsp;ans</span><span><svg class="ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><span class="visuellement-cache">Durée : </span>30 à 45&nbsp;min</span></p>
                 </article>
               </li>
             </ul>
@@ -138,7 +135,6 @@
           <h2 class="sous-theme__titre" id="titre-colere"><span class="sous-theme__long">La colère et l’agressivité</span></h2>
           <div class="sous-theme__corps" id="corps-colere">
             <p class="sous-theme__texte">La colère est une émotion qui se manifeste par de la tension et de l’hostilité. Elle naît d’une frustration, d’un tort subi (réel ou imaginé) ou d’une injustice perçue<sup>10</sup>.</p>
-            <p class="sous-theme__renvoi">Voir aussi&nbsp;: <a href="#nommer">Reconnaître et nommer ses émotions</a></p>
             <button class="bouton-depli bouton-depli--texte" type="button" aria-expanded="false" aria-controls="suite-colere" data-ouvrir="En savoir plus" data-fermer="Réduire">En savoir plus</button>
             <div class="notion__contenu" id="suite-colere">
             <p>La colère est une émotion, alors que l’agressivité est un comportement qui vise à faire du tort. La colère peut mener à l’agressivité, mais pas toujours<sup>10</sup>. Certaines approches en thérapie distinguent une colère «&nbsp;secondaire&nbsp;», qui peut cacher des émotions plus vulnérables comme la peine, la peur ou la honte<sup>11</sup>. Une étude auprès d’enfants, d’adolescent·es et d’adultes va dans ce sens pour la honte&nbsp;: les personnes plus portées à ressentir de la honte réagissaient plus souvent à leur colère de façon agressive<sup>12</sup>.</p>
@@ -160,13 +156,11 @@
               <li>
                 <article class="carte carte--venir">
                   <h4 class="carte__titre">Atelier à venir</h4>
-                  <p class="carte__infos"><span><svg class="ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></svg><span class="visuellement-cache">Âge : </span>6 à 10&nbsp;ans</span><span><svg class="ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><span class="visuellement-cache">Durée : </span>45 à 60&nbsp;min</span></p>
                 </article>
               </li>
               <li>
                 <article class="carte carte--venir">
                   <h4 class="carte__titre">Atelier à venir</h4>
-                  <p class="carte__infos"><span><svg class="ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></svg><span class="visuellement-cache">Âge : </span>12 à 14&nbsp;ans</span><span><svg class="ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><span class="visuellement-cache">Durée : </span>45 à 60&nbsp;min</span></p>
                 </article>
               </li>
             </ul>
@@ -196,13 +190,11 @@
               <li>
                 <article class="carte carte--venir">
                   <h4 class="carte__titre">Atelier à venir</h4>
-                  <p class="carte__infos"><span><svg class="ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></svg><span class="visuellement-cache">Âge : </span>14 à 17&nbsp;ans</span><span><svg class="ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><span class="visuellement-cache">Durée : </span>45 à 60&nbsp;min</span></p>
                 </article>
               </li>
               <li>
                 <article class="carte carte--venir">
                   <h4 class="carte__titre">Atelier à venir</h4>
-                  <p class="carte__infos"><span><svg class="ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></svg><span class="visuellement-cache">Âge : </span>8 à 12&nbsp;ans</span><span><svg class="ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><span class="visuellement-cache">Durée : </span>45 à 60&nbsp;min</span></p>
                 </article>
               </li>
             </ul>
@@ -230,13 +222,11 @@
               <li>
                 <article class="carte carte--venir">
                   <h4 class="carte__titre">Atelier à venir</h4>
-                  <p class="carte__infos"><span><svg class="ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></svg><span class="visuellement-cache">Âge : </span>14 à 17&nbsp;ans</span><span><svg class="ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><span class="visuellement-cache">Durée : </span>30 à 45&nbsp;min</span></p>
                 </article>
               </li>
               <li>
                 <article class="carte carte--venir">
                   <h4 class="carte__titre">Atelier à venir</h4>
-                  <p class="carte__infos"><span><svg class="ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></svg><span class="visuellement-cache">Âge : </span>6 à 10&nbsp;ans</span><span><svg class="ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><span class="visuellement-cache">Durée : </span>15 à 30&nbsp;min</span></p>
                 </article>
               </li>
             </ul>
@@ -265,13 +255,11 @@
               <li>
                 <article class="carte carte--venir">
                   <h4 class="carte__titre">Atelier à venir</h4>
-                  <p class="carte__infos"><span><svg class="ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></svg><span class="visuellement-cache">Âge : </span>Pour l’équipe</span><span><svg class="ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><span class="visuellement-cache">Durée : </span>45 à 60&nbsp;min</span></p>
                 </article>
               </li>
               <li>
                 <article class="carte carte--venir">
                   <h4 class="carte__titre">Atelier à venir</h4>
-                  <p class="carte__infos"><span><svg class="ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></svg><span class="visuellement-cache">Âge : </span>12 à 17&nbsp;ans</span><span><svg class="ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><span class="visuellement-cache">Durée : </span>45 à 60&nbsp;min</span></p>
                 </article>
               </li>
             </ul>
@@ -295,6 +283,6 @@
 {% include pied-plan.html %}
 
   <script src="menu.js?v=17"></script>
-  <script src="theme.js?v=1"></script>
+  <script src="theme.js?v=2"></script>
 </body>
 </html>
