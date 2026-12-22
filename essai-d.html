@@ -82,6 +82,21 @@
     .pied__marque { grid-column: 1 / -1; }
   }
 
+  /* Ordinateur : texte à gauche, illustration à droite, le rond au sol toujours à cheval sur la ligne */
+  @media (min-width: 1000px) {
+    :root { --larg-illu: min(500px, 40vw); }
+    .accueil.accueil--d { padding-top: 72px; }
+    .accueil--d .accueil__contenu { display: grid; grid-template-columns: minmax(0, 1fr) var(--larg-illu); column-gap: 48px; row-gap: 18px;
+      align-items: start; justify-items: start; text-align: left; }
+    .accueil--d .accueil__contenu > * { grid-column: 1; }
+    .accueil--d h1 { font-size: clamp(42px, 3.9vw, 56px); margin-block: 4px; }
+    .accueil--d .recherche { max-width: 600px; }
+    .themes-rapides ul { justify-content: flex-start; }
+    .accueil--d .accueil__contenu > .accueil__illustration { grid-column: 2; grid-row: 1 / span 6; align-self: end; margin: 0 0 calc(-1 * var(--debord-illu)); }
+    /* Les textes s’arrêtent un peu au-dessus de la ligne, sans toucher au rond */
+    .accueil--d .themes-rapides { margin-bottom: 56px; }
+  }
+
   /* Téléphone : titre plus compact, pour voir la recherche et les thèmes sans défiler */
   @media (max-width: 640px) {
     .accueil.accueil--d { padding-block: 32px 0; }
