@@ -12,7 +12,7 @@
 {% endcase %}
             <article class="carte">
 {% if include.etiquette %}
-              <div class="carte__visuel carte__visuel--apercu"><img class="carte__apercu{% if a.apercu_vertical %} carte__apercu--vertical{% endif %}" src="images/ateliers/{{ a.apercu }}" alt="" loading="lazy"><a class="etiquette etiquette--lien" href="{{ a.theme }}.html">{{ nom_theme }}</a></div>
+              <div class="carte__visuel carte__visuel--apercu"><a class="carte__lien-image" href="{{ lien }}" tabindex="-1" aria-hidden="true"><img class="carte__apercu{% if a.apercu_vertical %} carte__apercu--vertical{% endif %}" src="images/ateliers/{{ a.apercu }}" alt="" loading="lazy"></a><a class="etiquette etiquette--lien" href="{{ a.theme }}.html">{{ nom_theme }}</a></div>
 {% else %}
               <a class="carte__visuel carte__visuel--apercu" href="{{ lien }}" tabindex="-1" aria-hidden="true"><img class="carte__apercu{% if a.apercu_vertical %} carte__apercu--vertical{% endif %}" src="images/ateliers/{{ a.apercu }}" alt="" loading="lazy"></a>
 {% endif %}
