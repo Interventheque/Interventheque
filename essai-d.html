@@ -56,6 +56,13 @@
   .accueil__illustration img { width: 100%; height: auto; }
   .nouveautes { padding-top: 104px; }
 
+  /* Pied de page « plan du site » : le slogan et 4 colonnes sur ordinateur */
+  .pied__haut { grid-template-columns: minmax(0, 1.3fr) repeat(4, minmax(0, 1fr)); }
+  @media (min-width: 641px) and (max-width: 1000px) {
+    .pied__haut { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .pied__marque { grid-column: 1 / -1; }
+  }
+
   /* Téléphone : titre plus compact, pour voir la recherche et les thèmes sans défiler */
   @media (max-width: 640px) {
     .accueil.accueil--d { padding-block: 32px 0; }
@@ -153,7 +160,7 @@
     </section>
   </main>
 
-{% include pied.html %}
+{% include pied-plan.html %}
 
   <script src="menu.js?v=17"></script>
 </body>
