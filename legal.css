@@ -23,6 +23,8 @@
 .legal-haut .page-legale__intro a { color: var(--creme); font-weight: 600; }
 .legal-haut .theme-haut__image { justify-self: center; }
 .legal-haut__image--confidentialite, .legal-haut__image--conditions { width: calc(var(--larg-image) * .8); margin-bottom: calc(var(--larg-image) * -.02); }
+/* Confidentialité : la ligne entre le vert et le clair traverse le milieu de l’ombre ovale, aux pieds du personnage (17 unités sous son centre sur 414 de large) */
+.legal-haut__image--confidentialite { margin-bottom: calc(var(--larg-image) * -.0329); }
 .legal-haut__image--contribution { width: calc(var(--larg-image) * .7); }
 @media (max-width: 760px) {
   .legal-haut .theme-haut__intro { padding-block: 16px 24px; }
