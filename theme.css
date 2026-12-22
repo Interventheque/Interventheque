@@ -121,6 +121,13 @@
   .bandeau h2 { font-size: 30px; }
 }
 
+/* Ordinateur et iPad en paysage : même hauteur que l’encadré de l’accueil, soit celle d’une carte d’atelier */
+@media (min-width: 1000px) {
+  .bandeau { box-sizing: border-box; min-height: min(337px, calc(17.25vw + 115px)); padding-block: 24px; align-content: center; }
+  .bandeau__texte { align-self: end; }
+  .bandeau .bouton { align-self: start; }
+}
+
 /* Références de l’introduction : numéros cliquables en haut, liste discrète repliée au-dessus du pied de page */
 .appel-ref { position: relative; color: inherit; text-decoration: underline; text-underline-offset: 2px; }
 .appel-ref::after { content: ""; position: absolute; inset: -12px -11px; }
