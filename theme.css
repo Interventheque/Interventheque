@@ -1,0 +1,83 @@
+/* Pages de thème (Émotions pour l’instant) : un sous-thème à la fois.
+   À charger après styles.css et bientot.css (en-tête et pied de page verts). */
+
+/* Haut de page vert, illustration à cheval sur la ligne entre le vert et le blanc cassé */
+.theme-haut { background: var(--vert-fonce); color: var(--creme); padding-top: 24px; }
+.theme-haut__grille { --larg-image: min(560px, 44vw); display: grid; grid-template-columns: minmax(0, 1fr) var(--larg-image); column-gap: 56px; align-items: end; }
+.theme-haut__intro { padding-bottom: 60px; }
+.theme-haut .fil ol { color: rgba(246, 243, 236, .7); margin-bottom: 30px; }
+.theme-haut .fil a { color: var(--creme); }
+.theme-haut .fil li + li::before { color: rgba(246, 243, 236, .4); }
+.theme-haut h1 { font-size: clamp(42px, 5vw, 64px); line-height: 1.05; margin-bottom: 14px; }
+.theme-haut__texte { font-size: 18px; max-width: 600px; color: rgba(246, 243, 236, .84); }
+.theme-haut__image { width: var(--larg-image); height: auto; position: relative; z-index: 1; margin-bottom: calc(var(--larg-image) * -.045); }
+
+/* Liste des sous-thèmes et contenu */
+.theme-choix { display: grid; grid-template-columns: 270px minmax(0, 1fr); column-gap: 64px; align-items: start; padding-block: 72px 64px; }
+.choix { position: sticky; top: calc(var(--haut-entete, 90px) + 24px); }
+.choix a { display: block; font-family: var(--titres); font-size: 21px; line-height: 1.3; color: var(--texte-2); text-decoration: none; padding: 13px 0; border-bottom: 1px solid rgba(23, 33, 28, .14); }
+.choix a:hover { color: var(--vert); }
+.sous-theme + .sous-theme { margin-top: 56px; }
+.sous-theme__titre { font-size: 32px; line-height: 1.15; margin-bottom: 14px; }
+.sous-theme__texte { font-size: 17px; line-height: 1.6; max-width: 68ch; }
+.sous-theme__ateliers { font-family: var(--texte); font-size: 15px; font-weight: 600; margin: 34px 0 10px; }
+.sous-theme__bouton { display: none; }
+.bouton-depli--texte { border: 0; padding: 10px 0; margin-top: 4px; text-decoration: underline; text-underline-offset: 3px; }
+.bouton-depli--texte:hover, .bouton-depli--texte[aria-expanded="true"], .bouton-depli--texte[aria-expanded="true"]:hover { background: none; color: var(--vert-fonce); }
+.carte--venir { background: transparent; border: 1px dashed rgba(23, 33, 28, .24); justify-content: center; }
+.carte--venir .carte__titre { color: var(--texte-2); }
+
+@media (min-width: 861px) {
+  .js .sous-theme:not(.sous-theme--actif) { display: none; }
+  .js .sous-theme + .sous-theme { margin-top: 0; }
+  .js .choix a[aria-current="true"] { color: var(--vert-fonce); border-bottom: 3px solid var(--accent); padding-bottom: 11px; }
+}
+
+/* Tablette et téléphone : chaque sous-thème est une section qui s’ouvre */
+@media (max-width: 860px) {
+  .theme-choix { display: block; padding-block: 48px 44px; }
+  .js .choix { display: none; }
+  .choix { position: static; margin-bottom: 36px; }
+  .js .sous-theme + .sous-theme { margin-top: 0; }
+  .js .sous-theme__long { display: none; }
+  .js .sous-theme__titre { margin: 0; border-bottom: 1px solid rgba(23, 33, 28, .16); }
+  .js .sous-theme--ouvert .sous-theme__titre { border-bottom: 3px solid var(--accent); }
+  .sous-theme__bouton { display: flex; justify-content: space-between; align-items: center; gap: 16px; width: 100%; min-height: 56px; padding: 12px 0; background: none; border: 0; font: inherit; font-size: 21px; line-height: 1.25; text-align: left; color: var(--texte-2); cursor: pointer; }
+  .sous-theme__bouton::after { content: "+"; font-family: var(--texte); font-size: 24px; line-height: 1; color: var(--vert); }
+  .sous-theme__bouton[aria-expanded="true"] { color: var(--vert-fonce); }
+  .sous-theme__bouton[aria-expanded="true"]::after { content: "\2212"; }
+  .js .sous-theme:not(.sous-theme--ouvert) .sous-theme__corps { display: none; }
+  .js .sous-theme__corps { padding: 18px 0 30px; }
+}
+@media (max-width: 760px) {
+  .theme-haut { padding-top: 14px; }
+  .theme-haut__grille { --larg-image: min(360px, calc(100vw - 40px)); grid-template-columns: 1fr; }
+  .theme-haut__intro { padding-bottom: 26px; }
+  .theme-haut .fil ol { margin-bottom: 18px; }
+  .theme-haut__texte, .sous-theme__texte { font-size: 16px; }
+  .theme-haut__image { justify-self: center; }
+}
+
+/* Encadré de partage, comme sur l’accueil */
+/* Bloc « Vous avez un atelier qui fonctionne ? » en crème, pour ne pas coller deux verts foncés */
+.bandeau { background: var(--haut); color: var(--encre); border: 1px solid rgba(27, 91, 62, .16); margin-bottom: 64px; }
+.bandeau p { color: var(--texte-2); opacity: 1; }
+.bandeau .bouton--clair { background: var(--vert); color: #fff; }
+.bandeau .bouton--clair:hover { background: var(--vert-fonce); }
+
+/* Illustration de l’encadré de partage : au-dessus du texte sur téléphone, à droite sur écran plus large */
+.bandeau__illu { display: none; }
+.bandeau__lien-illu { display: block; line-height: 0; transition: transform .2s; }
+.bandeau__lien-illu:hover { transform: translateY(-3px); }
+@media (max-width: 640px) {
+  .bandeau { align-items: center; text-align: center; }
+  .bandeau__illu { display: block; height: 140px; width: auto; margin: 0 auto 4px; }
+}
+@media (min-width: 641px) {
+  .bandeau { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 48px; row-gap: 20px; align-items: center; padding: 40px 48px; }
+  .bandeau__texte { grid-column: 1; grid-row: 1; }
+  .bandeau .bouton { grid-column: 1; grid-row: 2; justify-self: start; }
+  .bandeau__lien-illu { grid-column: 2; grid-row: 1 / span 2; }
+  .bandeau__illu { display: block; height: clamp(160px, 18vw, 230px); width: auto; }
+  .bandeau h2 { font-size: 30px; }
+}

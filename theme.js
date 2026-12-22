@@ -1,0 +1,59 @@
+// Pages de thème : un sous-thème à la fois sur ordinateur, sections qui s’ouvrent sur téléphone.
+// Sans JavaScript, tous les sous-thèmes restent visibles l’un sous l’autre.
+(function () {
+  var liens = Array.prototype.slice.call(document.querySelectorAll('.choix a'));
+  var sections = Array.prototype.slice.call(document.querySelectorAll('.sous-theme'));
+  if (!liens.length || !sections.length) return;
+
+  function ouvrir(section, ouvert) {
+    section.classList.toggle('sous-theme--ouvert', ouvert);
+    section.querySelector('.sous-theme__bouton').setAttribute('aria-expanded', ouvert ? 'true' : 'false');
+  }
+  function choisir(id) {
+    sections.forEach(function (s) { s.classList.toggle('sous-theme--actif', s.id === id); });
+    liens.forEach(function (a) {
+      if (a.getAttribute('href') === '#' + id) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+    });
+  }
+
+  // Sur téléphone, le titre devient un bouton avec le nom court du sous-thème.
+  sections.forEach(function (s, i) {
+    var bouton = document.createElement('button');
+    bouton.type = 'button';
+    bouton.className = 'sous-theme__bouton';
+    bouton.textContent = liens[i].textContent;
+    bouton.setAttribute('aria-controls', 'corps-' + s.id);
+    s.querySelector('.sous-theme__titre').appendChild(bouton);
+    ouvrir(s, s.classList.contains('sous-theme--ouvert'));
+    bouton.addEventListener('click', function () {
+      var ouvert = !s.classList.contains('sous-theme--ouvert');
+      ouvrir(s, ouvert);
+      if (ouvert) choisir(s.id);
+    });
+  });
+
+  liens.forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+      e.preventDefault();
+      var id = a.getAttribute('href').slice(1);
+      choisir(id);
+      ouvrir(document.getElementById(id), true);
+      history.replaceState(null, '', location.pathname + location.search + '#' + id);
+      // Si le début du sous-thème est caché plus haut, on y remonte.
+      var haut = document.querySelector('.theme-choix');
+      if (haut.getBoundingClientRect().top < 0) haut.scrollIntoView();
+    });
+  });
+
+  // Un lien vers emotions.html#colere ouvre directement ce sous-thème.
+  function selonAdresse() {
+    var cible = document.getElementById(location.hash.slice(1));
+    if (!cible || sections.indexOf(cible) < 0) return;
+    sections.forEach(function (s) { ouvrir(s, s === cible); });
+    choisir(cible.id);
+    cible.scrollIntoView();
+  }
+  window.addEventListener('hashchange', selonAdresse);
+  selonAdresse();
+})();
