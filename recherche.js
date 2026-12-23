@@ -215,6 +215,17 @@
   window.matchMedia('(min-width: 761px)').addEventListener('change', function (e) { if (e.matches && !fond.hidden) basculer(false); });
   document.querySelector('.filtres').hidden = false;
 
+  /* ---- Longue liste : 15 ateliers à la fois, 10 sur téléphone ---- */
+  var suite = document.querySelector('.liste__suite');
+  function parPage() { return window.matchMedia('(max-width: 640px)').matches ? 10 : 15; }
+  // Gardé avec la page dans l’historique du navigateur : au retour d’un atelier, la liste est aussi longue qu’au départ.
+  var montres = (history.state && history.state.montres) || parPage();
+  function couper(visibles) {
+    visibles.forEach(function (f, i) { f.li.hidden = i >= montres; });
+    suite.hidden = visibles.length <= montres;
+    suite.querySelector('.liste__compte').textContent = montres + ' ateliers sur ' + visibles.length;
+  }
+
   function afficher() {
     var ecrit = ageEcrit(champ.value);
     var age = trancheDe(etat.age) || ecrit.bornes;
@@ -235,6 +246,7 @@
     visibles.sort(function (a, b) { return a.cle - b.cle || b.points - a.points || ateliers.indexOf(a) - ateliers.indexOf(b); })
       .concat(ateliers.filter(function (f) { return f.li.hidden; }))
       .forEach(function (f) { grille.insertBefore(f.li, aVenir[0] || null); });
+    couper(visibles);
 
     // Âge écrit dans la recherche : le menu affiche la même tranche.
     var ageChoisi = etat.age;
@@ -350,9 +362,18 @@
     if (champ.value.trim()) p.set('q', champ.value.trim());
     FILTRES.concat('tri').forEach(function (x) { if (etat[x]) p.set(x, etat[x]); });
     var h = p.toString();
-    history.replaceState(null, '', location.pathname + location.search + (h ? '#' + h : ''));
+    history.replaceState({ montres: montres }, '', location.pathname + location.search + (h ? '#' + h : ''));
   }
-  function changer() { ecrire(); afficher(); }
+  // Une nouvelle recherche, un filtre ou un tri ramène au début de la liste.
+  function changer() { montres = parPage(); ecrire(); afficher(); }
+  suite.querySelector('.liste__plus').addEventListener('click', function () {
+    var premier = montres;
+    montres += parPage();
+    ecrire();
+    afficher();
+    // Le clavier passe à la première carte ajoutée, sans faire bouger la page.
+    grille.children[premier].querySelector('.carte__lien').focus({ preventScroll: true });
+  });
 
   var delai;
   champ.addEventListener('input', function () { clearTimeout(delai); delai = setTimeout(changer, 150); });
@@ -374,7 +395,7 @@
     champ.value = nettoyer(ageEcrit(champ.value).reste);
     sansFiltres(); changer(); ouvrir(null); voir.focus();
   });
-  window.addEventListener('hashchange', function () { if (lire()) afficher(); });
+  window.addEventListener('hashchange', function () { if (lire()) { montres = parPage(); afficher(); } });
   lire();
   afficher();
 })();

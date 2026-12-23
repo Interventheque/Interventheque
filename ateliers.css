@@ -45,6 +45,11 @@
 .liste__vide { font-size: 17px; max-width: 62ch; color: var(--texte-2); }
 .liste__vide a { font-weight: 600; }
 
+/* Suite de la liste : même bouton pleine largeur que sur les pages de thème */
+.liste__suite { margin-top: 28px; }
+.liste__compte { margin-bottom: 10px; font-size: 15px; text-align: center; color: var(--texte-2); }
+.liste__plus { width: 100%; }
+
 /* Notions trouvées : cartes crème sans image, pour ne pas les confondre avec un atelier */
 .notions-trouvees { margin-top: 56px; }
 .notions-trouvees h2 { font-size: 28px; line-height: 1.2; margin-bottom: 20px; }

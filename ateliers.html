@@ -19,7 +19,7 @@
   <link rel="stylesheet" href="styles.css?v=66">
   <link rel="stylesheet" href="bientot.css?v=3">
   <link rel="stylesheet" href="theme.css?v=15">
-  <link rel="stylesheet" href="ateliers.css?v=6">
+  <link rel="stylesheet" href="ateliers.css?v=7">
   <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
@@ -86,6 +86,11 @@
           </li>
 {% endfor %}{% endif %}
         </ul>
+        <!-- Affichés par recherche.js : 15 ateliers à la fois, 10 sur téléphone. Sans JavaScript, tout est visible. -->
+        <div class="liste__suite" hidden>
+          <p class="liste__compte"></p>
+          <button class="bouton bouton--contour liste__plus" type="button" aria-controls="liste-ateliers">Voir plus d’ateliers</button>
+        </div>
         <p class="liste__vide" hidden></p>
       </section>
 
@@ -136,6 +141,6 @@
 {"lien": "{{ t.id }}.html#{{ s.id }}", "definition": {{ definition | jsonify }}, "titre": {{ s.nom | jsonify }}, "theme": {{ t.id | jsonify }}, "nomTheme": {{ t.nom | jsonify }}, "mots": {{ s.mots | jsonify }}}{% unless forloop.last and forloop.parentloop.last %},{% endunless %}{% endfor %}{% endfor %}]}
   </script>
   <script src="menu.js?v=18"></script>
-  <script src="recherche.js?v=8"></script>
+  <script src="recherche.js?v=9"></script>
 </body>
 </html>
