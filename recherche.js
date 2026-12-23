@@ -126,14 +126,11 @@
     return (!c.theme || fiche.theme === c.theme)
       && (fiche.versions.length ? versions(fiche, c).length > 0 : versionConvient(fiche, c));
   }
-  /* ---- Tri : selon la version qui convient, s’il y en a plusieurs ---- */
+  /* ---- Tri par durée : selon la version qui convient, s’il y en a plusieurs ---- */
   function rangDuree(d) { return fiches.durees.map(function (x) { return x.nom; }).indexOf(d); }
-  function cleDeTri(fiche, tri, c) {
+  function cleDeTri(fiche, c) {
     var liste = fiche.versions.length ? versions(fiche, c) : [fiche];
-    return Math.min.apply(null, liste.map(function (v) {
-      var b = bornes(v.age);
-      return tri === 'age' ? b.min * 100 + b.max : rangDuree(v.duree);
-    }));
+    return Math.min.apply(null, liste.map(function (v) { return rangDuree(v.duree); }));
   }
 
   /* ---- Carte : avec un âge ou une durée choisis, un atelier à plusieurs versions montre et ouvre la bonne ---- */
@@ -233,7 +230,7 @@
       f.montrer(v.length === 1 ? v[0] : null);
     });
     // Le tri choisi ; à égalité ou sans tri, les plus pertinents, puis l’ordre de départ (les plus récents).
-    visibles.forEach(function (f) { f.cle = etat.tri ? cleDeTri(f, etat.tri, criteres) : 0; });
+    visibles.forEach(function (f) { f.cle = etat.tri ? cleDeTri(f, criteres) : 0; });
     visibles.sort(function (a, b) { return a.cle - b.cle || b.points - a.points || ateliers.indexOf(a) - ateliers.indexOf(b); })
       .concat(ateliers.filter(function (f) { return f.li.hidden; }))
       .forEach(function (f) { grille.insertBefore(f.li, aVenir[0] || null); });
