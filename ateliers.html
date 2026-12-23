@@ -1,6 +1,6 @@
 ---
 ---
-{% assign ateliers = site.pages | where: "type_page", "atelier" | sort: "ajoute" | reverse %}
+{% assign ateliers = site.pages | where: "type_page", "atelier" | sort: "publie", "last" | reverse %}
 <!doctype html>
 <html lang="fr-CA">
 <head>

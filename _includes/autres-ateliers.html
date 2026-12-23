@@ -4,7 +4,7 @@
 {% endcomment %}
 {% assign theme = site.data.themes | where: "id", page.theme | first %}
 {% assign notion = theme.sous_themes | where: "id", page.sous_theme | first %}
-{% assign du_theme = site.pages | where: "type_page", "atelier" | where: "theme", page.theme | where_exp: "a", "a.url != page.url" | sort: "ajoute" | reverse %}
+{% assign du_theme = site.pages | where: "type_page", "atelier" | where: "theme", page.theme | where_exp: "a", "a.url != page.url" | sort: "publie", "last" | reverse %}
 {% assign liste = du_theme | where: "sous_theme", page.sous_theme %}
 {% assign titre = notion.autres %}
 {% assign lien = page.theme | append: ".html#" | append: page.sous_theme %}

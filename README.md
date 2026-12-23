@@ -30,7 +30,7 @@ Pour changer le menu ou le pied de page, il suffit de modifier le fichier dans `
    - `type_page: atelier`, `titre`, `theme` (`emotions`, `connaissance-de-soi`, `sante` ou `communication-relations`)
    - `titre` : viser 60 caractères au plus. Sa taille diminue seule pour qu'il tienne sur 3 lignes (`_includes/titre-atelier.html`), mais au-delà il devient petit et peut prendre 4 lignes sur un petit téléphone
    - `sous_theme` : l'ancre du sous-thème dans la page du thème (ex. `nommer`)
-   - `age` (sans « ans »), `duree`, `apercu` (nom du fichier), `ajoute` (AAAA-MM-JJ)
+   - `age` (sans « ans »), `duree`, `apercu` (nom du fichier), `publie` (date et heure UTC de la mise en ligne, entre guillemets : `"AAAA-MM-JJ HH:MM"`, donné par `date -u "+%Y-%m-%d %H:%M"`)
    - `apercu_vertical: true` si l'aperçu est en hauteur
    - `mots_cles` : de 8 à 12 mots séparés par des virgules (synonymes, mots du terrain, situations). Ils servent à la recherche et ne s'affichent pas, mais restent visibles dans le code : rien de privé. Inutile d'y remettre le titre ou le thème, ni les pluriels
    - `texte` (la phrase sous le titre) et `competence` : aussi lus par la recherche. Avec `versions`, le texte est dans chaque version
@@ -47,6 +47,8 @@ Le bouton « Me l'envoyer par courriel » (`_includes/bouton-courriel.html`) se 
 
 L'accueil (« Ajoutés récemment »), la page du thème et la page « Ateliers et outils » se mettent à jour seuls à la publication.
 La section « Autres ateliers » au bas des pages d’atelier aussi (`{% include autres-ateliers.html %}`, à garder dans toute nouvelle page) : même sous-thème, sinon même thème. Le titre vient du champ `autres` de `_data/themes.yml`.
+
+Ordre des listes : le dernier publié passe devant, selon `publie`, même si plusieurs ateliers sont publiés le même jour. Une fiche sans `publie` passe avant toutes les autres : toujours le remplir.
 
 Dans les menus Âge et Thème de la page « Ateliers et outils », un choix sans atelier reste gris.
 

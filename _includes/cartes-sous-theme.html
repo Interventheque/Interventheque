@@ -2,7 +2,7 @@
   Ateliers d'un sous-thème, du plus récent au plus ancien.
   places : nombre minimal de cartes, complété par des cartes « Atelier à venir ».
 {% endcomment %}
-{% assign liste = site.pages | where: "type_page", "atelier" | where: "theme", include.theme | where: "sous_theme", include.sous_theme | sort: "ajoute" | reverse %}
+{% assign liste = site.pages | where: "type_page", "atelier" | where: "theme", include.theme | where: "sous_theme", include.sous_theme | sort: "publie", "last" | reverse %}
             <ul class="grille-ateliers grille-ateliers--deux">
 {% for atelier in liste %}
               <li>

@@ -1,8 +1,9 @@
 {% comment %}
-  « Ajoutés récemment » : les 3 ateliers les plus récents (champ « ajoute » de leur fiche).
+  « Ajoutés récemment » : les 3 ateliers les plus récents (champ « publie » de leur fiche,
+  date et heure). Le dernier publié passe devant.
   Tant qu'il y en a moins de 3, des cartes « À venir » complètent la rangée.
 {% endcomment %}
-{% assign recents = site.pages | where: "type_page", "atelier" | sort: "ajoute" | reverse %}
+{% assign recents = site.pages | where: "type_page", "atelier" | sort: "publie", "last" | reverse %}
         <ul class="grille-ateliers">
 {% for atelier in recents limit: 3 %}
           <li>
