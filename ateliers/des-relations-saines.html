@@ -1,0 +1,121 @@
+---
+# Fiche de l'atelier : remplit l'accueil et la page de thème
+type_page: atelier
+titre: "Des relations saines"
+theme: communication-relations
+sous_theme: relations-amoureuses
+age: "12 à 14"
+duree: "45 à 60 min"
+apercu: "des-relations-saines-apercu.webp?v=1"
+apercu_vertical: true
+ajoute: 2026-12-23
+type_ressource: atelier
+filtres_materiel: []
+texte: "Une courte vidéo et deux mises en situation pour aider les jeunes à distinguer une relation saine d’une malsaine, en amitié comme en amour."
+competence: "Établir des relations saines et égalitaires."
+niveau: "secondaire 1 et 2"
+groupe: "Toutes les tailles"
+materiel: "Fiche du jeune (p.&nbsp;3 et 4), crayons ou stylos, tableau, 8&nbsp;feuilles et ruban adhésif, écran et haut-parleur."
+pdf: "Des-relations-saines_12-14-ans_Interventheque.pdf"
+auteur: "AMAZE, traduit et adapté par l’équipe d’Interventhèque"
+licence: "CC BY-SA 4.0"
+# Mots-clés de la recherche : jamais affichés, mais visibles dans le code (rien de privé)
+mots_cles: "relation toxique, relation malsaine, respect, confiance, égalité, contrôle, couple, chum, blonde, amitié, violence amoureuse, soutenir une amie, AMAZE, Tel-jeunes"
+---
+<!doctype html>
+<html lang="fr-CA">
+<head>
+  <meta charset="utf-8">
+  <base href="../">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Interventhèque&nbsp;: Des relations saines</title>
+  <meta name="description" content="Une courte vidéo et deux mises en situation pour aider les jeunes à distinguer une relation saine d’une malsaine, en amitié comme en amour. 12 à 14 ans, 45 à 60 min.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#134530">
+
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="assets/favicon-16.png" sizes="16x16" type="image/png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+
+  <link rel="stylesheet" href="styles.css?v=65">
+  <link rel="stylesheet" href="bientot.css?v=3">
+  <link rel="stylesheet" href="theme.css?v=11">
+  <link rel="stylesheet" href="atelier.css?v=10">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <a class="lien-evitement" href="ateliers/des-relations-saines.html#contenu">Aller au contenu</a>
+
+{% include entete.html %}
+
+  <main id="contenu">
+    <section class="theme-haut atelier-haut" aria-labelledby="titre-atelier">
+      <div class="conteneur">
+        <nav class="fil" aria-label="Fil d’Ariane">
+          <ol>
+            <li><a href="./">Accueil</a></li>
+            <li><a href="communication-relations.html">Communication et relations</a></li>
+            <li><a href="communication-relations.html#relations-amoureuses">Les relations amoureuses</a></li>
+          </ol>
+        </nav>
+        <div class="atelier-haut__grille">
+          <div class="atelier-haut__texte">
+{% include titre-atelier.html %}
+            <p class="theme-haut__texte">{{ page.texte }}</p>
+            <p class="atelier-haut__actions"><a class="bouton bouton--principal bouton--grand" href="ateliers/{{ page.pdf }}" target="_blank" rel="noopener">Ouvrir le PDF</a>{% include bouton-courriel.html atelier=page %}</p>
+          </div>
+          <a class="atelier-haut__apercu atelier-haut__apercu--vertical" href="ateliers/{{ page.pdf }}" target="_blank" rel="noopener">
+          <img src="images/ateliers/{{ page.apercu }}" width="1190" height="1540" alt="Aperçu de la première page de la fiche Des relations saines." loading="eager">
+        </a>
+        </div>
+        <div class="atelier-haut__bas">
+          <p class="atelier__signature"><img class="atelier__avatar" src="images/avatars/equipe.webp" width="40" height="40" alt=""><span class="atelier__signature-texte"><span class="atelier__auteur">Atelier d’AMAZE, traduit et adapté par l’équipe d’Interventhèque</span><span class="atelier__revision">Publié le 23&nbsp;décembre&nbsp;2026</span></span></p>
+          {% include infos-atelier.html age=page.age niveau=page.niveau groupe=page.groupe duree=page.duree %}
+        </div>
+      </div>
+    </section>
+
+    <div class="conteneur animer">
+      <section aria-labelledby="titre-bref">
+        <h2 id="titre-bref">L’atelier en bref</h2>
+        <dl class="animer__liste">
+          <div><dt>Compétence</dt><dd>{{ page.competence }}</dd></div>
+          <div><dt>Objectifs</dt><dd><ul><li>Expliquer ce qui compte le plus dans une relation.</li><li>Distinguer une relation saine d’une malsaine.</li><li>Comparer la place de chaque personne dans les décisions.</li></ul></dd></div>
+          <div><dt>Évaluation</dt><dd>Fiche du jeune, avec réponses écrites.</dd></div>
+          <div><dt>Matériel requis</dt><dd>{{ page.materiel }}</dd></div>
+          <div><dt>Ressources d’aide</dt><dd><ul><li>Pour les jeunes&nbsp;: Tel-jeunes, <a href="tel:+18002632266">1&nbsp;800&nbsp;263-2266</a></li><li>Pour l’intervention&nbsp;: SOS violence conjugale, <a href="tel:+18003639010">1&nbsp;800&nbsp;363-9010</a></li><li>Pour un signalement&nbsp;: la <a href="https://www.quebec.ca/famille-et-soutien-aux-personnes/enfance/protection-de-la-jeunesse/faire-un-signalement-au-dpj/coordonnees-du-dpj" target="_blank" rel="noopener">DPJ de votre région</a></li></ul></dd></div>
+          <div><dt>Crédits et licence</dt><dd>Traduit et adapté de <a class="lien lien--souligne" href="https://amaze.org/wp-content/uploads/2025/10/Healthy-vs-Unhealthy-Relationships-AMAZE-Scripted-Lesson-Plan-AMZ-028.pdf" target="_blank" rel="noopener"><span lang="en">Healthy vs. Unhealthy Relationships</span></a> (© 2023 Amaze (I) LLC), sous <a class="lien lien--souligne" href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr" target="_blank" rel="noopener">CC&nbsp;BY-SA&nbsp;4.0</a>. Notre version garde la même licence, qui ne couvre ni le logo, ni l’illustration, ni la vidéo de Tel-jeunes. Les changements sont décrits à la page&nbsp;2 du PDF. L’auteur n’a pas participé à cette publication.</dd></div>
+        </dl>
+      </section>
+      <section aria-labelledby="titre-deroulement">
+        <h2 id="titre-deroulement">Déroulement</h2>
+        <ol class="animer__etapes">
+          <li>Le groupe nomme des sortes de relations (amitié, famille, amour), puis ce qui rend une relation saine ou malsaine. L’intervenant·e note les idées au tableau.</li>
+          <li>Après la vidéo <a class="lien lien--souligne" href="https://youtu.be/WOGxhrChOSk" target="_blank" rel="noopener">Comment savoir si je suis dans une relation toxique&nbsp;?</a> (Tel-jeunes, 1&nbsp;min&nbsp;50&nbsp;s), chaque jeune choisit trois qualités importantes et répond aux questions 1&nbsp;et&nbsp;2.</li>
+          <li>Les huit qualités, écrites sur des feuilles, sont affichées. Chaque jeune se place près de la plus importante à ses yeux, puis le groupe trouve des gestes qui la montrent (page&nbsp;2 du PDF).</li>
+          <li>En équipes de trois ou quatre, les jeunes lisent les deux situations et répondent aux questions 3&nbsp;à&nbsp;5, puis en discutent en groupe.</li>
+          <li>L’intervenant·e rappelle qu’on peut quitter une relation malsaine et à qui en parler.</li>
+        </ol>
+      </section>
+    </div>
+
+{% include autres-ateliers.html %}
+
+    <section class="conteneur" aria-labelledby="titre-partage">
+      <div class="bandeau">
+        <a class="bandeau__lien-illu" href="https://forms.gle/kcJ83u1S3pxpbQCv7" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img class="bandeau__illu" src="images/partage-idees.svg?v=1" width="900" height="857" alt=""></a>
+        <div class="bandeau__texte">
+          <h2 id="titre-partage">Vous avez un atelier qui fonctionne&nbsp;?</h2>
+          <p>Interventhèque mise sur l’entraide entre collègues. Partagez vos fiches ou vos idées, nous les rendrons accessibles gratuitement à toute la communauté.</p>
+        </div>
+        <a class="bouton bouton--clair" href="https://forms.gle/kcJ83u1S3pxpbQCv7" target="_blank" rel="noopener">Partager un atelier</a>
+      </div>
+    </section>
+  </main>
+
+{% include pied-plan.html %}
+
+  <script src="menu.js?v=17"></script>
+</body>
+</html>
