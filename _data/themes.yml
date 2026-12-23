@@ -1,5 +1,6 @@
 # Thèmes et sous-thèmes proposés sur la page Ateliers et dans la recherche.
 # id : nom du fichier de la page du thème, ou ancre du sous-thème dans cette page.
+# nom_court : nom affiché dans la bulle des cartes, s’il diffère de nom.
 # autres : fin du titre « Autres ateliers … » au bas des pages d’atelier.
 # mots : mots-clés de la recherche, jamais affichés (mais visibles dans le code : rien de privé).
 - id: emotions
@@ -36,6 +37,7 @@
 - id: communication-relations
   autres: "sur la communication et les relations"
   nom: "Communication et relations"
+  nom_court: "Communication"
   sous_themes:
     - { id: cercles-sociaux, nom: "Les cercles sociaux", autres: "sur les cercles sociaux", mots: "amis, amitié, famille, proches, inconnus, entourage, réseau" }
     - { id: respect, nom: "Le respect", autres: "sur le respect", mots: "politesse, égards, différences, tolérance, civisme, écoute" }

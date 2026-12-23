@@ -654,6 +654,9 @@ a { color: var(--vert); }
 .carte__lien:focus-visible { outline: none; }
 .carte__lien:focus-visible::after { outline: 3px solid var(--accent); outline-offset: 2px; }
 .carte--atelier .carte__visuel .etiquette--lien { z-index: 2; }
+/* Une ou deux bulles de thème ; le contour fin les détache de la fiche blanche */
+.carte__themes { display: flex; flex-wrap: wrap; gap: 6px; }
+.carte__themes .etiquette { box-shadow: 0 0 0 1px rgba(23, 33, 28, .16); }
 .carte--atelier:hover { border-color: rgba(27, 91, 62, .45); box-shadow: 0 6px 20px rgba(23, 33, 28, .10); }
 .carte--atelier:hover .carte__lien { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 4px; }
 .carte--atelier:has(.etiquette--lien:hover) .carte__lien { text-decoration: none; }
