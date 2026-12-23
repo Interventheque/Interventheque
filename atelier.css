@@ -86,3 +86,6 @@
   .animer__liste dd, .animer__etapes li { font-size: 16px; }
   .autres { padding-bottom: 48px; }
 }
+
+/* un numéro de téléphone reste sur une seule ligne */
+.animer__liste a[href^="tel:"] { white-space: nowrap; }
