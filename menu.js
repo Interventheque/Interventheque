@@ -174,3 +174,25 @@ document.querySelectorAll('.bouton-depli').forEach(function (bouton) {
   maj();
   if (mobile.addEventListener) mobile.addEventListener('change', maj); else mobile.addListener(maj);
 })();
+
+// « Vous avez animé cet atelier ? » : la phrase ouvre une petite bulle avec le lien courriel.
+// La bulle se ferme avec le X, Échap, un deuxième clic sur la phrase ou un clic ailleurs.
+document.querySelectorAll('.avis').forEach(function (bloc) {
+  var bouton = bloc.querySelector('.avis__bouton');
+  var bulle = bloc.querySelector('.avis__bulle');
+  function basculer(ouvrir) {
+    bouton.setAttribute('aria-expanded', ouvrir ? 'true' : 'false');
+    bulle.classList.toggle('avis__bulle--ouverte', ouvrir);
+    if (ouvrir) bulle.scrollIntoView({ block: 'nearest' });
+  }
+  function estOuverte() { return bouton.getAttribute('aria-expanded') === 'true'; }
+  bouton.addEventListener('click', function () { basculer(!estOuverte()); });
+  bloc.querySelector('.avis__fermer').addEventListener('click', function () { basculer(false); bouton.focus(); });
+  bloc.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && estOuverte()) { basculer(false); bouton.focus(); }
+  });
+  bloc.addEventListener('focusout', function (e) {
+    if (e.relatedTarget && !bloc.contains(e.relatedTarget)) basculer(false);
+  });
+  document.addEventListener('click', function (e) { if (!bloc.contains(e.target)) basculer(false); });
+});

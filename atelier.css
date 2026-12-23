@@ -90,3 +90,21 @@
 
 /* un numéro de téléphone reste sur une seule ligne */
 .animer__liste a[href^="tel:"] { white-space: nowrap; }
+
+/* « Vous avez animé cet atelier ? » : ligne discrète sous le déroulement, et sa bulle (menu.js) */
+.avis { position: relative; margin-top: 32px; padding-top: 18px; border-top: 1px solid var(--doux); font-size: 15px; line-height: 1.6; color: var(--texte-2); }
+.avis__bouton { padding: 4px 0; border: 0; background: none; color: var(--vert); font: inherit; font-weight: 600; text-align: left; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.avis__bouton:hover { color: var(--vert-fonce); }
+.avis__bulle { position: relative; width: fit-content; max-width: 100%; margin-top: 12px; padding: 16px 20px 12px; background: var(--carte); border: 1px solid #C9D3C4; border-radius: 14px; }
+.avis__merci { padding-right: 34px; margin-bottom: 6px; font-family: var(--titres); font-size: 19px; line-height: 1.3; color: var(--vert-fonce); }
+.avis__lien { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; color: var(--vert); font-size: 16px; font-weight: 600; line-height: 1.35; text-underline-offset: 3px; }
+.avis__lien:hover { color: var(--vert-fonce); }
+.avis__lien .ico { flex: none; }
+.avis__fermer { position: absolute; top: 6px; right: 6px; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 10px; background: none; color: var(--texte-2); cursor: pointer; }
+.avis__fermer:hover { background: var(--haut); }
+.avis :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+html:not(.js) .avis__fermer { display: none; }
+.js .avis__bulle { display: none; position: absolute; z-index: 5; top: 100%; left: 0; margin-top: 10px; box-shadow: 0 10px 30px rgba(19, 69, 48, .16); scroll-margin-block: 110px 20px; }
+.js .avis__bulle--ouverte { display: block; }
+/* Pointe de la bulle, vers la phrase */
+.avis__bulle::before { content: ""; position: absolute; top: -7px; left: 28px; width: 12px; height: 12px; background: inherit; border: solid #C9D3C4; border-width: 1px 0 0 1px; transform: rotate(45deg); }

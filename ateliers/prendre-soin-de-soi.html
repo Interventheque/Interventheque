@@ -127,7 +127,7 @@ versions:
   <link rel="stylesheet" href="styles.css?v=67">
   <link rel="stylesheet" href="bientot.css?v=3">
   <link rel="stylesheet" href="theme.css?v=16">
-  <link rel="stylesheet" href="atelier.css?v=11">
+  <link rel="stylesheet" href="atelier.css?v=12">
   <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
@@ -191,6 +191,7 @@ versions:
           <li>{{ e }}</li>
 {% endfor %}
         </ol>
+        {% include avis-atelier.html id=v.id age=v.age %}
       </section>
     </div>
 {% endfor %}
@@ -211,7 +212,7 @@ versions:
 
 {% include pied-plan.html %}
 
-  <script src="menu.js?v=18"></script>
+  <script src="menu.js?v=19"></script>
   <script src="atelier.js?v=1"></script>
 </body>
 </html>

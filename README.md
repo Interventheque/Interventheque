@@ -60,6 +60,8 @@ Le bouton « Me l'envoyer par courriel » (`_includes/bouton-courriel.html`) se 
 L'accueil (« Ajoutés récemment »), la page du thème et la page « Ateliers et outils » se mettent à jour seuls à la publication.
 La section « Autres ateliers » au bas des pages d’atelier aussi (`{% include autres-ateliers.html %}`, à garder dans toute nouvelle page) : même sous-thème, sinon même thème. Le titre vient du champ `autres` de `_data/themes.yml`.
 
+La ligne « Vous avez animé cet atelier ? » (`{% include avis-atelier.html %}`, juste après la liste du déroulement) est à garder dans toute nouvelle page, peu importe la provenance de l'atelier. Le titre se remplit seul dans le courriel ; avec `versions`, ajouter `id=v.id age=v.age`.
+
 Ordre des listes : le dernier publié passe devant, selon `publie`, même si plusieurs ateliers sont publiés le même jour. Une fiche sans `publie` passe avant toutes les autres : toujours le remplir.
 
 Dans les menus Âge et Thème de la page « Ateliers et outils », un choix sans atelier reste gris.
