@@ -39,6 +39,7 @@
 .methode ol { padding-left: 24px; margin: 10px 0; display: flex; flex-direction: column; gap: 8px; }
 .methode ol:not(.references) { list-style: decimal; }
 .methode ul { gap: 10px; }
+.methode sup { white-space: nowrap; }
 .methode ul + p, .methode ol + p, .methode .page-legale__tableau + p, .methode .page-legale__encadre + p { margin-top: 14px; }
 .methode .references { list-style: decimal; padding-left: 26px; }
 .methode .references[hidden] { display: none; }
@@ -70,3 +71,30 @@
 .page-legale tr[id] { scroll-margin-top: 140px; }
 .page-legale .page-legale__note { margin-top: 32px; font-size: 15px; color: var(--texte-2); }
 .page-legale td a[href^="tel:"] { white-space: nowrap; }
+
+/* Notre méthode : la fiche du jeune selon l’âge, dans le même rectangle que sur les pages d’atelier (methode.js) */
+.exemple { margin: 18px 0 8px; padding: 14px 20px 14px; border-radius: 12px; background: #A9CDB6; color: var(--vert-fonce); }
+.exemple__ages { display: flex; justify-content: center; gap: 4px; }
+.exemple button { border: 0; border-radius: 10px; min-height: 40px; padding: 0 14px; background: none; color: var(--vert-fonce); font: 600 15px/1 var(--texte); white-space: nowrap; cursor: pointer; }
+.exemple button:hover { background: rgba(19, 69, 48, .1); }
+.exemple__ages button[aria-pressed="true"] { background: var(--vert-fonce); color: var(--creme, #F6F3EC); }
+.exemple button:focus-visible { outline: 3px solid var(--vert-fonce); outline-offset: 2px; }
+.exemple__ages button:not([aria-pressed="true"]) .exemple__ans { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+/* Toutes les versions occupent la même case : la hauteur ne change pas d’un âge à l’autre */
+.exemple__vues { display: grid; margin: 14px 0 8px; }
+.exemple__vue { grid-area: 1 / 1; display: grid; grid-template-columns: minmax(0, 400px) minmax(0, 1fr); gap: 28px; align-items: center; opacity: 0; visibility: hidden; transition: opacity .5s, visibility .5s; }
+.exemple__vue.est-visible { opacity: 1; visibility: visible; }
+.exemple__vue img { display: block; width: 100%; height: auto; border-radius: 6px; }
+.exemple__texte .exemple__age { font-family: var(--titres); font-size: 24px; line-height: 1.2; }
+.exemple__texte a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.exemple__pause { display: block; margin: 0 auto; }
+.exemple__pause[hidden] { display: none; }
+@media (max-width: 600px) {
+  .exemple { padding-inline: 12px; }
+  .exemple__ages { justify-content: space-between; gap: 0; }
+  .exemple__ages button { padding: 0 clamp(5px, 2.3vw, 10px); font-size: 14px; }
+  .exemple__vue { grid-template-columns: 1fr; gap: 16px; align-items: start; align-content: start; }
+  .exemple__vue img { width: 88%; margin-inline: auto; }
+  .exemple__texte { padding-inline: 8px; }
+}
+@media (prefers-reduced-motion: reduce) { .exemple__vue { transition: none; } }
