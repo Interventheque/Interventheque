@@ -17,7 +17,7 @@
 
   <link rel="stylesheet" href="styles.css?v=66">
   <link rel="stylesheet" href="bientot.css?v=3">
-  <link rel="stylesheet" href="theme.css?v=15">
+  <link rel="stylesheet" href="theme.css?v=16">
   <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
@@ -150,7 +150,10 @@
           <h2 class="sous-theme__titre" id="titre-consentement"><span class="sous-theme__long">Le consentement et les limites</span></h2>
           <div class="sous-theme__corps" id="corps-consentement">
             <p class="sous-theme__texte">En matière de sexualité, le consentement, c’est l’accord volontaire d’une personne, qu’elle peut retirer en tout temps<sup>10</sup>. Ce principe s’apprend dès l’enfance, au quotidien&nbsp;: demander avant de toucher ou d’emprunter, écouter la réponse, respecter un non et accepter qu’une personne change d’idée.</p>
-            <button class="bouton-depli bouton-depli--texte" type="button" aria-expanded="false" aria-controls="suite-consentement" data-ouvrir="En savoir plus" data-fermer="Réduire">En savoir plus</button>
+            <div class="notion__liens">
+              <button class="bouton-depli bouton-depli--texte" type="button" aria-expanded="false" aria-controls="suite-consentement" data-ouvrir="En savoir plus" data-fermer="Réduire">En savoir plus</button>
+              {% include voir-aussi.html theme="communication-relations" sous_theme="relations-amoureuses" %}
+            </div>
             <div class="notion__contenu" id="suite-consentement">
             <h3>Pourquoi c’est pertinent pour les jeunes</h3>
             <p>Au Québec, le consentement fait partie des contenus en éducation à la sexualité du secondaire<sup>11</sup>. Les enfants qui avaient suivi un programme de prévention des abus sexuels à l’école avaient de meilleurs comportements de protection et de meilleures connaissances, encore présentes six mois plus tard<sup>12</sup>. Ces programmes ne changeaient pas l’anxiété ni la peur des enfants, mais la preuve est de qualité modérée<sup>12</sup>.</p>
@@ -179,7 +182,10 @@
           <h2 class="sous-theme__titre" id="titre-relations-amoureuses"><span class="sous-theme__long">L’amitié et l’amour</span></h2>
           <div class="sous-theme__corps" id="corps-relations-amoureuses">
             <p class="sous-theme__texte">Une relation saine est une relation où les deux personnes se respectent, se sentent libres d’être elles-mêmes, communiquent facilement et se font confiance<sup>15</sup>.</p>
-            <button class="bouton-depli bouton-depli--texte" type="button" aria-expanded="false" aria-controls="suite-relations-amoureuses" data-ouvrir="En savoir plus" data-fermer="Réduire">En savoir plus</button>
+            <div class="notion__liens">
+              <button class="bouton-depli bouton-depli--texte" type="button" aria-expanded="false" aria-controls="suite-relations-amoureuses" data-ouvrir="En savoir plus" data-fermer="Réduire">En savoir plus</button>
+              {% include voir-aussi.html theme="communication-relations" sous_theme="consentement" %}
+            </div>
             <div class="notion__contenu" id="suite-relations-amoureuses">
             <h3>Pourquoi c’est pertinent pour les jeunes</h3>
             <p>À l’adolescence, les relations amoureuses comblent des besoins de sécurité, d’épanouissement et de reconnaissance<sup>11</sup>. Quatre ans après le programme scolaire Safe Dates, les jeunes qui l’avaient suivi rapportaient moins de violence physique et sexuelle dans leurs fréquentations, qu’elle soit subie ou commise<sup>16</sup>. Chez 1 584 adolescent·es canadiens de 14 à 18 ans, les jeunes jugeaient leurs capacités relationnelles plus positivement en vieillissant<sup>17</sup>. Les programmes plus longs, qui reviennent sur les mêmes idées dans différents milieux, semblent donner de meilleurs résultats qu’une seule séance, mais il manque encore d’études rigoureuses<sup>18</sup>.</p>

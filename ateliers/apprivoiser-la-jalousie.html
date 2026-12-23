@@ -4,6 +4,8 @@ type_page: atelier
 titre: "Apprivoiser la jalousie"
 theme: emotions
 sous_theme: strategies
+theme_2: communication-relations
+sous_theme_2: relations-amoureuses
 # Sur les cartes : du plus jeune au plus vieux, de la plus courte durée à la plus longue
 age: "10 à 17"
 duree: "30 à 60 min"
@@ -100,7 +102,7 @@ versions:
 
   <link rel="stylesheet" href="styles.css?v=66">
   <link rel="stylesheet" href="bientot.css?v=3">
-  <link rel="stylesheet" href="theme.css?v=15">
+  <link rel="stylesheet" href="theme.css?v=16">
   <link rel="stylesheet" href="atelier.css?v=11">
   <script>document.documentElement.classList.add('js');</script>
 </head>
@@ -156,6 +158,7 @@ versions:
           <div><dt>Objectifs</dt><dd><ul>{% for o in v.objectifs %}<li>{{ o }}</li>{% endfor %}</ul></dd></div>
           <div><dt>Évaluation</dt><dd>{{ v.evaluation }}</dd></div>
           <div><dt>Matériel requis</dt><dd>{{ v.materiel }}</dd></div>
+          {% include touche-aussi.html %}
 {% if v.aide %}
           <div><dt>Ressources d’aide</dt><dd>Consultez <a class="lien lien--souligne" href="ressources-aide.html#relations">nos ressources sur la violence amoureuse</a>.</dd></div>
 {% endif %}

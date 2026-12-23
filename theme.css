@@ -37,6 +37,11 @@
 .sous-theme__bouton { display: none; }
 .bouton-depli--texte { border: 0; padding: 10px 0; margin-top: 4px; text-decoration: underline; text-underline-offset: 3px; }
 .bouton-depli--texte:hover, .bouton-depli--texte[aria-expanded="true"], .bouton-depli--texte[aria-expanded="true"]:hover { background: none; color: var(--vert-fonce); }
+/* « En savoir plus » et « Voir aussi » côte à côte, l’un sous l’autre si la place manque */
+.notion__liens { display: flex; flex-wrap: wrap; align-items: center; column-gap: clamp(14px, 3vw, 28px); margin-top: 4px; }
+.notion__liens .bouton-depli--texte { margin-top: 0; }
+.voir-aussi { padding: 10px 0; font-size: 15px; font-weight: 600; color: var(--vert); text-underline-offset: 3px; }
+.voir-aussi:hover { color: var(--vert-fonce); }
 .carte--venir { background: transparent; border: 1px dashed rgba(23, 33, 28, .24); position: relative; }
 .carte--venir .carte__titre { color: var(--texte-2); }
 /* Même hauteur que la carte d’un vrai atelier : deux blocs invisibles reprennent l’aperçu 16:9,

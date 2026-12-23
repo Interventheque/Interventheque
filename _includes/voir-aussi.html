@@ -1,0 +1,5 @@
+{% comment %}
+  « Voir aussi » : lien vers une autre notion de la même page, à côté de « En savoir plus ».
+  theme et sous_theme : la notion visée. Son nom vient de _data/themes.yml.
+{% endcomment %}
+{% assign theme_vise = site.data.themes | where: "id", include.theme | first %}{% assign notion_visee = theme_vise.sous_themes | where: "id", include.sous_theme | first %}<a class="voir-aussi" href="#{{ include.sous_theme }}">Voir aussi&nbsp;: {{ notion_visee.nom }}</a>

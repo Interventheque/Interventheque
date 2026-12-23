@@ -30,6 +30,7 @@ Pour changer le menu ou le pied de page, il suffit de modifier le fichier dans `
    - `type_page: atelier`, `titre`, `theme` (`emotions`, `connaissance-de-soi`, `sante` ou `communication-relations`)
    - `titre` : viser 60 caractères au plus. Sa taille diminue seule pour qu'il tienne sur 3 lignes (`_includes/titre-atelier.html`), mais au-delà il devient petit et peut prendre 4 lignes sur un petit téléphone
    - `sous_theme` : l'ancre du sous-thème dans la page du thème (ex. `nommer`)
+   - `theme_2` et `sous_theme_2` : une deuxième notion, seulement si les jeunes la travaillent vraiment dans une étape ou un objectif (une au plus). L'atelier apparaît alors aussi dans cette notion, dans le filtre Thème et dans la recherche ; sa carte garde l'étiquette du thème principal. Ajouter aussi `{% include touche-aussi.html %}` après « Matériel requis »
    - `age` (sans « ans »), `duree`, `apercu` (nom du fichier), `publie` (date et heure UTC de la mise en ligne, entre guillemets : `"AAAA-MM-JJ HH:MM"`, donné par `date -u "+%Y-%m-%d %H:%M"`)
    - `apercu_vertical: true` si l'aperçu est en hauteur
    - `mots_cles` : de 8 à 12 mots séparés par des virgules (synonymes, mots du terrain, situations). Ils servent à la recherche et ne s'affichent pas, mais restent visibles dans le code : rien de privé. Inutile d'y remettre le titre ou le thème, ni les pluriels

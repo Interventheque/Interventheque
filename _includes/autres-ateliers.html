@@ -1,11 +1,13 @@
 {% comment %}
   « Autres ateliers » au bas d'une page d'atelier : ceux de la même notion, du plus récent au plus ancien,
-  sans l'atelier affiché. Si la notion n'en a aucun autre, ceux du même thème. S'il n'y a rien, pas de section.
+  sans l'atelier affiché. Ceux dont c'est la deuxième notion comptent aussi. Si la notion n'en a aucun autre, ceux du même thème. S'il n'y a rien, pas de section.
 {% endcomment %}
 {% assign theme = site.data.themes | where: "id", page.theme | first %}
 {% assign notion = theme.sous_themes | where: "id", page.sous_theme | first %}
-{% assign du_theme = site.pages | where: "type_page", "atelier" | where: "theme", page.theme | where_exp: "a", "a.url != page.url" | sort: "publie", "last" | reverse %}
-{% assign liste = du_theme | where: "sous_theme", page.sous_theme %}
+{% assign autres = site.pages | where: "type_page", "atelier" | where_exp: "a", "a.url != page.url" %}
+{% assign du_theme = autres | where: "theme", page.theme | sort: "publie", "last" | reverse %}
+{% assign aussi = autres | where: "theme_2", page.theme | where: "sous_theme_2", page.sous_theme %}
+{% assign liste = du_theme | where: "sous_theme", page.sous_theme | concat: aussi | sort: "publie", "last" | reverse %}
 {% assign titre = notion.autres %}
 {% assign lien = page.theme | append: ".html#" | append: page.sous_theme %}
 {% assign libelle = "Voir le sous-thème" %}

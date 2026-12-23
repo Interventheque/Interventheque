@@ -122,7 +122,7 @@
   }
   function versions(fiche, c) { return fiche.versions.filter(function (v) { return versionConvient(v, c); }); }
   function convient(fiche, c) {
-    return (!c.theme || fiche.theme === c.theme)
+    return (!c.theme || fiche.theme === c.theme || fiche.theme2 === c.theme)
       && (fiche.versions.length ? versions(fiche, c).length > 0 : versionConvient(fiche, c));
   }
   /* ---- Tri par durée : selon la version qui convient, s’il y en a plusieurs ---- */
