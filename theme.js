@@ -57,6 +57,16 @@
   window.addEventListener('hashchange', selonAdresse);
   selonAdresse();
 
+  // « Voir les N ateliers » : montre toute la liste, puis place le clavier sur la première carte ajoutée.
+  document.querySelectorAll('.voir-ateliers').forEach(function (bouton) {
+    bouton.addEventListener('click', function () {
+      var liste = document.getElementById(bouton.getAttribute('aria-controls'));
+      var cachee = Array.prototype.find.call(liste.children, function (li) { return !li.offsetParent; });
+      liste.classList.remove('grille-ateliers--abregee');
+      if (cachee) cachee.querySelector('.lien').focus({ preventScroll: true });
+    });
+  });
+
   // Flèche du haut de page (téléphone) : descend aux sous-thèmes, puis s’efface dès qu’on a défilé.
   var fleche = document.querySelector('.theme-haut__defiler');
   if (fleche) {

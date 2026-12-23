@@ -39,6 +39,7 @@ Pour changer le menu ou le pied de page, il suffit de modifier le fichier dans `
    - `lien_web` : au lieu de `pdf`, l'adresse de l'atelier quand c'est une page web sans PDF (copier `mangeons-ensemble.html`)
    - `auteur` : `l’équipe d’Interventhèque`, ou l'organisme pour une ressource externe. À omettre pour un atelier de la communauté : le courriel dit alors « Partagé par un·e membre de la communauté »
    - `publication` : pour une ressource externe, le mois et l'année de publication par l'organisme (ex. `août 2025`) ; affichés sous l'auteur et dans « Crédits et licence »
+   - `equipe: true` : atelier créé ou adapté par l’équipe d’Interventhèque ; au moins un reste toujours dans « Ajoutés récemment »
    - `licence` : seulement si ce n'est pas CC BY-NC-SA 4.0
    - `type_ressource` : `atelier`, ou `outil` pour un petit outil, comme un questionnaire. Pas encore affiché
 3. Atelier offert à plusieurs âges : copier plutôt `prendre-soin-de-soi.html` et remplir `versions` (une entrée par tranche d'âge). `age` et `duree` donnent alors l'étendue complète, et la carte affiche le nombre de versions.

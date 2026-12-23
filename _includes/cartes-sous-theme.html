@@ -1,9 +1,10 @@
 {% comment %}
   Ateliers d'un sous-thème, du plus récent au plus ancien.
+  Longue liste : 6 cartes sur ordinateur et 4 sur téléphone, puis un bouton montre les autres (theme.css, theme.js).
   places : nombre minimal de cartes, complété par des cartes « Atelier à venir ».
 {% endcomment %}
 {% assign liste = site.pages | where: "type_page", "atelier" | where: "theme", include.theme | where: "sous_theme", include.sous_theme | sort: "publie", "last" | reverse %}
-            <ul class="grille-ateliers grille-ateliers--deux">
+            <ul class="grille-ateliers grille-ateliers--deux{% if liste.size > 4 %} grille-ateliers--abregee{% endif %}" id="ateliers-{{ include.sous_theme }}">
 {% for atelier in liste %}
               <li>
 {% include carte-atelier.html atelier=atelier niveau="h4" %}
@@ -18,3 +19,5 @@
               </li>
 {% endfor %}{% endif %}
             </ul>
+{% if liste.size > 4 %}            <button class="bouton bouton--contour voir-ateliers{% if liste.size <= 6 %} voir-ateliers--telephone{% endif %}" type="button" aria-controls="ateliers-{{ include.sous_theme }}">Voir les {{ liste.size }} ateliers sur ce sous-thème</button>
+{% endif %}

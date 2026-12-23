@@ -1,11 +1,17 @@
 {% comment %}
   « Ajoutés récemment » : les 3 ateliers les plus récents (champ « publie » de leur fiche,
   date et heure). Le dernier publié passe devant.
+  Au moins un des 3 vient de l’équipe d’Interventhèque (« equipe: true » dans la fiche) : si les 3 derniers
+  sont tous externes, le plus récent de l’équipe prend la troisième place.
   Tant qu'il y en a moins de 3, des cartes « À venir » complètent la rangée.
 {% endcomment %}
 {% assign recents = site.pages | where: "type_page", "atelier" | sort: "publie", "last" | reverse %}
+{% assign montres = recents | slice: 0, 3 %}
+{% assign equipe_montres = montres | where: "equipe", true %}
+{% assign equipe_tous = recents | where: "equipe", true %}
+{% if recents.size > 3 and equipe_montres.size == 0 and equipe_tous.size > 0 %}{% assign montres = recents | slice: 0, 2 | push: equipe_tous.first %}{% endif %}
         <ul class="grille-ateliers">
-{% for atelier in recents limit: 3 %}
+{% for atelier in montres %}
           <li>
 {% include carte-atelier.html atelier=atelier niveau="h3" etiquette=true %}
           </li>
