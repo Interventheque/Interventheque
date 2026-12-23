@@ -1,0 +1,121 @@
+---
+# Fiche de l'atelier : remplit l'accueil et la page de thème
+type_page: atelier
+titre: "Planification des repas loin de chez soi"
+theme: sante
+sous_theme: alimentation
+age: "13 à 14"
+duree: "Plusieurs séances"
+apercu: "planification-des-repas-loin-de-chez-soi-apercu.webp?v=1"
+apercu_vertical: true
+publie: "2026-12-23 06:44"
+type_ressource: atelier
+texte: "Les jeunes inventent le personnage de Jesse et planifient ses dîners et ses collations pour une semaine d’école, selon ses activités et ses goûts."
+competence: "Planifier des repas et des collations selon une situation donnée."
+niveau: "secondaire 2"
+groupe: "Groupe-classe, puis seul"
+materiel: "Présentation Planification des repas loin de chez soi, dossier de l’élève (un par jeune), tableau interactif ou projecteur, accès à Internet pour les recherches."
+pdf: "Planification-des-repas-loin-de-chez-soi_13-14-ans_Alberta-Health-Services.pdf"
+auteur: "Alberta Health Services, Nutrition Services"
+publication: "septembre 2025"
+licence: "CC BY-NC-SA 4.0"
+# Mots-clés de la recherche : jamais affichés, mais visibles dans le code (rien de privé)
+mots_cles: "menu, lunch, boîte à lunch, dîner, collation, planifier, épicerie, budget, horaire, autonomie, organisation, allergies, école"
+---
+<!doctype html>
+<html lang="fr-CA">
+<head>
+  <meta charset="utf-8">
+  <base href="../">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Interventhèque&nbsp;: Planification des repas loin de chez soi</title>
+  <meta name="description" content="Les jeunes inventent le personnage de Jesse et planifient ses dîners et ses collations pour une semaine d’école, selon ses activités et ses goûts. 13 à 14 ans, Plusieurs séances.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#134530">
+
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="assets/favicon-16.png" sizes="16x16" type="image/png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+
+  <link rel="stylesheet" href="styles.css?v=65">
+  <link rel="stylesheet" href="bientot.css?v=3">
+  <link rel="stylesheet" href="theme.css?v=11">
+  <link rel="stylesheet" href="atelier.css?v=11">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <a class="lien-evitement" href="ateliers/planification-des-repas-loin-de-chez-soi.html#contenu">Aller au contenu</a>
+
+{% include entete.html %}
+
+  <main id="contenu">
+    <section class="theme-haut atelier-haut" aria-labelledby="titre-atelier">
+      <div class="conteneur">
+        <nav class="fil" aria-label="Fil d’Ariane">
+          <ol>
+            <li><a href="./">Accueil</a></li>
+            <li><a href="sante.html">Santé</a></li>
+            <li><a href="sante.html#alimentation">L’alimentation et les repas partagés</a></li>
+          </ol>
+        </nav>
+        <div class="atelier-haut__grille">
+          <div class="atelier-haut__texte">
+{% include titre-atelier.html %}
+            <p class="theme-haut__texte">{{ page.texte }}</p>
+            <p class="atelier-haut__actions"><a class="bouton bouton--principal bouton--grand" href="ateliers/{{ page.pdf }}" target="_blank" rel="noopener">Ouvrir le PDF</a>{% include bouton-courriel.html atelier=page %}</p>
+          </div>
+          <a class="atelier-haut__apercu atelier-haut__apercu--vertical" href="ateliers/{{ page.pdf }}" target="_blank" rel="noopener">
+          <img src="images/ateliers/{{ page.apercu }}" width="1000" height="1294" alt="Aperçu de la première page de l’atelier&nbsp;: Planification des repas loin de chez soi" loading="eager">
+        </a>
+        </div>
+        <div class="atelier-haut__bas">
+          <p class="atelier__signature"><span class="atelier__signature-texte"><span class="atelier__auteur">Par Alberta Health Services, Nutrition Services</span><span class="atelier__revision">{% include date-externe.html %}</span></span></p>
+          {% include infos-atelier.html age=page.age niveau=page.niveau groupe=page.groupe duree=page.duree %}
+        </div>
+      </div>
+    </section>
+
+    <div class="conteneur animer">
+      <section aria-labelledby="titre-bref">
+        <h2 id="titre-bref">L’atelier en bref</h2>
+        <dl class="animer__liste">
+          <div><dt>Compétence</dt><dd>{{ page.competence }}</dd></div>
+          <div><dt>Objectifs</dt><dd><ul><li>Nommer des avantages de planifier ses repas.</li><li>Nommer des éléments à considérer, comme le temps, les goûts et la conservation.</li><li>Créer un menu et une liste d’épicerie pour un personnage.</li></ul></dd></div>
+          <div><dt>Évaluation</dt><dd>Travail remis&nbsp;: description, menu et liste d’épicerie.</dd></div>
+          <div><dt>Matériel requis</dt><dd>{{ page.materiel | replace: "Présentation Planification des repas loin de chez soi", '<a class="lien lien--souligne" href="https://publicshare.albertahealthservices.ca/assets/info/nutrition/if-nfs-fr-grade-8-planning-for-meals-away-from-home-slides.pdf" target="_blank" rel="noopener">Présentation Planification des repas loin de chez soi</a>' | replace: "dossier de l’élève", '<a class="lien lien--souligne" href="https://publicshare.albertahealthservices.ca/assets/info/nutrition/if-nfs-fr-grade-8-eating-away-from-home-students.pdf" target="_blank" rel="noopener">dossier de l’élève</a>' }}</dd></div>
+          {% include credits-externe.html titre="Guide à l’intention du personnel enseignant, 8e année" lien="https://publicshare.albertahealthservices.ca/assets/info/nutrition/if-nfs-fr-grade-8-educator-guide.pdf" auteur="Alberta Health Services, Nutrition Services" licence="CC BY-NC-SA 4.0" lien_licence="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.fr" %}
+        </dl>
+      </section>
+      <section aria-labelledby="titre-deroulement">
+        <h2 id="titre-deroulement">Déroulement</h2>
+        <ol class="animer__etapes">
+          <li>Présenter les avantages de planifier un repas et en discuter (de 30 à 40 minutes)&nbsp;: l’énergie, la variété, le plaisir, l’environnement et le budget.</li>
+          <li>Discuter de ce qu’il faut considérer&nbsp;: les aliments disponibles, l’horaire, le micro-ondes, les goûts et la température des aliments.</li>
+          <li>Présenter Jesse, un personnage fictif. Ne pas demander aux jeunes de noter ce qu’ils mangent eux-mêmes&nbsp;: cela peut créer de la honte ou de l’inquiétude.</li>
+          <li>Chaque jeune décrit Jesse, ses activités et une considération alimentaire, par exemple une allergie ou une pratique culturelle, puis fait une recherche à ce sujet.</li>
+          <li>Planifier un dîner, une ou deux collations et une collation après l’école pour cinq jours, puis rédiger la liste d’épicerie.</li>
+          <li>Créer une affiche pour encourager les autres à planifier, si on le souhaite.</li>
+        </ol>
+      </section>
+    </div>
+
+{% include autres-ateliers.html %}
+
+    <section class="conteneur" aria-labelledby="titre-partage">
+      <div class="bandeau">
+        <a class="bandeau__lien-illu" href="https://forms.gle/kcJ83u1S3pxpbQCv7" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img class="bandeau__illu" src="images/partage-idees.svg?v=1" width="900" height="857" alt=""></a>
+        <div class="bandeau__texte">
+          <h2 id="titre-partage">Vous avez un atelier qui fonctionne&nbsp;?</h2>
+          <p>Interventhèque mise sur l’entraide entre collègues. Partagez vos fiches ou vos idées, nous les rendrons accessibles gratuitement à toute la communauté.</p>
+        </div>
+        <a class="bouton bouton--clair" href="https://forms.gle/kcJ83u1S3pxpbQCv7" target="_blank" rel="noopener">Partager un atelier</a>
+      </div>
+    </section>
+  </main>
+
+{% include pied-plan.html %}
+
+  <script src="menu.js?v=17"></script>
+</body>
+</html>
