@@ -1,0 +1,118 @@
+---
+# Fiche de l'atelier : remplit l'accueil et la page de thème
+type_page: atelier
+titre: "Limites et consentement"
+theme: communication-relations
+sous_theme: consentement
+age: "12 à 14"
+duree: "45 à 60 min"
+apercu: "limites-et-consentement-apercu.webp?v=1"
+apercu_vertical: true
+ajoute: 2026-12-22
+type_ressource: atelier
+texte: "Une discussion de groupe et deux mises en situation pour aider les jeunes à dire leurs limites et à respecter celles des autres."
+competence: "Exprimer ses limites et respecter celles des autres."
+niveau: "secondaire 1 et 2"
+groupe: "Toutes les tailles"
+materiel: "Fiche du jeune (p.&nbsp;3 et 4), crayons ou stylos, tableau."
+pdf: "Limites-et-consentement_12-14-ans_Interventheque.pdf"
+auteur: "AMAZE, traduit et adapté par l’équipe d’Interventhèque"
+licence: "CC BY-SA 4.0"
+# Mots-clés de la recherche : jamais affichés, mais visibles dans le code (rien de privé)
+mots_cles: "dire non, accord, refus, insister, couple, baiser, contact physique, langage du corps, respect, affirmation de soi, violence sexuelle, AMAZE"
+---
+<!doctype html>
+<html lang="fr-CA">
+<head>
+  <meta charset="utf-8">
+  <base href="../">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Interventhèque&nbsp;: Limites et consentement</title>
+  <meta name="description" content="Une discussion de groupe et deux mises en situation pour aider les jeunes à dire leurs limites et à respecter celles des autres. 12 à 14 ans, 45 à 60 min.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#134530">
+
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="assets/favicon-16.png" sizes="16x16" type="image/png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+
+  <link rel="stylesheet" href="styles.css?v=65">
+  <link rel="stylesheet" href="bientot.css?v=3">
+  <link rel="stylesheet" href="theme.css?v=11">
+  <link rel="stylesheet" href="atelier.css?v=10">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <a class="lien-evitement" href="ateliers/limites-et-consentement.html#contenu">Aller au contenu</a>
+
+{% include entete.html %}
+
+  <main id="contenu">
+    <section class="theme-haut atelier-haut" aria-labelledby="titre-atelier">
+      <div class="conteneur">
+        <nav class="fil" aria-label="Fil d’Ariane">
+          <ol>
+            <li><a href="./">Accueil</a></li>
+            <li><a href="communication-relations.html">Communication et relations</a></li>
+            <li><a href="communication-relations.html#consentement">Le consentement</a></li>
+          </ol>
+        </nav>
+        <div class="atelier-haut__grille">
+          <div class="atelier-haut__texte">
+{% include titre-atelier.html %}
+            <p class="theme-haut__texte">{{ page.texte }}</p>
+            <p class="atelier-haut__actions"><a class="bouton bouton--principal bouton--grand" href="ateliers/{{ page.pdf }}" target="_blank" rel="noopener">Ouvrir le PDF</a>{% include bouton-courriel.html atelier=page %}</p>
+          </div>
+          <a class="atelier-haut__apercu atelier-haut__apercu--vertical" href="ateliers/{{ page.pdf }}" target="_blank" rel="noopener">
+          <img src="images/ateliers/{{ page.apercu }}" width="1190" height="1540" alt="Aperçu de la première page de la fiche Limites et consentement." loading="eager">
+        </a>
+        </div>
+        <div class="atelier-haut__bas">
+          <p class="atelier__signature"><img class="atelier__avatar" src="images/avatars/equipe.webp" width="40" height="40" alt=""><span class="atelier__signature-texte"><span class="atelier__auteur">Atelier d’AMAZE, traduit et adapté par l’équipe d’Interventhèque</span><span class="atelier__revision">Publié le 22&nbsp;décembre&nbsp;2026</span></span></p>
+          {% include infos-atelier.html age=page.age niveau=page.niveau groupe=page.groupe duree=page.duree %}
+        </div>
+      </div>
+    </section>
+
+    <div class="conteneur animer">
+      <section aria-labelledby="titre-bref">
+        <h2 id="titre-bref">L’atelier en bref</h2>
+        <dl class="animer__liste">
+          <div><dt>Compétence</dt><dd>{{ page.competence }}</dd></div>
+          <div><dt>Objectifs</dt><dd><ul><li>Reconnaître les signes qu’une personne n’est pas d’accord.</li><li>Expliquer comment demander un accord et respecter la réponse.</li><li>Formuler clairement une limite personnelle.</li></ul></dd></div>
+          <div><dt>Évaluation</dt><dd>Fiche du jeune, avec réponses écrites.</dd></div>
+          <div><dt>Matériel requis</dt><dd>{{ page.materiel }}</dd></div>
+          <div><dt>Crédits et licence</dt><dd>Traduit et adapté de <a class="lien lien--souligne" href="https://amaze.org/wp-content/uploads/2026/02/LP_Personal_Boundaries_2C_Consent_and_Communication.pdf" target="_blank" rel="noopener"><span lang="en">Personal Boundaries, Consent and Communication</span></a> (© 2023 Amaze (I) LLC), sous <a class="lien lien--souligne" href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr" target="_blank" rel="noopener">CC&nbsp;BY-SA&nbsp;4.0</a>. Notre version garde la même licence, qui ne couvre ni le logo ni l’illustration. Les changements sont décrits à la page&nbsp;2 du PDF. L’auteur n’a pas participé à cette publication.</dd></div>
+        </dl>
+      </section>
+      <section aria-labelledby="titre-deroulement">
+        <h2 id="titre-deroulement">Déroulement</h2>
+        <ol class="animer__etapes">
+          <li>L’intervenant·e demande au groupe ce qu’est une limite personnelle, puis ce qu’est le consentement, et note au tableau les définitions de la fiche du jeune.</li>
+          <li>Le groupe discute de trois gestes de tous les jours (page&nbsp;2 du PDF)&nbsp;: comment demander, et comment accepter ou refuser.</li>
+          <li>En équipes de trois, les jeunes répondent aux questions 1&nbsp;à&nbsp;4, puis en discutent en groupe.</li>
+          <li>Chaque jeune répond à la question&nbsp;5, sans avoir à partager sa réponse. L’intervenant·e rappelle à qui parler en cas de contact non désiré.</li>
+        </ol>
+      </section>
+    </div>
+
+{% include autres-ateliers.html %}
+
+    <section class="conteneur" aria-labelledby="titre-partage">
+      <div class="bandeau">
+        <a class="bandeau__lien-illu" href="https://forms.gle/kcJ83u1S3pxpbQCv7" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img class="bandeau__illu" src="images/partage-idees.svg?v=1" width="900" height="857" alt=""></a>
+        <div class="bandeau__texte">
+          <h2 id="titre-partage">Vous avez un atelier qui fonctionne&nbsp;?</h2>
+          <p>Interventhèque mise sur l’entraide entre collègues. Partagez vos fiches ou vos idées, nous les rendrons accessibles gratuitement à toute la communauté.</p>
+        </div>
+        <a class="bouton bouton--clair" href="https://forms.gle/kcJ83u1S3pxpbQCv7" target="_blank" rel="noopener">Partager un atelier</a>
+      </div>
+    </section>
+  </main>
+
+{% include pied-plan.html %}
+
+  <script src="menu.js?v=17"></script>
+</body>
+</html>
