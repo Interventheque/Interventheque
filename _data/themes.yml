@@ -19,7 +19,8 @@
     - { id: gouts-interets, nom: "Les goûts et les intérêts", autres: "sur les goûts et les intérêts", mots: "passions, loisirs, préférences, motivation, activités" }
     - { id: forces-defis, nom: "Les forces et les défis", autres: "sur les forces et les défis", mots: "qualités, défauts, limites, talents, difficultés, compétences" }
     - { id: valeurs, nom: "Les valeurs", autres: "sur les valeurs", mots: "principes, importance, choix, priorités" }
-    - { id: identite, nom: "L’identité", autres: "sur l’identité", mots: "qui suis-je, appartenance, étiquettes, rôles, culture, diversité" }
+    - { id: identite-genre, nom: "L’identité de genre", autres: "sur l’identité de genre", mots: "genre, trans, non binaire, expression de genre, pronoms, prénom choisi, diversité, LGBTQ+" }
+    - { id: attirance-sexuelle, nom: "L’attirance sexuelle", autres: "sur l’attirance sexuelle", mots: "orientation sexuelle, gai, lesbienne, bisexuel, asexuel, homophobie, diversité sexuelle, LGBTQ+, alliance" }
     - { id: aspirations, nom: "Les aspirations", autres: "sur les aspirations", mots: "rêves, avenir, buts, objectifs, projets, métier, orientation" }
     - { id: estime-de-soi, nom: "L’estime de soi", autres: "sur l’estime de soi", mots: "confiance en soi, valeur personnelle, regard des autres, fierté" }
     - { id: image-corporelle, nom: "L’image corporelle", autres: "sur l’image corporelle", mots: "corps, apparence, poids, complexes, puberté, réseaux sociaux" }
