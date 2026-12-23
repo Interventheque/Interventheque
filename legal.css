@@ -58,3 +58,10 @@
 }
 /* Notre méthode : la ligne entre les deux couleurs passe au milieu de l’ombre ovale (21,6 unités sous son centre sur 438 de large) */
 .legal-haut__image--methode { width: calc(var(--larg-image) * .86); margin-bottom: calc(var(--larg-image) * -.0424); }
+
+/* Ressources d’aide : personnage assis, les pieds sur la ligne entre les deux couleurs; la ligne visée par un lien d’atelier est mise en évidence */
+.legal-haut__image--aide { width: calc(var(--larg-image) * .56); margin-bottom: calc(var(--larg-image) * -.05); }
+.page-legale tr:target > * { background: var(--doux); }
+.page-legale tr[id] { scroll-margin-top: 140px; }
+.page-legale .page-legale__note { margin-top: 32px; font-size: 15px; color: var(--texte-2); }
+.page-legale td a[href^="tel:"] { white-space: nowrap; }
