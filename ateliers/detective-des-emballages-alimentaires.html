@@ -1,0 +1,120 @@
+---
+# Fiche de l'atelier : remplit l'accueil et la page de thème
+type_page: atelier
+titre: "Détective des emballages alimentaires"
+theme: sante
+sous_theme: alimentation
+age: "9 à 10"
+duree: "45 à 60 min"
+apercu: "detective-des-emballages-alimentaires-apercu.webp?v=1"
+apercu_vertical: true
+publie: "2026-12-23 06:37"
+type_ressource: atelier
+texte: "Les jeunes construisent une boîte de céréales, apprennent à lire ses étiquettes et cherchent les trucs utilisés pour donner envie de l’acheter."
+competence: "Porter un regard critique sur les emballages et les informations sur les aliments."
+niveau: "4<sup>e</sup>&nbsp;année"
+groupe: "Groupe-classe"
+materiel: "Présentation Détective des emballages alimentaires, feuille Construire une boîte de céréales (une par jeune), ciseaux, colle ou ruban adhésif, emballages vides (facultatif), projecteur."
+pdf: "Detective-des-emballages-alimentaires_9-10-ans_Alberta-Health-Services.pdf"
+auteur: "Alberta Health Services, Nutrition Services"
+publication: "septembre 2025"
+licence: "CC BY-NC-SA 4.0"
+# Mots-clés de la recherche : jamais affichés, mais visibles dans le code (rien de privé)
+mots_cles: "publicité, marketing, étiquette, emballage, céréales, allergènes, esprit critique, information, sources fiables, bricolage, consommation"
+---
+<!doctype html>
+<html lang="fr-CA">
+<head>
+  <meta charset="utf-8">
+  <base href="../">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Interventhèque&nbsp;: Détective des emballages alimentaires</title>
+  <meta name="description" content="Les jeunes construisent une boîte de céréales, apprennent à lire ses étiquettes et cherchent les trucs utilisés pour donner envie de l’acheter. 9 à 10 ans, 45 à 60 min.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#134530">
+
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="assets/favicon-16.png" sizes="16x16" type="image/png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+
+  <link rel="stylesheet" href="styles.css?v=65">
+  <link rel="stylesheet" href="bientot.css?v=3">
+  <link rel="stylesheet" href="theme.css?v=11">
+  <link rel="stylesheet" href="atelier.css?v=11">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <a class="lien-evitement" href="ateliers/detective-des-emballages-alimentaires.html#contenu">Aller au contenu</a>
+
+{% include entete.html %}
+
+  <main id="contenu">
+    <section class="theme-haut atelier-haut" aria-labelledby="titre-atelier">
+      <div class="conteneur">
+        <nav class="fil" aria-label="Fil d’Ariane">
+          <ol>
+            <li><a href="./">Accueil</a></li>
+            <li><a href="sante.html">Santé</a></li>
+            <li><a href="sante.html#alimentation">L’alimentation et les repas partagés</a></li>
+          </ol>
+        </nav>
+        <div class="atelier-haut__grille">
+          <div class="atelier-haut__texte">
+{% include titre-atelier.html %}
+            <p class="theme-haut__texte">{{ page.texte }}</p>
+            <p class="atelier-haut__actions"><a class="bouton bouton--principal bouton--grand" href="ateliers/{{ page.pdf }}" target="_blank" rel="noopener">Ouvrir le PDF</a>{% include bouton-courriel.html atelier=page %}</p>
+          </div>
+          <a class="atelier-haut__apercu atelier-haut__apercu--vertical" href="ateliers/{{ page.pdf }}" target="_blank" rel="noopener">
+          <img src="images/ateliers/{{ page.apercu }}" width="1000" height="1294" alt="Aperçu de la première page de l’atelier&nbsp;: Détective des emballages alimentaires" loading="eager">
+        </a>
+        </div>
+        <div class="atelier-haut__bas">
+          <p class="atelier__signature"><span class="atelier__signature-texte"><span class="atelier__auteur">Par Alberta Health Services, Nutrition Services</span><span class="atelier__revision">{% include date-externe.html %}</span></span></p>
+          {% include infos-atelier.html age=page.age niveau=page.niveau groupe=page.groupe duree=page.duree %}
+        </div>
+      </div>
+    </section>
+
+    <div class="conteneur animer">
+      <section aria-labelledby="titre-bref">
+        <h2 id="titre-bref">L’atelier en bref</h2>
+        <dl class="animer__liste">
+          <div><dt>Compétence</dt><dd>{{ page.competence }}</dd></div>
+          <div><dt>Objectifs</dt><dd><ul><li>Repérer les renseignements utiles sur un emballage.</li><li>Reconnaître des stratégies de marketing alimentaire.</li><li>Nommer une question à se poser pour vérifier une information.</li></ul></dd></div>
+          <div><dt>Évaluation</dt><dd>Boîte de céréales construite et participation à la discussion.</dd></div>
+          <div><dt>Matériel requis</dt><dd>{{ page.materiel | replace: "Présentation Détective des emballages alimentaires", '<a class="lien lien--souligne" href="https://publicshare.albertahealthservices.ca/assets/info/nutrition/if-nfs-fr-grade-4-food-package-investigator-slides.pdf" target="_blank" rel="noopener">Présentation Détective des emballages alimentaires</a>' | replace: "feuille Construire une boîte de céréales", '<a class="lien lien--souligne" href="https://publicshare.albertahealthservices.ca/assets/info/nutrition/if-nfs-fr-grade-4-build-a-cereal-box.pdf" target="_blank" rel="noopener">feuille Construire une boîte de céréales</a>' }}</dd></div>
+          {% include credits-externe.html titre="Guide à l’intention du personnel enseignant, 4e année" lien="https://publicshare.albertahealthservices.ca/assets/info/nutrition/if-nfs-fr-grade-4-educator-guide.pdf" auteur="Alberta Health Services, Nutrition Services" licence="CC BY-NC-SA 4.0" lien_licence="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.fr" %}
+        </dl>
+      </section>
+      <section aria-labelledby="titre-deroulement">
+        <h2 id="titre-deroulement">Déroulement</h2>
+        <ol class="animer__etapes">
+          <li>Présenter les diapositives sur le marketing et les étiquettes&nbsp;: liste des ingrédients, allergènes, dates, conservation.</li>
+          <li>Faire découper le modèle de boîte et les étiquettes, puis coller chaque étiquette à sa place (diapositive 26, environ 20 minutes).</li>
+          <li>Les jeunes utilisent leur boîte pour répondre aux questions de la présentation. Ceux qui ont terminé cherchent les stratégies de marketing.</li>
+          <li>Discuter des informations qu’on lit ailleurs sur les aliments. Est-ce trop beau pour être vrai&nbsp;? Essaie-t-on de vendre quelque chose&nbsp;? Est-ce une expérience personnelle ou une recherche&nbsp;? Qui en est la source&nbsp;?</li>
+          <li>Chercher ensemble des sites fiables, si on le souhaite.</li>
+        </ol>
+      </section>
+    </div>
+
+{% include autres-ateliers.html %}
+
+    <section class="conteneur" aria-labelledby="titre-partage">
+      <div class="bandeau">
+        <a class="bandeau__lien-illu" href="https://forms.gle/kcJ83u1S3pxpbQCv7" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img class="bandeau__illu" src="images/partage-idees.svg?v=1" width="900" height="857" alt=""></a>
+        <div class="bandeau__texte">
+          <h2 id="titre-partage">Vous avez un atelier qui fonctionne&nbsp;?</h2>
+          <p>Interventhèque mise sur l’entraide entre collègues. Partagez vos fiches ou vos idées, nous les rendrons accessibles gratuitement à toute la communauté.</p>
+        </div>
+        <a class="bouton bouton--clair" href="https://forms.gle/kcJ83u1S3pxpbQCv7" target="_blank" rel="noopener">Partager un atelier</a>
+      </div>
+    </section>
+  </main>
+
+{% include pied-plan.html %}
+
+  <script src="menu.js?v=17"></script>
+</body>
+</html>
