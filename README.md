@@ -35,6 +35,12 @@ Pour changer le menu ou le pied de page, il suffit de modifier le fichier dans `
    - `mots_cles` : de 8 à 12 mots séparés par des virgules (synonymes, mots du terrain, situations). Ils servent à la recherche et ne s'affichent pas, mais restent visibles dans le code : rien de privé. Inutile d'y remettre le titre ou le thème, ni les pluriels
    - `texte` (la phrase sous le titre) et `competence` : aussi lus par la recherche. Avec `versions`, le texte est dans chaque version
    - `niveau`, `groupe`, `materiel` et `pdf` (nom du fichier) : affichés sur la page et repris dans le courriel. Avec `versions`, ils sont dans chaque version
+   - `groupe` : une seule de ces cinq étiquettes, écrite exactement ainsi. Elle dit combien de jeunes l'atelier demande, pas comment on les répartit : les équipes de deux ou les sous-groupes vont dans le déroulement, et un public particulier dans `texte`
+     - `Individuel` : seul à seul seulement
+     - `Petit groupe (2 à 10 jeunes)`
+     - `Grand groupe (11 jeunes et plus)` : la source vise une classe entière, ou il faut plusieurs équipes
+     - `Petit ou grand groupe` : convient aux deux, ou la source ne précise pas
+     - `Individuel ou en groupe` : se fait aussi seul à seul
    - `lien_pdf` : au lieu de `pdf`, l'adresse complète du PDF quand il reste sur le site de l'organisme (copier `emotimat-regulation.html`)
    - `lien_web` : au lieu de `pdf`, l'adresse de l'atelier quand c'est une page web sans PDF (copier `mangeons-ensemble.html`)
    - `auteur` : `l’équipe d’Interventhèque`, ou l'organisme pour une ressource externe. À omettre pour un atelier de la communauté : le courriel dit alors « Partagé par un·e membre de la communauté »
