@@ -1,7 +1,14 @@
 {% comment %}
-  Titre d'une page d'atelier, sur 4 lignes au maximum : plus il est long, plus sa taille diminue.
-  --part : taille en % de la largeur de la colonne. Styles : .titre-long dans atelier.css.
+  Titre d'une page d'atelier, sur 3 lignes au maximum : s'il est trop long, sa taille diminue.
+  À la création du site, on cherche la plus petite largeur de ligne qui fait tenir le titre sur 3 lignes,
+  avec la largeur réelle des lettres (_data/largeurs_titre.yml).
+  --part : la taille qui en résulte, en % de la largeur de la colonne. Styles : .titre-long dans atelier.css.
 {% endcomment %}
-{% assign longueur = page.titre | replace: "&nbsp;", " " | size %}
-{% if longueur > 84 %}{% assign part = 7 %}{% elsif longueur > 64 %}{% assign part = 8.4 %}{% elsif longueur > 56 %}{% assign part = 10.3 %}{% elsif longueur > 40 %}{% assign part = 12 %}{% else %}{% assign part = 0 %}{% endif %}
-            <h1 id="titre-atelier"{% if part > 0 %} class="titre-long" style="--part: {{ part }}"{% endif %}>{{ page.titre }}</h1>
+{% capture insecable %} {% endcapture %}
+{% assign mots = page.titre | replace: "&nbsp;", insecable | replace: "&amp;", "&" | split: " " %}
+{% assign largeurs = "" %}{% assign ligne_max = 0 %}
+{% for mot in mots %}{% assign total = 0 %}{% assign lettres = mot | split: "" %}{% for lettre in lettres %}{% assign l = site.data.largeurs_titre[lettre] | default: 650 %}{% assign total = total | plus: l %}{% endfor %}{% if total > ligne_max %}{% assign ligne_max = total %}{% endif %}{% assign largeurs = largeurs | append: total | append: " " %}{% endfor %}
+{% assign largeurs = largeurs | split: " " %}
+{% for essai in (1..400) %}{% assign lignes = 1 %}{% assign x = 0 %}{% for m in largeurs %}{% assign m = m | plus: 0 %}{% if x == 0 %}{% assign x = m %}{% else %}{% assign suite = x | plus: 250 | plus: m %}{% if suite > ligne_max %}{% assign lignes = lignes | plus: 1 %}{% assign x = m %}{% else %}{% assign x = suite %}{% endif %}{% endif %}{% endfor %}{% if lignes <= 3 %}{% break %}{% endif %}{% assign ligne_max = ligne_max | plus: 50 %}{% endfor %}
+{% assign part = 99000.0 | divided_by: ligne_max | round: 1 %}
+            <h1 id="titre-atelier"{% if part < 14.5 %} class="titre-long" style="--part: {{ part }}"{% endif %}>{{ page.titre }}</h1>
