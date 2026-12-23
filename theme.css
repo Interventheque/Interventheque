@@ -140,11 +140,10 @@
 .refs-intro__retour { display: inline-block; padding: 10px 0; font-size: 13px; color: var(--vert); text-underline-offset: 3px; }
 
 /* Longue liste d’ateliers : 6 cartes sur ordinateur, 4 sur téléphone, le reste après un clic. Sans JavaScript, tout est visible. */
-.voir-ateliers { display: none; margin-top: 18px; }
+.voir-ateliers { display: none; width: 100%; margin-top: 18px; }
 .js .grille-ateliers--abregee + .voir-ateliers { display: inline-flex; }
 .js .grille-ateliers--abregee > li:nth-child(n+7) { display: none; }
 @media (min-width: 641px) { .js .grille-ateliers--abregee + .voir-ateliers--telephone { display: none; } }
 @media (max-width: 640px) {
   .js .grille-ateliers--abregee > li:nth-child(n+5) { display: none; }
-  .js .grille-ateliers--abregee + .voir-ateliers { width: 100%; }
 }
