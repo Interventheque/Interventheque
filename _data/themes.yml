@@ -44,4 +44,4 @@
     - { id: habiletes-sociales, nom: "Les habiletés sociales", autres: "sur les habiletés sociales", mots: "affirmation de soi, se faire des amis, conversation, empathie, écoute, coopération, TSA" }
     - { id: resolution-conflits, nom: "La résolution de conflits", autres: "sur la résolution de conflits", mots: "chicane, dispute, désaccord, médiation, négociation, compromis" }
     - { id: consentement, nom: "Le consentement", autres: "sur le consentement", mots: "limites, dire non, sexualité, toucher, intimité, bulle" }
-    - { id: relations-amoureuses, nom: "Les relations amoureuses", autres: "sur les relations amoureuses", mots: "couple, amour, chum, blonde, rupture, jalousie, sexualité, violence amoureuse" }
+    - { id: relations-amoureuses, nom: "L’amitié et l’amour", autres: "sur l’amitié et l’amour", mots: "relations amoureuses, ami, meilleur ami, amitié, relation saine, couple, amour, chum, blonde, rupture, jalousie, sexualité, violence amoureuse" }
