@@ -1,22 +1,21 @@
 {% comment %}
   Carte d'un atelier, remplie à partir de sa fiche.
   atelier : la page de l'atelier ; niveau : h3 ou h4 ; etiquette : affiche le thème sur l'image.
+  Toute la carte mène à l'atelier (le lien du titre la recouvre), sauf l'étiquette du thème.
+  La description est le champ « texte » de la fiche, coupé à 2 lignes à l'affichage (styles.css).
 {% endcomment %}
 {% assign a = include.atelier %}
 {% assign lien = a.url | remove_first: "/" %}
+{% assign texte = a.texte | default: a.versions.first.texte %}
 {% case a.theme %}
   {% when "emotions" %}{% assign nom_theme = "Émotions" %}
   {% when "connaissance-de-soi" %}{% assign nom_theme = "Connaissance de soi" %}
   {% when "sante" %}{% assign nom_theme = "Santé" %}
   {% when "communication-relations" %}{% assign nom_theme = "Communication" %}
 {% endcase %}
-            <article class="carte">
-{% if include.etiquette %}
-              <div class="carte__visuel carte__visuel--apercu{% if a.apercu_vertical %} carte__visuel--vertical{% endif %}"><a class="carte__lien-image" href="{{ lien }}" tabindex="-1" aria-hidden="true"><img class="carte__apercu{% if a.apercu_vertical %} carte__apercu--vertical{% endif %}" src="images/ateliers/{{ a.apercu }}" alt="" loading="lazy"></a><a class="etiquette etiquette--lien" href="{{ a.theme }}.html">{{ nom_theme }}</a>{% if a.versions.size > 1 %}<span class="etiquette carte__versions">{{ a.versions.size }} versions</span>{% endif %}</div>
-{% else %}
-              <a class="carte__visuel carte__visuel--apercu{% if a.apercu_vertical %} carte__visuel--vertical{% endif %}" href="{{ lien }}" tabindex="-1" aria-hidden="true"><img class="carte__apercu{% if a.apercu_vertical %} carte__apercu--vertical{% endif %}" src="images/ateliers/{{ a.apercu }}" alt="" loading="lazy">{% if a.versions.size > 1 %}<span class="etiquette carte__versions">{{ a.versions.size }} versions</span>{% endif %}</a>
-{% endif %}
-              <{{ include.niveau }} class="carte__titre">{{ a.titre }}</{{ include.niveau }}>
+            <article class="carte carte--atelier">
+              <div class="carte__visuel carte__visuel--apercu{% if a.apercu_vertical %} carte__visuel--vertical{% endif %}"><img class="carte__apercu{% if a.apercu_vertical %} carte__apercu--vertical{% endif %}" src="images/ateliers/{{ a.apercu }}" alt="" loading="lazy">{% if include.etiquette %}<a class="etiquette etiquette--lien" href="{{ a.theme }}.html">{{ nom_theme }}</a>{% endif %}{% if a.versions.size > 1 %}<span class="etiquette carte__versions">{{ a.versions.size }} versions</span>{% endif %}</div>
+              <{{ include.niveau }} class="carte__titre"><a class="carte__lien" href="{{ lien }}">{{ a.titre }}</a></{{ include.niveau }}>
+              <p class="carte__texte">{{ texte }}</p>
               <p class="carte__infos"><span><svg class="ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></svg><span class="visuellement-cache">Âge : </span>{{ a.age }}&nbsp;ans</span><span><svg class="ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><span class="visuellement-cache">Durée : </span>{{ a.duree | replace: " min", "&nbsp;min" }}</span></p>
-              <a class="lien lien--souligne" href="{{ lien }}">Voir l’atelier<span class="visuellement-cache"> : {{ a.titre }}</span></a>
             </article>

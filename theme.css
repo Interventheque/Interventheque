@@ -40,10 +40,10 @@
 .carte--venir { background: transparent; border: 1px dashed rgba(23, 33, 28, .24); position: relative; }
 .carte--venir .carte__titre { color: var(--texte-2); }
 /* Même hauteur que la carte d’un vrai atelier : deux blocs invisibles reprennent l’aperçu 16:9,
-   puis le titre, l’âge et la durée, et le lien (12 + 25,2 + 12 + 20 + 12 + 22,5 px).
+   puis le titre, la description, l’âge et la durée (12 + 25,2 + 12 + 43,5 + 12 + 20 px).
    Le titre « Atelier à venir » reste centré en hauteur par-dessus. */
 .carte--venir::before { content: ""; aspect-ratio: 16 / 9; }
-.carte--venir::after { content: ""; height: 91.7px; }
+.carte--venir::after { content: ""; height: 112.7px; }
 .carte--venir .carte__titre { position: absolute; inset: 0; display: flex; align-items: center; padding: 20px; }
 
 @media (min-width: 861px) {
@@ -123,7 +123,7 @@
 
 /* Ordinateur et iPad en paysage : même hauteur que l’encadré de l’accueil, soit celle d’une carte d’atelier */
 @media (min-width: 1000px) {
-  .bandeau { box-sizing: border-box; min-height: min(337px, calc(17.25vw + 115px)); padding-block: 24px; align-content: center; }
+  .bandeau { box-sizing: border-box; min-height: min(358px, calc(17.25vw + 136px)); padding-block: 24px; align-content: center; }
   .bandeau__texte { align-self: end; }
   .bandeau .bouton { align-self: start; }
 }

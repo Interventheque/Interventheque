@@ -137,14 +137,16 @@
     if (!f.versions.length) return;
     var img = f.li.querySelector('.carte__apercu');
     var infos = f.li.querySelectorAll('.carte__infos > span');
-    var liens = f.li.querySelectorAll('.carte__lien-image, .carte .lien');
+    var liens = f.li.querySelectorAll('.carte__lien');
+    var texte = f.li.querySelector('.carte__texte');
     var base = liens[0].getAttribute('href');
-    var depart = { src: img.getAttribute('src'), age: infos[0].lastChild.data, duree: infos[1].lastChild.data };
+    var depart = { src: img.getAttribute('src'), age: infos[0].lastChild.data, duree: infos[1].lastChild.data, texte: texte.textContent };
     var insecable = function (t) { return t.replace(/ (ans|min)$/, '\u00a0$1'); };
     f.montrer = function (v) {
       var src = v ? 'images/ateliers/' + v.apercu : depart.src;
       if (img.getAttribute('src') !== src) img.setAttribute('src', src);
       infos[0].lastChild.data = v ? insecable(v.age + ' ans') : depart.age;
+      texte.textContent = v && v.texte ? v.texte : depart.texte;
       infos[1].lastChild.data = v ? insecable(v.duree) : depart.duree;
       liens.forEach(function (a) { a.setAttribute('href', base + (v ? '#' + v.id : '')); });
     };

@@ -63,7 +63,7 @@
       var liste = document.getElementById(bouton.getAttribute('aria-controls'));
       var cachee = Array.prototype.find.call(liste.children, function (li) { return !li.offsetParent; });
       liste.classList.remove('grille-ateliers--abregee');
-      if (cachee) cachee.querySelector('.lien').focus({ preventScroll: true });
+      if (cachee) cachee.querySelector('.carte__lien, .lien').focus({ preventScroll: true });
     });
   });
 

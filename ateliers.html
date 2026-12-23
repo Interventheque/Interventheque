@@ -16,9 +16,9 @@
   <link rel="icon" href="assets/favicon-16.png" sizes="16x16" type="image/png">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 
-  <link rel="stylesheet" href="styles.css?v=65">
+  <link rel="stylesheet" href="styles.css?v=66">
   <link rel="stylesheet" href="bientot.css?v=3">
-  <link rel="stylesheet" href="theme.css?v=14">
+  <link rel="stylesheet" href="theme.css?v=15">
   <link rel="stylesheet" href="ateliers.css?v=6">
   <script>document.documentElement.classList.add('js');</script>
 </head>
@@ -131,11 +131,11 @@
 {"ages": {{ site.data.ages | jsonify }},
 "durees": {{ site.data.durees | jsonify }},
 "ateliers": [{% for a in ateliers %}{% assign t = site.data.themes | where: "id", a.theme | first %}{% assign s = t.sous_themes | where: "id", a.sous_theme | first %}{% capture textes %}{{ a.texte }}{% for v in a.versions %} {{ v.texte }} {{ v.objectifs | join: " " }}{% endfor %}{% endcapture %}
-{"titre": {{ a.titre | jsonify }}, "theme": {{ a.theme | jsonify }}, "nomTheme": {{ t.nom | jsonify }}, "notion": {{ s.nom | jsonify }}, "age": {{ a.age | jsonify }}, "duree": {{ a.duree | jsonify }}, "mots": {{ a.mots_cles | jsonify }}, "competence": {{ a.competence | jsonify }}, "texte": {{ textes | strip_html | jsonify }}, "versions": [{% for v in a.versions %}{"id": {{ v.id | jsonify }}, "age": {{ v.age | jsonify }}, "duree": {{ v.duree | jsonify }}, "apercu": {{ v.apercu | jsonify }}}{% unless forloop.last %}, {% endunless %}{% endfor %}]}{% unless forloop.last %},{% endunless %}{% endfor %}],
+{"titre": {{ a.titre | jsonify }}, "theme": {{ a.theme | jsonify }}, "nomTheme": {{ t.nom | jsonify }}, "notion": {{ s.nom | jsonify }}, "age": {{ a.age | jsonify }}, "duree": {{ a.duree | jsonify }}, "mots": {{ a.mots_cles | jsonify }}, "competence": {{ a.competence | jsonify }}, "texte": {{ textes | strip_html | jsonify }}, "versions": [{% for v in a.versions %}{"id": {{ v.id | jsonify }}, "age": {{ v.age | jsonify }}, "duree": {{ v.duree | jsonify }}, "apercu": {{ v.apercu | jsonify }}, "texte": {{ v.texte | strip_html | replace: "&nbsp;", " " | jsonify }}}{% unless forloop.last %}, {% endunless %}{% endfor %}]}{% unless forloop.last %},{% endunless %}{% endfor %}],
 "notions": [{% for t in site.data.themes %}{% assign fichier = t.id | append: ".html" %}{% assign p = site.pages | where: "path", fichier | first %}{% for s in t.sous_themes %}{% capture ancre %}id="{{ s.id }}"{% endcapture %}{% assign definition = p.content | split: ancre | slice: 1, 1 | first | split: 'class="sous-theme__texte">' | slice: 1, 1 | first | split: "</p>" | first %}
 {"lien": "{{ t.id }}.html#{{ s.id }}", "definition": {{ definition | jsonify }}, "titre": {{ s.nom | jsonify }}, "theme": {{ t.id | jsonify }}, "nomTheme": {{ t.nom | jsonify }}, "mots": {{ s.mots | jsonify }}}{% unless forloop.last and forloop.parentloop.last %},{% endunless %}{% endfor %}{% endfor %}]}
   </script>
   <script src="menu.js?v=18"></script>
-  <script src="recherche.js?v=7"></script>
+  <script src="recherche.js?v=8"></script>
 </body>
 </html>

@@ -33,7 +33,7 @@ Pour changer le menu ou le pied de page, il suffit de modifier le fichier dans `
    - `age` (sans « ans »), `duree`, `apercu` (nom du fichier), `publie` (date et heure UTC de la mise en ligne, entre guillemets : `"AAAA-MM-JJ HH:MM"`, donné par `date -u "+%Y-%m-%d %H:%M"`)
    - `apercu_vertical: true` si l'aperçu est en hauteur
    - `mots_cles` : de 8 à 12 mots séparés par des virgules (synonymes, mots du terrain, situations). Ils servent à la recherche et ne s'affichent pas, mais restent visibles dans le code : rien de privé. Inutile d'y remettre le titre ou le thème, ni les pluriels
-   - `texte` (la phrase sous le titre) et `competence` : aussi lus par la recherche. Avec `versions`, le texte est dans chaque version
+   - `texte` (la phrase sous le titre) et `competence` : aussi lus par la recherche. `texte` est repris sur la carte, coupé à 2 lignes : dire ce que les jeunes font dès les premiers mots. Avec `versions`, le texte est dans chaque version, et la carte montre celui de la première
    - `niveau`, `groupe`, `materiel` et `pdf` (nom du fichier) : affichés sur la page et repris dans le courriel. Avec `versions`, ils sont dans chaque version
    - `groupe` : une seule de ces cinq étiquettes, écrite exactement ainsi. Elle dit combien de jeunes l'atelier demande, pas comment on les répartit : les équipes de deux ou les sous-groupes vont dans le déroulement, et un public particulier dans `texte`
      - `Individuel` : seul à seul seulement
