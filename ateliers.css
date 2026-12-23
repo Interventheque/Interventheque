@@ -106,4 +106,9 @@
   .js .notions-liste--courte h3 { padding: 0; }
   .js .notions-liste--courte h3 a { display: block; padding: 14px 0; }
 }
-@media (min-width: 761px) and (max-width: 900px) { .liste-haut__grille { column-gap: 32px; } }
+/* Tablette debout : la phrase prend deux lignes ; on garde la même hauteur pour que l’image ne touche pas la recherche */
+@media (min-width: 761px) and (max-width: 1000px) {
+  .liste-haut__grille { column-gap: 32px; }
+  .liste-haut__grille > div { padding-bottom: 28px; }
+  .liste-haut .theme-haut__texte { font-size: 16px; }
+}
