@@ -5,4 +5,4 @@
 - { id: "30-a-45-min", nom: "30 à 45 min" }
 - { id: "45-a-60-min", nom: "45 à 60 min" }
 - { id: "plus-de-60-min", nom: "Plus de 60 min" }
-- { id: "plusieurs-rencontres", nom: "Plusieurs rencontres" }
+- { id: "plusieurs-seances", nom: "Plusieurs séances" }
