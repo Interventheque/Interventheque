@@ -147,3 +147,10 @@
 @media (max-width: 640px) {
   .js .grille-ateliers--abregee > li:nth-child(n+5) { display: none; }
 }
+
+/* Notions : pistes en liste et lectures suggérées */
+.notion__contenu ul.pistes { list-style: disc; padding-left: 22px; display: flex; flex-direction: column; gap: 4px; font-size: 16px; }
+.a-lire { margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; font-size: 14px; color: var(--texte-2); }
+.a-lire li { padding-left: 52px; text-indent: -26px; }
+.a-lire a { overflow-wrap: anywhere; }
+.a-lire__note { display: block; text-indent: 0; margin-top: 2px; color: var(--texte); }
