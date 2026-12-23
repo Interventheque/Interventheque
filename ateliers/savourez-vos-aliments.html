@@ -17,6 +17,7 @@ groupe: "Équipes de 2, puis de 3 ou 4"
 materiel: "Texte «&nbsp;Manger avec tous ses sens&nbsp;», cartes de conversation (une série par groupe), deux morceaux de fruit et une collation par jeune, deux grandes feuilles, marqueurs."
 lien_web: "https://www.canada.ca/fr/sante-canada/services/guide-alimentaire/educateurs-professionnels/trousse/activites-9-11/savourez-aliments.html"
 auteur: "Santé Canada, Guide alimentaire canadien"
+publication: "avril 2026"
 licence: "Reproduction non commerciale permise, avec mention de la source"
 # Mots-clés de la recherche : jamais affichés, mais visibles dans le code (rien de privé)
 mots_cles: "pleine conscience, cinq sens, goûter, collation, fruit, clémentine, écrans, conversation, repas partagés, savourer, distractions, odeur"
@@ -69,7 +70,7 @@ mots_cles: "pleine conscience, cinq sens, goûter, collation, fruit, clémentine
         </a>
         </div>
         <div class="atelier-haut__bas">
-          <p class="atelier__signature"><span class="atelier__signature-texte"><span class="atelier__auteur">Par Santé Canada, Guide alimentaire canadien</span><span class="atelier__revision">Ressource externe, mise à jour en mars&nbsp;2026</span></span></p>
+          <p class="atelier__signature"><span class="atelier__signature-texte"><span class="atelier__auteur">Par Santé Canada, Guide alimentaire canadien</span><span class="atelier__revision">{% include date-externe.html %}</span></span></p>
           {% include infos-atelier.html age=page.age niveau=page.niveau groupe=page.groupe duree=page.duree %}
         </div>
       </div>
@@ -83,7 +84,7 @@ mots_cles: "pleine conscience, cinq sens, goûter, collation, fruit, clémentine
           <div><dt>Objectifs</dt><dd><ul><li>Décrire un aliment à l’aide de ses sens.</li><li>Nommer des avantages de prendre le temps de manger.</li><li>Discuter avec les autres pendant une collation, sans distraction.</li></ul></dd></div>
           <div><dt>Évaluation</dt><dd>Discussion en groupe à la fin.</dd></div>
           <div><dt>Matériel requis</dt><dd>{{ page.materiel | replace: "Texte «&nbsp;Manger avec tous ses sens&nbsp;»", '<a class="lien lien--souligne" href="https://www.canada.ca/content/dam/hc-sc/documents/services/food-guide/educators-professionals/toolkit/activities-9-11/take-time-eat-joy/eating-all-senses/manger-tous-sens.pdf" target="_blank" rel="noopener">Texte «&nbsp;Manger avec tous ses sens&nbsp;»</a>' | replace: "cartes de conversation", '<a class="lien lien--souligne" href="https://www.canada.ca/content/dam/hc-sc/documents/services/food-guide/educators-professionals/toolkit/activities-9-11/take-time-eat-joy/conversation-cards/cartes-conversation.pdf" target="_blank" rel="noopener">cartes de conversation</a>' }}</dd></div>
-          {% include credits-externe.html intro="Atelier original&nbsp;:" titre="Trousse pour les éducateurs&nbsp;: Savourez vos aliments" lien=page.lien_web auteur="Santé Canada" date="mars&nbsp;2026" sous="dont" licence="l’avis de Canada.ca" lien_licence="https://www.canada.ca/fr/transparence/avis.html" suite="permet la reproduction non commerciale, avec mention de la source" original="L’atelier s’ouvre sur le site de l’organisme." %}
+          {% include credits-externe.html intro="Atelier original&nbsp;:" titre="Trousse pour les éducateurs&nbsp;: Savourez vos aliments" lien=page.lien_web auteur="Santé Canada" sous="dont" licence="l’avis de Canada.ca" lien_licence="https://www.canada.ca/fr/transparence/avis.html" suite="permet la reproduction non commerciale, avec mention de la source" original="L’atelier s’ouvre sur le site de l’organisme." %}
         </dl>
       </section>
       <section aria-labelledby="titre-deroulement">

@@ -17,6 +17,7 @@ groupe: "Individuel, puis équipes de 2"
 materiel: "Feuille «&nbsp;Méthodes de cuisson&nbsp;» (une par jeune) et clé de correction, Guide alimentaire en bref, circulaires d’épicerie, grands papiers de construction, colle, ciseaux, marqueurs."
 lien_web: "https://www.canada.ca/fr/sante-canada/services/guide-alimentaire/educateurs-professionnels/trousse/activites-9-11/marques-prets-cuisinez.html"
 auteur: "Santé Canada, Guide alimentaire canadien"
+publication: "avril 2026"
 licence: "Reproduction non commerciale permise, avec mention de la source"
 # Mots-clés de la recherche : jamais affichés, mais visibles dans le code (rien de privé)
 mots_cles: "cuisine, cuisiner, recette, cuisson, four, vapeur, guide alimentaire, collation, aider à la maison, autonomie, circulaire, tâches"
@@ -69,7 +70,7 @@ mots_cles: "cuisine, cuisiner, recette, cuisson, four, vapeur, guide alimentaire
         </a>
         </div>
         <div class="atelier-haut__bas">
-          <p class="atelier__signature"><span class="atelier__signature-texte"><span class="atelier__auteur">Par Santé Canada, Guide alimentaire canadien</span><span class="atelier__revision">Ressource externe, mise à jour en avril&nbsp;2026</span></span></p>
+          <p class="atelier__signature"><span class="atelier__signature-texte"><span class="atelier__auteur">Par Santé Canada, Guide alimentaire canadien</span><span class="atelier__revision">{% include date-externe.html %}</span></span></p>
           {% include infos-atelier.html age=page.age niveau=page.niveau groupe=page.groupe duree=page.duree %}
         </div>
       </div>
@@ -83,7 +84,7 @@ mots_cles: "cuisine, cuisiner, recette, cuisson, four, vapeur, guide alimentaire
           <div><dt>Objectifs</dt><dd><ul><li>Associer des méthodes de cuisson à leur description.</li><li>Créer un repas et une collation à l’aide du guide alimentaire canadien.</li><li>Nommer des étapes où l’on peut aider à préparer un repas.</li></ul></dd></div>
           <div><dt>Évaluation</dt><dd>Feuille d’activité, avec clé de correction, et présentation du repas en équipe.</dd></div>
           <div><dt>Matériel requis</dt><dd>{{ page.materiel | replace: "Feuille «&nbsp;Méthodes de cuisson&nbsp;»", '<a class="lien lien--souligne" href="https://www.canada.ca/content/dam/hc-sc/documents/services/food-guide/educators-professionals/toolkit/activities-9-11/ready-set-cook/cooking-methods/methodes-cuisson.pdf" target="_blank" rel="noopener">Feuille «&nbsp;Méthodes de cuisson&nbsp;»</a>' | replace: "clé de correction", '<a class="lien lien--souligne" href="https://www.canada.ca/content/dam/hc-sc/documents/services/food-guide/educators-professionals/toolkit/activities-9-11/ready-set-cook/cooking-methods/methodes-cuisson-cle-de-correction.pdf" target="_blank" rel="noopener">clé de correction</a>' }}</dd></div>
-          {% include credits-externe.html intro="Atelier original&nbsp;:" titre="Trousse pour les éducateurs&nbsp;: À vos marques. Prêts. Cuisinez&nbsp;!" lien=page.lien_web auteur="Santé Canada" date="avril&nbsp;2026" sous="dont" licence="l’avis de Canada.ca" lien_licence="https://www.canada.ca/fr/transparence/avis.html" suite="permet la reproduction non commerciale, avec mention de la source" original="L’atelier s’ouvre sur le site de l’organisme." %}
+          {% include credits-externe.html intro="Atelier original&nbsp;:" titre="Trousse pour les éducateurs&nbsp;: À vos marques. Prêts. Cuisinez&nbsp;!" lien=page.lien_web auteur="Santé Canada" sous="dont" licence="l’avis de Canada.ca" lien_licence="https://www.canada.ca/fr/transparence/avis.html" suite="permet la reproduction non commerciale, avec mention de la source" original="L’atelier s’ouvre sur le site de l’organisme." %}
         </dl>
       </section>
       <section aria-labelledby="titre-deroulement">
