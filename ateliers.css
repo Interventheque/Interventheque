@@ -2,10 +2,11 @@
    À charger après styles.css, bientot.css et theme.css. */
 [hidden] { display: none !important; }
 
-.liste-haut__grille { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 56px; align-items: end; }
+.liste-haut__grille { display: grid; position: relative; grid-template-columns: minmax(0, 1fr) 300px; column-gap: 56px; }
 .liste-haut__grille > div { padding-bottom: 48px; }
-/* Les pieds dépassent un peu sur le blanc cassé, comme sur les pages de thème */
-.liste-haut__image { width: auto; height: 290px; margin: -12px 0 -14px; position: relative; z-index: 1; }
+/* Le haut du dessin s’aligne sur le haut des lettres du fil d’Ariane, et la ligne entre le vert et le blanc cassé
+   passe au milieu du rond. Le SVG est rogné au ras du dessin ; le milieu du rond est à 95,15 % de sa hauteur. */
+.liste-haut__image { --haut-lettres: 5px; position: absolute; z-index: 1; top: var(--haut-lettres); right: var(--marge); width: auto; height: calc((100% - var(--haut-lettres)) / .9515); }
 .liste-haut .fil ol { margin-bottom: 22px; }
 .liste-haut .recherche { max-width: 640px; margin-top: 24px; }
 .liste-haut .recherche__champ { border-color: transparent; }
@@ -83,4 +84,4 @@
   .js .notions-liste--courte h3 { padding: 0; }
   .js .notions-liste--courte h3 a { display: block; padding: 14px 0; }
 }
-@media (min-width: 761px) and (max-width: 900px) { .liste-haut__image { height: 230px; } .liste-haut__grille { column-gap: 32px; } }
+@media (min-width: 761px) and (max-width: 900px) { .liste-haut__grille { column-gap: 32px; } }
