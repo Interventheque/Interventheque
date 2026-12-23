@@ -11,7 +11,6 @@
     - { id: colere, nom: "La colère", autres: "sur la colère", mots: "agressivité, frustration, rage, fâché, crise, violence, opposition" }
     - { id: anxiete, nom: "L’anxiété", autres: "sur l’anxiété", mots: "inquiétude, stress, peur, angoisse, panique, nervosité, anxieux, soucis" }
     - { id: pleine-conscience, nom: "La pleine conscience", autres: "sur la pleine conscience", mots: "mindfulness, méditation, respiration, relaxation, moment présent, attention, calme" }
-    - { id: coregulation, nom: "Le rôle de l’adulte", autres: "sur le rôle de l’adulte", mots: "corégulation, parent, famille, modèle, soutien, accompagner" }
 - id: connaissance-de-soi
   autres: "sur la connaissance de soi"
   nom: "Connaissance de soi"
@@ -40,7 +39,6 @@
   sous_themes:
     - { id: cercles-sociaux, nom: "Les cercles sociaux", autres: "sur les cercles sociaux", mots: "amis, amitié, famille, proches, inconnus, entourage, réseau" }
     - { id: respect, nom: "Le respect", autres: "sur le respect", mots: "politesse, égards, différences, tolérance, civisme, écoute" }
-    - { id: intimidation, nom: "L’intimidation", autres: "sur l’intimidation", mots: "harcèlement, cyberintimidation, violence, rejet, témoin, victime, moqueries, bullying" }
     - { id: habiletes-sociales, nom: "Les habiletés sociales", autres: "sur les habiletés sociales", mots: "affirmation de soi, se faire des amis, conversation, empathie, écoute, coopération, TSA" }
     - { id: resolution-conflits, nom: "La résolution de conflits", autres: "sur la résolution de conflits", mots: "chicane, dispute, désaccord, médiation, négociation, compromis" }
     - { id: consentement, nom: "Le consentement", autres: "sur le consentement", mots: "limites, dire non, sexualité, toucher, intimité, bulle" }
