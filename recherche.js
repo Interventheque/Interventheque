@@ -115,7 +115,7 @@
     return { bornes: null, reste: texte };
   }
 
-  /* ---- Filtres : c = { age: bornes, theme, duree, materiel } ; un critère vide laisse tout passer ---- */
+  /* ---- Filtres : c = { age: bornes, theme, duree } ; un critère vide laisse tout passer ---- */
   function nomDuree(id) { return fiches.durees.filter(function (d) { return d.id === id; })[0].nom; }
   // Âge et durée : la même version de l’atelier doit convenir aux deux.
   function versionConvient(v, c) {
@@ -123,7 +123,7 @@
   }
   function versions(fiche, c) { return fiche.versions.filter(function (v) { return versionConvient(v, c); }); }
   function convient(fiche, c) {
-    return (!c.theme || fiche.theme === c.theme) && (!c.materiel || (fiche.materiel || []).indexOf(c.materiel) >= 0)
+    return (!c.theme || fiche.theme === c.theme)
       && (fiche.versions.length ? versions(fiche, c).length > 0 : versionConvient(fiche, c));
   }
   /* ---- Tri : selon la version qui convient, s’il y en a plusieurs ---- */
@@ -162,8 +162,8 @@
   var plus = document.querySelector('.notions-trouvees__plus');
   var vide = document.querySelector('.liste__vide');
   var effacer = document.querySelector('.liste__entete .liste__effacer');
-  var FILTRES = ['age', 'theme', 'duree', 'materiel'];
-  var etat = { age: '', theme: '', duree: '', materiel: '', tri: '' };
+  var FILTRES = ['age', 'theme', 'duree'];
+  var etat = { age: '', theme: '', duree: '', tri: '' };
 
   /* Menus des filtres : un seul ouvert à la fois ; Échap ou un clic ailleurs le ferme. */
   var menus = Array.prototype.slice.call(document.querySelectorAll('.filtre > .filtre__bouton'));
@@ -223,7 +223,7 @@
     var mots = decouper(ecrit.reste);
     noter(mots);
 
-    var criteres = { age: age, theme: etat.theme, duree: etat.duree, materiel: etat.materiel };
+    var criteres = { age: age, theme: etat.theme, duree: etat.duree };
     var visibles = ateliers.filter(function (f) { return f.garde && convient(f, criteres); });
     ateliers.forEach(function (f) {
       f.li.hidden = visibles.indexOf(f) < 0;
@@ -344,7 +344,7 @@
   /* ---- Adresse ---- */
   function lire() {
     var h = location.hash.slice(1);
-    if (h && !/^(q|age|theme|duree|materiel|tri)=/.test(h)) return false; // une ancre, comme « Aller au contenu »
+    if (h && !/^(q|age|theme|duree|tri)=/.test(h)) return false; // une ancre, comme « Aller au contenu »
     var p = new URLSearchParams(h);
     champ.value = p.get('q') || '';
     var existe = function (filtre, v) { return boutons.some(function (b) { return b.dataset.filtre === filtre && b.dataset.valeur === v; }) ? v : ''; };
