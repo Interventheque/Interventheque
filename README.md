@@ -46,7 +46,7 @@ Pour changer le menu ou le pied de page, il suffit de modifier le fichier dans `
    - `auteur` : `l’équipe d’Interventhèque`, ou l'organisme pour une ressource externe. À omettre pour un atelier de la communauté
    - Atelier de la communauté : `{% include signature-communaute.html %}` dans la page, et ces champs selon les réponses au formulaire. La signature et le courriel gardent toujours la même forme
      - `partage_par` : le nom ou le pseudonyme choisi. À omettre pour « Partagé par un·e membre de la communauté »
-     - `partage_metier` : le métier ou le domaine d'études, tel qu'écrit par la personne. À omettre sans réponse
+     - `partage_domaine` : le domaine de travail ou d'études, en minuscules (ex. `éducation spécialisée`), affiché entre parenthèses. À omettre sans réponse
      - `avatar` : le numéro choisi. À omettre pour la plante (7)
    - `publication` : pour une ressource externe, le mois et l'année de publication par l'organisme (ex. `août 2025`) ; affichés sous l'auteur et dans « Crédits et licence »
    - `equipe: true` : atelier créé ou adapté par l’équipe d’Interventhèque ; au moins un reste toujours dans « Ajoutés récemment »

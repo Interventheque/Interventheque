@@ -1,7 +1,8 @@
 {% comment %}
   Signature d'un atelier partagé par la communauté : toujours la même forme, remplie par la fiche.
-  Ligne 1 : « Partagé par [partage_par] », le nom ou le pseudonyme choisi ; sans ce champ, « Partagé par un·e membre de la communauté ».
-  Ligne 2 : partage_metier (réponse au formulaire, métier ou domaine d'études, telle quelle), s'il y en a un, puis la date de publication.
+  Ligne 1 : « Partagé par [partage_par] ([partage_domaine]) ». Sans partage_par (nom ou pseudonyme choisi) : « un·e membre de la communauté ».
+  partage_domaine : domaine de travail ou d'études, en minuscules (ex. éducation spécialisée) ; sans ce champ, pas de parenthèses.
+  Ligne 2 : la date de publication.
   avatar : numéro choisi dans le formulaire (images/avatars/avatar-N.webp) ; sans ce champ, la plante (7).
   La date vient de « publie » (UTC), ramenée à l'heure normale du Québec.
 {% endcomment %}
@@ -9,4 +10,4 @@
 {% assign secondes = page.publie | date: "%s" | minus: 18000 %}
 {% assign no_mois = secondes | date: "%-m" | minus: 1 %}
 {% assign jour = secondes | date: "%-d" %}
-<p class="atelier__signature"><img class="atelier__avatar" src="images/avatars/avatar-{{ page.avatar | default: 7 }}.webp" width="40" height="40" alt=""><span class="atelier__signature-texte"><span class="atelier__auteur">Partagé par {{ page.partage_par | default: "un·e membre de la communauté" }}</span><span class="atelier__revision">{% if page.partage_metier %}{{ page.partage_metier }} · {% endif %}Publié le {% if jour == "1" %}1<sup>er</sup>{% else %}{{ jour }}{% endif %}&nbsp;{{ mois[no_mois] }}&nbsp;{{ secondes | date: "%Y" }}</span></span></p>
+<p class="atelier__signature"><img class="atelier__avatar" src="images/avatars/avatar-{{ page.avatar | default: 7 }}.webp" width="40" height="40" alt=""><span class="atelier__signature-texte"><span class="atelier__auteur">Partagé par {{ page.partage_par | default: "un·e membre de la communauté" }}{% if page.partage_domaine %} ({{ page.partage_domaine }}){% endif %}</span><span class="atelier__revision">Publié le {% if jour == "1" %}1<sup>er</sup>{% else %}{{ jour }}{% endif %}&nbsp;{{ mois[no_mois] }}&nbsp;{{ secondes | date: "%Y" }}</span></span></p>
