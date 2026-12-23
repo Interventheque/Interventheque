@@ -1,0 +1,119 @@
+---
+# Fiche de l'atelier : remplit l'accueil et la page de thème
+type_page: atelier
+titre: "Le message vocal"
+theme: connaissance-de-soi
+sous_theme: autocompassion
+age: "10 à 12"
+duree: "30 à 45 min"
+apercu: "message-vocal-apercu.webp?v=1"
+apercu_vertical: true
+publie: "2026-12-23 21:42"
+type_ressource: atelier
+partage_domaine: "éducation spécialisée"
+avatar: 5
+texte: "Les jeunes lisent l’histoire d’Inès, qui se parle durement après un match de soccer, puis lui laissent un message vocal."
+competence: "Faire preuve de bienveillance envers soi."
+niveau: "5<sup>e</sup> et 6<sup>e</sup>&nbsp;année"
+groupe: "Petit ou grand groupe"
+materiel: "Copies de l’histoire (page 2 du PDF), crayons."
+pdf: "Le-message-vocal_10-12-ans_Interventheque.pdf"
+# Mots-clés de la recherche : jamais affichés, mais visibles dans le code (rien de privé)
+mots_cles: "bienveillance, autocritique, échec, erreur, amitié, encouragement, histoire, lecture, soccer, sport"
+---
+<!doctype html>
+<html lang="fr-CA">
+<head>
+  <meta charset="utf-8">
+  <base href="../">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Interventhèque&nbsp;: Le message vocal</title>
+  <meta name="description" content="Les jeunes lisent l’histoire d’Inès, qui se parle durement après un match de soccer, puis lui laissent un message vocal. 10 à 12 ans, 30 à 45 min.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#134530">
+
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="assets/favicon-16.png" sizes="16x16" type="image/png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+
+  <link rel="stylesheet" href="styles.css?v=66">
+  <link rel="stylesheet" href="bientot.css?v=3">
+  <link rel="stylesheet" href="theme.css?v=15">
+  <link rel="stylesheet" href="atelier.css?v=11">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <a class="lien-evitement" href="ateliers/message-vocal.html#contenu">Aller au contenu</a>
+
+{% include entete.html %}
+
+  <main id="contenu">
+    <section class="theme-haut atelier-haut" aria-labelledby="titre-atelier">
+      <div class="conteneur">
+        <nav class="fil" aria-label="Fil d’Ariane">
+          <ol>
+            <li><a href="./">Accueil</a></li>
+            <li><a href="connaissance-de-soi.html">Connaissance de soi</a></li>
+            <li><a href="connaissance-de-soi.html#autocompassion">L’autocompassion</a></li>
+          </ol>
+        </nav>
+        <div class="atelier-haut__grille">
+          <div class="atelier-haut__texte">
+{% include titre-atelier.html %}
+            <p class="theme-haut__texte">{{ page.texte }}</p>
+            <p class="atelier-haut__actions"><a class="bouton bouton--principal bouton--grand" href="ateliers/{{ page.pdf }}" target="_blank" rel="noopener">Ouvrir le PDF</a>{% include bouton-courriel.html atelier=page %}</p>
+          </div>
+          <a class="atelier-haut__apercu atelier-haut__apercu--vertical" href="ateliers/{{ page.pdf }}" target="_blank" rel="noopener">
+          <img src="images/ateliers/message-vocal-apercu.webp?v=1" width="1190" height="1537" alt="Aperçu de la première page du PDF : titre violet sur un bandeau de formes colorées, puis la description, le matériel et les cinq étapes." loading="eager">
+        </a>
+        </div>
+        <div class="atelier-haut__bas">
+          {% include signature-communaute.html %}
+          {% include infos-atelier.html age=page.age niveau=page.niveau groupe=page.groupe duree=page.duree %}
+        </div>
+      </div>
+    </section>
+
+    <div class="conteneur animer">
+      <section aria-labelledby="titre-bref">
+        <h2 id="titre-bref">L’atelier en bref</h2>
+        <dl class="animer__liste">
+          <div><dt>Compétence</dt><dd>{{ page.competence }}</dd></div>
+          <div><dt>Objectifs</dt><dd><ul><li>Repérer les paroles dures qu’une personne s’adresse après une erreur.</li><li>Formuler un message bienveillant pour quelqu’un qui vit un échec.</li><li>Choisir une phrase à se rappeler la prochaine fois qu’on rate quelque chose.</li></ul></dd></div>
+          <div><dt>Évaluation</dt><dd>Message laissé à voix haute, puis phrase écrite pour soi.</dd></div>
+          <div><dt>Matériel requis</dt><dd>{{ page.materiel }}</dd></div>
+          <div><dt>Crédits et licence</dt><dd>Texte offert sous licence <a class="lien lien--souligne" href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.fr" target="_blank" rel="noopener">CC&nbsp;BY-NC-SA&nbsp;4.0</a>, qui ne couvre ni la mise en page ni les images, faites avec Canva.</dd></div>
+        </dl>
+      </section>
+      <section aria-labelledby="titre-deroulement">
+        <h2 id="titre-deroulement">Déroulement</h2>
+        <ol class="animer__etapes">
+          <li>Lire l’histoire ensemble, à voix haute, et s’arrêter au bip.</li>
+          <li>Demander aux jeunes ce qu’Inès se dit dans sa tête, et s’ils diraient ça à une amie. Parler aussi du coach&nbsp;: est-ce que son «&nbsp;c’est pas grave&nbsp;» l’a aidée&nbsp;?</li>
+          <li>En équipes de deux ou trois, préparer le message à laisser à Inès. Noter quelques mots au verso, mais pas tout le texte. «&nbsp;C’est pas grave&nbsp;» est interdit, le coach l’a déjà dit.</li>
+          <li>Faire la boîte vocale&nbsp;: les équipes laissent leur message à voix haute après le bip. Discuter de la phrase qui ferait le plus de bien à Inès.</li>
+          <li>Chacun note une phrase qu’il aimerait se rappeler la prochaine fois qu’il va rater quelque chose. Il la garde pour lui.</li>
+        </ol>
+      </section>
+    </div>
+
+{% include autres-ateliers.html %}
+
+    <section class="conteneur" aria-labelledby="titre-partage">
+      <div class="bandeau">
+        <a class="bandeau__lien-illu" href="https://forms.gle/kcJ83u1S3pxpbQCv7" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img class="bandeau__illu" src="images/partage-idees.svg?v=1" width="900" height="857" alt=""></a>
+        <div class="bandeau__texte">
+          <h2 id="titre-partage">Vous avez un atelier qui fonctionne&nbsp;?</h2>
+          <p>Interventhèque mise sur l’entraide entre collègues. Partagez vos fiches ou vos idées, nous les rendrons accessibles gratuitement à toute la communauté.</p>
+        </div>
+        <a class="bouton bouton--clair" href="https://forms.gle/kcJ83u1S3pxpbQCv7" target="_blank" rel="noopener">Partager un atelier</a>
+      </div>
+    </section>
+  </main>
+
+{% include pied-plan.html %}
+
+  <script src="menu.js?v=18"></script>
+</body>
+</html>
