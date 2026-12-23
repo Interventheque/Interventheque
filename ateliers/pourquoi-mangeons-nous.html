@@ -1,0 +1,121 @@
+---
+# Fiche de l'atelier : remplit l'accueil et la page de thème
+type_page: atelier
+titre: "Pourquoi mangeons-nous les aliments que nous mangeons&nbsp;?"
+theme: sante
+sous_theme: alimentation
+age: "7 à 8"
+duree: "30 à 45 min"
+apercu: "pourquoi-mangeons-nous-apercu.webp?v=1"
+apercu_vertical: true
+publie: "2026-12-23 06:32"
+type_ressource: atelier
+texte: "Les enfants parlent des signes de la faim et de la satiété, des allergies, de leurs aliments préférés et des plats que leur famille partage lors des fêtes."
+competence: "Reconnaître ce qui influence nos choix alimentaires."
+niveau: "2<sup>e</sup>&nbsp;année"
+groupe: "Groupe-classe"
+materiel: "Présentation Les choix alimentaires de mes amis, tableau interactif ou projecteur."
+pdf: "Pourquoi-mangeons-nous-ces-aliments_7-8-ans_Alberta-Health-Services.pdf"
+auteur: "Alberta Health Services, Nutrition Services"
+publication: "septembre 2025"
+licence: "CC BY-NC-SA 4.0"
+# Mots-clés de la recherche : jamais affichés, mais visibles dans le code (rien de privé)
+mots_cles: "faim, satiété, soif, allergie, préférences, goûts, écouter son corps, culture, famille, traditions, fêtes, choix alimentaires, gluten"
+---
+<!doctype html>
+<html lang="fr-CA">
+<head>
+  <meta charset="utf-8">
+  <base href="../">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Interventhèque&nbsp;: Pourquoi mangeons-nous les aliments que nous mangeons&nbsp;?</title>
+  <meta name="description" content="Les enfants parlent des signes de la faim et de la satiété, des allergies, de leurs aliments préférés et des plats que leur famille partage lors des fêtes. 7 à 8 ans, 30 à 45 min.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#134530">
+
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="assets/favicon-16.png" sizes="16x16" type="image/png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+
+  <link rel="stylesheet" href="styles.css?v=65">
+  <link rel="stylesheet" href="bientot.css?v=3">
+  <link rel="stylesheet" href="theme.css?v=11">
+  <link rel="stylesheet" href="atelier.css?v=11">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <a class="lien-evitement" href="ateliers/pourquoi-mangeons-nous.html#contenu">Aller au contenu</a>
+
+{% include entete.html %}
+
+  <main id="contenu">
+    <section class="theme-haut atelier-haut" aria-labelledby="titre-atelier">
+      <div class="conteneur">
+        <nav class="fil" aria-label="Fil d’Ariane">
+          <ol>
+            <li><a href="./">Accueil</a></li>
+            <li><a href="sante.html">Santé</a></li>
+            <li><a href="sante.html#alimentation">L’alimentation et les repas partagés</a></li>
+          </ol>
+        </nav>
+        <div class="atelier-haut__grille">
+          <div class="atelier-haut__texte">
+{% include titre-atelier.html %}
+            <p class="theme-haut__texte">{{ page.texte }}</p>
+            <p class="atelier-haut__actions"><a class="bouton bouton--principal bouton--grand" href="ateliers/{{ page.pdf }}" target="_blank" rel="noopener">Ouvrir le PDF</a>{% include bouton-courriel.html atelier=page %}</p>
+          </div>
+          <a class="atelier-haut__apercu atelier-haut__apercu--vertical" href="ateliers/{{ page.pdf }}" target="_blank" rel="noopener">
+          <img src="images/ateliers/{{ page.apercu }}" width="1000" height="1294" alt="Aperçu de la première page de l’atelier&nbsp;: Pourquoi mangeons-nous les aliments que nous mangeons&nbsp;?" loading="eager">
+        </a>
+        </div>
+        <div class="atelier-haut__bas">
+          <p class="atelier__signature"><span class="atelier__signature-texte"><span class="atelier__auteur">Par Alberta Health Services, Nutrition Services</span><span class="atelier__revision">{% include date-externe.html %}</span></span></p>
+          {% include infos-atelier.html age=page.age niveau=page.niveau groupe=page.groupe duree=page.duree %}
+        </div>
+      </div>
+    </section>
+
+    <div class="conteneur animer">
+      <section aria-labelledby="titre-bref">
+        <h2 id="titre-bref">L’atelier en bref</h2>
+        <dl class="animer__liste">
+          <div><dt>Compétence</dt><dd>{{ page.competence }}</dd></div>
+          <div><dt>Objectifs</dt><dd><ul><li>Nommer des signes de faim, de soif et de satiété.</li><li>Expliquer quoi faire quand quelqu’un a une réaction allergique.</li><li>Donner une raison pour laquelle on n’aime pas tous les mêmes aliments.</li></ul></dd></div>
+          <div><dt>Évaluation</dt><dd>Réponses à l’oral, en groupe.</dd></div>
+          <div><dt>Matériel requis</dt><dd>{{ page.materiel | replace: "Présentation Les choix alimentaires de mes amis", '<a class="lien lien--souligne" href="https://publicshare.albertahealthservices.ca/assets/info/nutrition/if-nfs-fr-grade-2-my-friends-food-choices-slides.pdf" target="_blank" rel="noopener">Présentation Les choix alimentaires de mes amis</a>' }}</dd></div>
+          {% include credits-externe.html titre="Guide à l’intention du personnel enseignant, 2e année" lien="https://publicshare.albertahealthservices.ca/assets/info/nutrition/if-nfs-fr-grade-2-educator-guide.pdf" auteur="Alberta Health Services, Nutrition Services" licence="CC BY-NC-SA 4.0" lien_licence="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.fr" %}
+        </dl>
+      </section>
+      <section aria-labelledby="titre-deroulement">
+        <h2 id="titre-deroulement">Déroulement</h2>
+        <ol class="animer__etapes">
+          <li>Lire une histoire sur l’écoute de son corps, si on le souhaite, puis commencer la présentation.</li>
+          <li>Demander comment le corps montre qu’il a faim ou soif, puis comment il montre qu’il est rassasié. Parler de ce qui change la faim&nbsp;: bouger, l’ennui, le sommeil, les odeurs.</li>
+          <li>Expliquer ce qui se passe pendant une réaction allergique. Rappeler qu’il faut avertir tout de suite un adulte, même si la réaction semble légère.</li>
+          <li>Observer l’assiette du guide alimentaire canadien et nommer les aliments qu’on y voit.</li>
+          <li>Inviter les volontaires à nommer un légume, un fruit ou un repas préféré. Discuter des raisons&nbsp;: le goût, la texture, la culture, la famille et les aliments disponibles.</li>
+          <li>Terminer par les aliments que chaque famille partage lors des fêtes. Les réponses varient, et c’est normal.</li>
+        </ol>
+      </section>
+    </div>
+
+{% include autres-ateliers.html %}
+
+    <section class="conteneur" aria-labelledby="titre-partage">
+      <div class="bandeau">
+        <a class="bandeau__lien-illu" href="https://forms.gle/kcJ83u1S3pxpbQCv7" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img class="bandeau__illu" src="images/partage-idees.svg?v=1" width="900" height="857" alt=""></a>
+        <div class="bandeau__texte">
+          <h2 id="titre-partage">Vous avez un atelier qui fonctionne&nbsp;?</h2>
+          <p>Interventhèque mise sur l’entraide entre collègues. Partagez vos fiches ou vos idées, nous les rendrons accessibles gratuitement à toute la communauté.</p>
+        </div>
+        <a class="bouton bouton--clair" href="https://forms.gle/kcJ83u1S3pxpbQCv7" target="_blank" rel="noopener">Partager un atelier</a>
+      </div>
+    </section>
+  </main>
+
+{% include pied-plan.html %}
+
+  <script src="menu.js?v=17"></script>
+</body>
+</html>
