@@ -1,0 +1,120 @@
+---
+# Fiche de l'atelier : remplit l'accueil et la page de thème
+type_page: atelier
+titre: "Faire le plein d’énergie"
+theme: sante
+sous_theme: alimentation
+age: "9 à 10"
+duree: "45 à 60 min"
+apercu: "faire-le-plein-denergie-apercu.webp?v=1"
+apercu_vertical: true
+publie: "2026-12-23 06:36"
+type_ressource: atelier
+texte: "Après une présentation du guide alimentaire canadien, les jeunes font le tour de stations et discutent de leurs goûts, de leurs souvenirs et des repas partagés."
+competence: "Comprendre à quoi servent les aliments, pour le corps et pour les liens avec les autres."
+niveau: "4<sup>e</sup>&nbsp;année"
+groupe: "Équipes de 3 ou 4"
+materiel: "Présentation Faire le plein d’énergie, cartes de discussion Au-delà des nutriments découpées, tableau interactif ou projecteur."
+pdf: "Faire-le-plein-denergie_9-10-ans_Alberta-Health-Services.pdf"
+auteur: "Alberta Health Services, Nutrition Services"
+publication: "septembre 2025"
+licence: "CC BY-NC-SA 4.0"
+# Mots-clés de la recherche : jamais affichés, mais visibles dans le code (rien de privé)
+mots_cles: "énergie, guide alimentaire, nutriments, discussion, cartes, stations, repas, souvenirs, goûts, traditions, famille, équipe"
+---
+<!doctype html>
+<html lang="fr-CA">
+<head>
+  <meta charset="utf-8">
+  <base href="../">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Interventhèque&nbsp;: Faire le plein d’énergie</title>
+  <meta name="description" content="Après une présentation du guide alimentaire canadien, les jeunes font le tour de stations et discutent de leurs goûts, de leurs souvenirs et des repas partagés. 9 à 10 ans, 45 à 60 min.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#134530">
+
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="assets/favicon-16.png" sizes="16x16" type="image/png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+
+  <link rel="stylesheet" href="styles.css?v=65">
+  <link rel="stylesheet" href="bientot.css?v=3">
+  <link rel="stylesheet" href="theme.css?v=11">
+  <link rel="stylesheet" href="atelier.css?v=11">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <a class="lien-evitement" href="ateliers/faire-le-plein-denergie.html#contenu">Aller au contenu</a>
+
+{% include entete.html %}
+
+  <main id="contenu">
+    <section class="theme-haut atelier-haut" aria-labelledby="titre-atelier">
+      <div class="conteneur">
+        <nav class="fil" aria-label="Fil d’Ariane">
+          <ol>
+            <li><a href="./">Accueil</a></li>
+            <li><a href="sante.html">Santé</a></li>
+            <li><a href="sante.html#alimentation">L’alimentation et les repas partagés</a></li>
+          </ol>
+        </nav>
+        <div class="atelier-haut__grille">
+          <div class="atelier-haut__texte">
+{% include titre-atelier.html %}
+            <p class="theme-haut__texte">{{ page.texte }}</p>
+            <p class="atelier-haut__actions"><a class="bouton bouton--principal bouton--grand" href="ateliers/{{ page.pdf }}" target="_blank" rel="noopener">Ouvrir le PDF</a>{% include bouton-courriel.html atelier=page %}</p>
+          </div>
+          <a class="atelier-haut__apercu atelier-haut__apercu--vertical" href="ateliers/{{ page.pdf }}" target="_blank" rel="noopener">
+          <img src="images/ateliers/{{ page.apercu }}" width="1000" height="1294" alt="Aperçu de la première page de l’atelier&nbsp;: Faire le plein d’énergie" loading="eager">
+        </a>
+        </div>
+        <div class="atelier-haut__bas">
+          <p class="atelier__signature"><span class="atelier__signature-texte"><span class="atelier__auteur">Par Alberta Health Services, Nutrition Services</span><span class="atelier__revision">{% include date-externe.html %}</span></span></p>
+          {% include infos-atelier.html age=page.age niveau=page.niveau groupe=page.groupe duree=page.duree %}
+        </div>
+      </div>
+    </section>
+
+    <div class="conteneur animer">
+      <section aria-labelledby="titre-bref">
+        <h2 id="titre-bref">L’atelier en bref</h2>
+        <dl class="animer__liste">
+          <div><dt>Compétence</dt><dd>{{ page.competence }}</dd></div>
+          <div><dt>Objectifs</dt><dd><ul><li>Expliquer à quoi sert une alimentation variée.</li><li>Parler de ses goûts et de ses habitudes à table.</li><li>Écouter les réponses des autres sans les juger.</li></ul></dd></div>
+          <div><dt>Évaluation</dt><dd>Participation aux échanges et retour en groupe.</dd></div>
+          <div><dt>Matériel requis</dt><dd>{{ page.materiel | replace: "Présentation Faire le plein d’énergie", '<a class="lien lien--souligne" href="https://publicshare.albertahealthservices.ca/assets/info/nutrition/if-nfs-fr-grade-4-fueling-your-body-slides.pdf" target="_blank" rel="noopener">Présentation Faire le plein d’énergie</a>' | replace: "cartes de discussion Au-delà des nutriments", '<a class="lien lien--souligne" href="https://publicshare.albertahealthservices.ca/assets/info/nutrition/if-nfs-fr-grade-4-beyond-the-nutrients-cards.pdf" target="_blank" rel="noopener">cartes de discussion Au-delà des nutriments</a>' }}</dd></div>
+          {% include credits-externe.html titre="Guide à l’intention du personnel enseignant, 4e année" lien="https://publicshare.albertahealthservices.ca/assets/info/nutrition/if-nfs-fr-grade-4-educator-guide.pdf" auteur="Alberta Health Services, Nutrition Services" licence="CC BY-NC-SA 4.0" lien_licence="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.fr" %}
+        </dl>
+      </section>
+      <section aria-labelledby="titre-deroulement">
+        <h2 id="titre-deroulement">Déroulement</h2>
+        <ol class="animer__etapes">
+          <li>Avant l’atelier, découper les cartes et en placer quelques-unes à chaque station.</li>
+          <li>Utiliser la présentation pour expliquer l’assiette du guide alimentaire canadien et le rôle des aliments dans le corps.</li>
+          <li>Former des équipes de trois ou quatre et donner à chacune une station de départ.</li>
+          <li>Laisser environ trois minutes par station pour que chaque jeune puisse répondre. Par exemple&nbsp;: «&nbsp;Quel aliment aimerais-tu apprendre à cuisiner&nbsp;?&nbsp;» «&nbsp;Comment sais-tu que ton corps a faim&nbsp;?&nbsp;»</li>
+          <li>Faire le tour de toutes les stations, puis revenir ensemble sur les réponses.</li>
+        </ol>
+      </section>
+    </div>
+
+{% include autres-ateliers.html %}
+
+    <section class="conteneur" aria-labelledby="titre-partage">
+      <div class="bandeau">
+        <a class="bandeau__lien-illu" href="https://forms.gle/kcJ83u1S3pxpbQCv7" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img class="bandeau__illu" src="images/partage-idees.svg?v=1" width="900" height="857" alt=""></a>
+        <div class="bandeau__texte">
+          <h2 id="titre-partage">Vous avez un atelier qui fonctionne&nbsp;?</h2>
+          <p>Interventhèque mise sur l’entraide entre collègues. Partagez vos fiches ou vos idées, nous les rendrons accessibles gratuitement à toute la communauté.</p>
+        </div>
+        <a class="bouton bouton--clair" href="https://forms.gle/kcJ83u1S3pxpbQCv7" target="_blank" rel="noopener">Partager un atelier</a>
+      </div>
+    </section>
+  </main>
+
+{% include pied-plan.html %}
+
+  <script src="menu.js?v=17"></script>
+</body>
+</html>
