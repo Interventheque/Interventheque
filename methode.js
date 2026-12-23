@@ -6,7 +6,9 @@
   var vues = Array.prototype.slice.call(bloc.querySelectorAll('.exemple__vue'));
   var pause = bloc.querySelector('.exemple__pause');
   var DUREE = 5000;
-  var actuel = 0, enMarche = false, visible = false, minuterie;
+  // L’âge affiché à l’arrivée est celui marqué « est-visible » dans la page
+  var actuel = vues.findIndex(function (v) { return v.classList.contains('est-visible'); });
+  var enMarche = false, visible = false, minuterie;
 
   function montrer(i) {
     actuel = i;
