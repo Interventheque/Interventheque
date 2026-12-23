@@ -66,9 +66,8 @@
   var grille = document.getElementById('liste-ateliers');
   var cartes = grille.querySelectorAll('li:not(.liste__a-venir)');
   var aVenir = grille.querySelectorAll('.liste__a-venir');
-  var lignes = document.querySelectorAll('.notions-liste__theme li');
   var ateliers = fiches.ateliers.map(function (f, i) { return preparer(f, cartes[i]); });
-  var notions = fiches.notions.map(function (f, i) { return preparer(f, lignes[i]); });
+  var notions = fiches.notions.map(function (f) { return preparer(f); });
   var tout = ateliers.concat(notions);
 
   function pointsDuMot(fiche, mot, comparer) {
@@ -279,15 +278,11 @@
     aVenir.forEach(function (li) { li.hidden = actif; });
     grille.hidden = !n;
 
-    // Notions : en cartes si la recherche en trouve, sinon la liste complète par thème.
+    // Notions : en cartes si la recherche en trouve, sinon « Explorer par thème », toujours avec les quatre thèmes, peu importe les filtres.
     var trouvees = mots.length ? notions.filter(function (f) { return f.garde && (!etat.theme || f.theme === etat.theme); })
       .sort(function (a, b) { return b.points - a.points || notions.indexOf(a) - notions.indexOf(b); }) : [];
     montrerNotions(trouvees);
     liste.hidden = trouvees.length > 0;
-    notions.forEach(function (f) { f.li.hidden = !!etat.theme && !mots.length && f.theme !== etat.theme; });
-    document.querySelectorAll('.notions-liste__theme').forEach(function (d) { d.hidden = !d.querySelector('li:not([hidden])'); });
-    // Sur téléphone, seuls les quatre thèmes s’affichent tant qu’on ne choisit pas un thème.
-    liste.classList.toggle('notions-liste--courte', !etat.theme || mots.length > 0);
 
     vide.hidden = n > 0;
     if (!n) {

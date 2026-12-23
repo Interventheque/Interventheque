@@ -129,7 +129,7 @@
 }
 
 /* Références de l’introduction : numéros cliquables en haut, liste discrète repliée au-dessus du pied de page */
-.appel-ref { position: relative; color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+.appel-ref { position: relative; color: inherit; text-decoration: none; }
 .appel-ref::after { content: ""; position: absolute; inset: -12px -11px; }
 .appel-ref:hover { color: #fff; }
 .refs-intro { margin-top: -40px; padding-bottom: 28px; }

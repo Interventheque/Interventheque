@@ -18,7 +18,7 @@
 
   <link rel="stylesheet" href="styles.css?v=65">
   <link rel="stylesheet" href="bientot.css?v=3">
-  <link rel="stylesheet" href="theme.css?v=13">
+  <link rel="stylesheet" href="theme.css?v=14">
   <link rel="stylesheet" href="ateliers.css?v=6">
   <script>document.documentElement.classList.add('js');</script>
 </head>
@@ -135,7 +135,7 @@
 "notions": [{% for t in site.data.themes %}{% assign fichier = t.id | append: ".html" %}{% assign p = site.pages | where: "path", fichier | first %}{% for s in t.sous_themes %}{% capture ancre %}id="{{ s.id }}"{% endcapture %}{% assign definition = p.content | split: ancre | slice: 1, 1 | first | split: 'class="sous-theme__texte">' | slice: 1, 1 | first | split: "</p>" | first %}
 {"lien": "{{ t.id }}.html#{{ s.id }}", "definition": {{ definition | jsonify }}, "titre": {{ s.nom | jsonify }}, "theme": {{ t.id | jsonify }}, "nomTheme": {{ t.nom | jsonify }}, "mots": {{ s.mots | jsonify }}}{% unless forloop.last and forloop.parentloop.last %},{% endunless %}{% endfor %}{% endfor %}]}
   </script>
-  <script src="menu.js?v=17"></script>
-  <script src="recherche.js?v=6"></script>
+  <script src="menu.js?v=18"></script>
+  <script src="recherche.js?v=7"></script>
 </body>
 </html>

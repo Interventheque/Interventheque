@@ -97,6 +97,19 @@ document.querySelectorAll('.bouton-depli').forEach(function (bouton) {
   });
 });
 
+// Un lien vers un titre qui se déplie (methode.html#references) ouvre son panneau.
+(function () {
+  function selonAdresse() {
+    var cible = location.hash.length > 1 && document.getElementById(location.hash.slice(1));
+    var bouton = cible && cible.querySelector(':scope > .bouton-depli');
+    if (!bouton) return;
+    if (bouton.getAttribute('aria-expanded') !== 'true') bouton.click();
+    cible.scrollIntoView();
+  }
+  window.addEventListener('hashchange', selonAdresse);
+  selonAdresse();
+})();
+
 // Sommaire en colonne : le sous-thème visible ressort pendant le défilement.
 (function () {
   var nav = document.querySelector('.sommaire-num');

@@ -41,6 +41,12 @@
 .methode ul { gap: 10px; }
 .methode ul + p, .methode ol + p, .methode .page-legale__tableau + p, .methode .page-legale__encadre + p { margin-top: 14px; }
 .methode .references { list-style: decimal; padding-left: 26px; }
+.methode .references[hidden] { display: none; }
+/* Titre « Références » qui ouvre la liste : garde l’allure d’un titre, avec le chevron des autres boutons */
+.methode .methode__refs { margin: 24px 0 0; }
+.methode .methode__refs-bouton { border: 0; border-radius: 6px; padding: 10px 0; gap: 12px; font-size: inherit; font-weight: inherit; line-height: inherit; color: inherit; text-align: left; }
+.methode .methode__refs-bouton::after { flex: none; width: 9px; height: 9px; }
+.methode .methode__refs-bouton:hover, .methode .methode__refs-bouton[aria-expanded="true"], .methode .methode__refs-bouton[aria-expanded="true"]:hover { background: none; color: var(--vert); }
 .methode tbody th { width: 150px; }
 .methode__niveau { display: block; font-size: 13px; font-weight: 400; color: var(--texte-2); }
 .methode .page-legale__corps > h3 { font-size: 18px; margin: 24px 0 8px; }
