@@ -23,7 +23,10 @@
 .atelier-haut__apercu img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 /* PDF vertical : ajouter la classe atelier-haut__apercu--vertical ; même cadre, on voit le haut de la page */
 .atelier-haut__apercu--vertical { background: #A9CDB6; }
-.atelier-haut__apercu--vertical img { inset: auto; left: 50%; top: 26px; width: 62%; height: auto; transform: translateX(-50%); border-radius: 6px 6px 0 0; }
+.atelier-haut__apercu--vertical img { inset: auto; left: 50%; top: 26px; width: 62%; height: auto; transform: translateX(-50%); border-radius: 6px 6px 0 0; transition: transform .2s; }
+/* Au survol, seule la fiche monte ; l’encadré reste en place */
+.atelier-haut__apercu--vertical:hover { transform: none; }
+.atelier-haut__apercu--vertical:hover img { transform: translate(-50%, -6px); }
 
 /* Atelier offert à plusieurs âges : la rangée d’âges et l’aperçu forment un seul rectangle */
 .atelier-haut [hidden], .animer[hidden] { display: none; }
@@ -36,9 +39,7 @@
 /* Quatre âges ou plus : « ans » seulement sur l’âge choisi */
 .versions--serrees .versions__ages a:not([aria-current="true"]) .versions__ans { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .versions .atelier-haut__apercu { flex: 1 0 auto; min-height: 0; margin-top: -1px; border-radius: 0 0 12px 12px; }
-.versions .atelier-haut__apercu:hover { transform: none; }
-.versions .atelier-haut__apercu img { top: 12px; transition: transform .2s; }
-.versions .atelier-haut__apercu:hover img { transform: translate(-50%, -5px); }
+.versions .atelier-haut__apercu img { top: 12px; }
 
 .atelier-haut__bas { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px 32px; margin-top: 40px; padding-block: 20px 24px; border-top: 1px solid rgba(246, 243, 236, .18); }
 .atelier-haut .atelier__avatar { width: 44px; height: 44px; border: 0; background: var(--creme); }
