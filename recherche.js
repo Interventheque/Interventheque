@@ -114,15 +114,29 @@
     }
     return { bornes: null, reste: texte };
   }
-  function versions(fiche, age) {
-    return fiche.versions.filter(function (v) { return seCroisent(age, bornes(v.age)); });
+
+  /* ---- Filtres : c = { age: bornes, theme, duree, materiel } ; un critère vide laisse tout passer ---- */
+  function nomDuree(id) { return fiches.durees.filter(function (d) { return d.id === id; })[0].nom; }
+  // Âge et durée : la même version de l’atelier doit convenir aux deux.
+  function versionConvient(v, c) {
+    return (!c.age || seCroisent(c.age, bornes(v.age))) && (!c.duree || v.duree === nomDuree(c.duree));
   }
-  function convient(fiche, age) {
-    if (!age) return true;
-    return fiche.versions.length ? versions(fiche, age).length > 0 : seCroisent(age, bornes(fiche.age));
+  function versions(fiche, c) { return fiche.versions.filter(function (v) { return versionConvient(v, c); }); }
+  function convient(fiche, c) {
+    return (!c.theme || fiche.theme === c.theme) && (!c.materiel || (fiche.materiel || []).indexOf(c.materiel) >= 0)
+      && (fiche.versions.length ? versions(fiche, c).length > 0 : versionConvient(fiche, c));
+  }
+  /* ---- Tri : selon la version qui convient, s’il y en a plusieurs ---- */
+  function rangDuree(d) { return fiches.durees.map(function (x) { return x.nom; }).indexOf(d); }
+  function cleDeTri(fiche, tri, c) {
+    var liste = fiche.versions.length ? versions(fiche, c) : [fiche];
+    return Math.min.apply(null, liste.map(function (v) {
+      var b = bornes(v.age);
+      return tri === 'age' ? b.min * 100 + b.max : rangDuree(v.duree);
+    }));
   }
 
-  /* ---- Carte : avec un âge choisi, un atelier à plusieurs versions montre et ouvre la bonne ---- */
+  /* ---- Carte : avec un âge ou une durée choisis, un atelier à plusieurs versions montre et ouvre la bonne ---- */
   ateliers.forEach(function (f) {
     if (!f.versions.length) return;
     var img = f.li.querySelector('.carte__apercu');
@@ -147,11 +161,12 @@
   var bloc = document.getElementById('notions-trouvees');
   var plus = document.querySelector('.notions-trouvees__plus');
   var vide = document.querySelector('.liste__vide');
-  var effacer = document.querySelector('.liste__effacer');
-  var etat = { age: '', theme: '' };
+  var effacer = document.querySelector('.liste__entete .liste__effacer');
+  var FILTRES = ['age', 'theme', 'duree', 'materiel'];
+  var etat = { age: '', theme: '', duree: '', materiel: '', tri: '' };
 
   /* Menus des filtres : un seul ouvert à la fois ; Échap ou un clic ailleurs le ferme. */
-  var menus = Array.prototype.slice.call(document.querySelectorAll('.filtre__bouton'));
+  var menus = Array.prototype.slice.call(document.querySelectorAll('.filtre > .filtre__bouton'));
   function choixDe(menu) { return document.getElementById(menu.getAttribute('aria-controls')); }
   function ouvrir(menu) {
     menus.forEach(function (m) {
@@ -172,7 +187,34 @@
   document.addEventListener('keydown', function (e) {
     var ouvert = menus.filter(function (m) { return m.getAttribute('aria-expanded') === 'true'; })[0];
     if (e.key === 'Escape' && ouvert) { ouvrir(null); ouvert.focus(); }
+    else if (e.key === 'Escape' && !fond.hidden) fermerPanneau();
+    // Le clavier reste dans le panneau tant qu’il est ouvert.
+    else if (e.key === 'Tab' && !fond.hidden) {
+      var arrets = Array.prototype.filter.call(panneau.querySelectorAll('button'), function (b) { return b.offsetParent && !b.disabled; });
+      var bout = e.shiftKey ? arrets[0] : arrets[arrets.length - 1];
+      if (document.activeElement === bout) { e.preventDefault(); (e.shiftKey ? arrets[arrets.length - 1] : arrets[0]).focus(); }
+    }
   });
+
+  /* Téléphone : les filtres dans un panneau au bas de l’écran */
+  var panneau = document.getElementById('panneau-filtres');
+  var fond = document.querySelector('.filtres__fond');
+  var ouvrirPanneau = document.querySelector('.filtres__ouvrir');
+  var voir = document.querySelector('.filtres__voir');
+  function basculer(ouvert) {
+    fond.hidden = !ouvert;
+    panneau.classList.toggle('filtres__panneau--ouvert', ouvert);
+    panneau.setAttribute('role', ouvert ? 'dialog' : 'group');
+    if (ouvert) panneau.setAttribute('aria-modal', 'true'); else panneau.removeAttribute('aria-modal');
+    ouvrirPanneau.setAttribute('aria-expanded', String(ouvert));
+    document.documentElement.classList.toggle('sans-defilement', ouvert);
+    ouvrir(null);
+  }
+  function fermerPanneau() { basculer(false); ouvrirPanneau.focus(); }
+  ouvrirPanneau.addEventListener('click', function () { basculer(true); panneau.querySelector('.filtres__fermer').focus(); });
+  [fond, voir, panneau.querySelector('.filtres__fermer')].forEach(function (e) { e.addEventListener('click', fermerPanneau); });
+  // Tablette tournée ou fenêtre agrandie : retour aux menus sur une ligne.
+  window.matchMedia('(min-width: 761px)').addEventListener('change', function (e) { if (e.matches && !fond.hidden) basculer(false); });
   document.querySelector('.filtres').hidden = false;
 
   function afficher() {
@@ -181,17 +223,19 @@
     var mots = decouper(ecrit.reste);
     noter(mots);
 
-    var visibles = ateliers.filter(function (f) { return f.garde && convient(f, age) && (!etat.theme || f.theme === etat.theme); });
+    var criteres = { age: age, theme: etat.theme, duree: etat.duree, materiel: etat.materiel };
+    var visibles = ateliers.filter(function (f) { return f.garde && convient(f, criteres); });
     ateliers.forEach(function (f) {
       f.li.hidden = visibles.indexOf(f) < 0;
       if (!f.montrer) return;
       // Plusieurs versions possibles (« ados », « 12 ans ») : la carte garde l’étendue complète.
-      var v = age ? versions(f, age) : [];
+      var v = age || etat.duree ? versions(f, criteres) : [];
       f.montrer(v.length === 1 ? v[0] : null);
     });
-    // Les plus pertinents d’abord ; à égalité, l’ordre de départ (les plus récents).
-    visibles.concat(ateliers.filter(function (f) { return f.li.hidden; }))
-      .sort(function (a, b) { return b.points - a.points || ateliers.indexOf(a) - ateliers.indexOf(b); })
+    // Le tri choisi ; à égalité ou sans tri, les plus pertinents, puis l’ordre de départ (les plus récents).
+    visibles.forEach(function (f) { f.cle = etat.tri ? cleDeTri(f, etat.tri, criteres) : 0; });
+    visibles.sort(function (a, b) { return a.cle - b.cle || b.points - a.points || ateliers.indexOf(a) - ateliers.indexOf(b); })
+      .concat(ateliers.filter(function (f) { return f.li.hidden; }))
       .forEach(function (f) { grille.insertBefore(f.li, aVenir[0] || null); });
 
     // Âge écrit dans la recherche : le menu affiche la même tranche.
@@ -201,13 +245,18 @@
       ageChoisi = t ? t.id : '';
     }
     boutons.forEach(function (b) {
-      var v = b.dataset.valeur, parAge = b.dataset.filtre === 'age';
-      var choisi = v === (parAge ? ageChoisi : etat.theme);
-      // Nombre d’ateliers avec ce choix, selon la recherche et l’autre filtre.
-      var nombre = ateliers.filter(function (f) {
-        return f.garde && convient(f, parAge ? trancheDe(v) : age) && (parAge ? !etat.theme || f.theme === etat.theme : !v || f.theme === v);
-      }).length;
+      var filtre = b.dataset.filtre, v = b.dataset.valeur;
+      var choisi = v === (filtre === 'age' ? ageChoisi : etat[filtre]);
       b.setAttribute('aria-pressed', String(choisi));
+      if (filtre === 'tri') {
+        // Pendant une recherche, l’ordre de départ est la pertinence.
+        if (!v) b.firstElementChild.textContent = mots.length ? 'Les plus pertinents' : 'Les plus récents';
+        return;
+      }
+      // Nombre d’ateliers avec ce choix, selon la recherche et les autres filtres.
+      var c = Object.assign({}, criteres);
+      c[filtre] = filtre === 'age' ? trancheDe(v) : v;
+      var nombre = ateliers.filter(function (f) { return f.garde && convient(f, c); }).length;
       b.disabled = !!v && !choisi && !nombre;
       b.querySelector('.filtre__nombre').textContent = nombre;
     });
@@ -218,8 +267,13 @@
       m.classList.toggle('filtre__bouton--actif', !!valeur);
     });
 
-    var actif = !!(champ.value.trim() || etat.age || etat.theme);
+    var choisis = FILTRES.filter(function (x) { return x === 'age' ? age : etat[x]; }).length;
+    var actif = !!(champ.value.trim() || choisis);
     var n = visibles.length;
+    ouvrirPanneau.lastElementChild.textContent = 'Filtrer' + (choisis ? ' (' + choisis + ')' : '');
+    ouvrirPanneau.classList.toggle('filtre__bouton--actif', !!choisis);
+    voir.textContent = n ? 'Voir ' + n + (n > 1 ? ' ateliers' : ' atelier') : 'Aucun atelier';
+    panneau.querySelector('.filtres__effacer').hidden = !choisis;
     var cherche = nettoyer(ecrit.reste);
     var pour = mots.length ? ' pour «\u00a0' + cherche + '\u00a0»' : '';
     var titreNeuf = !actif ? 'Tous les ateliers' : (n ? n + (n > 1 ? ' ateliers' : ' atelier') : 'Aucun atelier') + pour;
@@ -290,19 +344,17 @@
   /* ---- Adresse ---- */
   function lire() {
     var h = location.hash.slice(1);
-    if (h && !/^(q|age|theme)=/.test(h)) return false; // une ancre, comme « Aller au contenu »
+    if (h && !/^(q|age|theme|duree|materiel|tri)=/.test(h)) return false; // une ancre, comme « Aller au contenu »
     var p = new URLSearchParams(h);
     champ.value = p.get('q') || '';
     var existe = function (filtre, v) { return boutons.some(function (b) { return b.dataset.filtre === filtre && b.dataset.valeur === v; }) ? v : ''; };
-    etat.age = existe('age', p.get('age') || '');
-    etat.theme = existe('theme', p.get('theme') || '');
+    FILTRES.concat('tri').forEach(function (x) { etat[x] = existe(x, p.get(x) || ''); });
     return true;
   }
   function ecrire() {
     var p = new URLSearchParams();
     if (champ.value.trim()) p.set('q', champ.value.trim());
-    if (etat.age) p.set('age', etat.age);
-    if (etat.theme) p.set('theme', etat.theme);
+    FILTRES.concat('tri').forEach(function (x) { if (etat[x]) p.set(x, etat[x]); });
     var h = p.toString();
     history.replaceState(null, '', location.pathname + location.search + (h ? '#' + h : ''));
   }
@@ -321,7 +373,13 @@
       menus.filter(function (m) { return choixDe(m).contains(b); })[0].focus();
     });
   });
-  effacer.addEventListener('click', function () { champ.value = ''; etat.age = etat.theme = ''; changer(); champ.focus(); });
+  function sansFiltres() { FILTRES.forEach(function (x) { etat[x] = ''; }); }
+  effacer.addEventListener('click', function () { champ.value = ''; sansFiltres(); changer(); champ.focus(); });
+  // Dans le panneau, on efface les filtres sans perdre les mots cherchés.
+  panneau.querySelector('.filtres__effacer').addEventListener('click', function () {
+    champ.value = nettoyer(ageEcrit(champ.value).reste);
+    sansFiltres(); changer(); ouvrir(null); voir.focus();
+  });
   window.addEventListener('hashchange', function () { if (lire()) afficher(); });
   lire();
   afficher();

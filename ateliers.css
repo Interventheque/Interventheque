@@ -32,6 +32,11 @@
 /* Aucun atelier pour l’instant, avec la recherche ou l’autre filtre en cours */
 .filtre__choix button:disabled { background: none; color: rgba(74, 90, 81, .75); cursor: default; }
 
+/* Ordinateur et tablette : les menus sur une ligne, le tri à droite */
+.filtres__panneau { display: contents; }
+.filtres__ouvrir, .filtres__tete, .filtres__bas, .filtres__fond { display: none; }
+.filtre--tri { margin-left: auto; }
+
 /* Résultats */
 .liste__entete { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 20px; margin-bottom: 16px; }
 .liste__entete h2, .notions-liste h2 { font-size: 28px; line-height: 1.2; overflow-wrap: anywhere; }
@@ -74,6 +79,23 @@
   .notions-trouvees { margin-top: 44px; }
   .liste__vide { font-size: 16px; }
   .filtres { margin-bottom: 26px; gap: 8px; }
+  .filtre--tri { margin-left: 0; }
+  /* Téléphone : bouton « Filtrer » et panneau au bas de l’écran */
+  .filtres__ouvrir { display: inline-flex; }
+  .filtres__fond { display: block; position: fixed; inset: 0; z-index: 90; background: rgba(12, 30, 21, .5); }
+  .filtres__panneau { display: none; }
+  .filtres__panneau--ouvert { display: block; position: fixed; inset: auto 0 0; z-index: 91; max-height: 88vh; max-height: 88dvh; overflow-y: auto; overscroll-behavior: contain;
+    padding: 0 20px; background: var(--carte); border-radius: 18px 18px 0 0; }
+  .filtres__tete { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; justify-content: space-between; padding: 14px 0 8px; background: var(--carte); }
+  .filtres__tete p { font: 400 22px/1.2 var(--titres); }
+  .filtres__fermer { display: grid; place-items: center; width: 44px; height: 44px; margin-right: -13px; padding: 0; border: 0; background: none; color: var(--encre); cursor: pointer; }
+  .filtres__panneau .filtre { border-top: 1px solid rgba(23, 33, 28, .12); }
+  .filtres__panneau .filtre__bouton { display: flex; justify-content: space-between; width: 100%; min-height: 54px; padding: 0; border: 0; border-radius: 0; background: none; font-size: 16px; }
+  .filtres__panneau .filtre__bouton--actif { color: var(--vert); }
+  .filtres__panneau .filtre__choix { position: static; width: auto; max-width: none; padding: 0 0 12px; border: 0; border-radius: 0; box-shadow: none; }
+  .filtres__bas { position: sticky; bottom: 0; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 0 max(16px, env(safe-area-inset-bottom)); border-top: 1px solid rgba(23, 33, 28, .12); background: var(--carte); }
+  .filtres__voir { margin-left: auto; }
+  .sans-defilement { overflow: hidden; }
   .notions-liste { margin-top: 48px; }
 }
 @media (max-width: 560px) {

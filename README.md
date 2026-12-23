@@ -8,7 +8,7 @@ Le site est fait en HTML et CSS tout simples (palette Pousse), publié avec GitH
 - `emotions.html` : la page du thème Émotions
 - `ateliers.html` : la page « Ateliers et outils » (recherche, filtres, notions). Son nom se change dans `_config.yml` (`nom_page_ateliers`)
 - `recherche.js` : la recherche et les filtres. Tout se passe dans le navigateur : ce qu’on cherche reste après le `#` de l’adresse et n’est envoyé à aucun serveur
-- `_data/themes.yml` : thèmes et sous-thèmes de la recherche, avec leurs mots-clés. `_data/ages.yml` : tranches d’âge des filtres
+- `_data/themes.yml` : thèmes et sous-thèmes de la recherche, avec leurs mots-clés. `_data/ages.yml`, `durees.yml`, `materiel.yml` et `tris.yml` : choix des autres menus
 - `bientot.html` : la page « Bientôt » pour les sections pas encore prêtes
 - `404.html` : la page affichée quand une adresse n’existe pas
 - `apropos.html` : la page À propos
@@ -40,6 +40,7 @@ Pour changer le menu ou le pied de page, il suffit de modifier le fichier dans `
    - `auteur` : `l’équipe d’Interventhèque`, ou l'organisme pour une ressource externe. À omettre pour un atelier de la communauté : le courriel dit alors « Partagé par un·e membre de la communauté »
    - `publication` : pour une ressource externe, le mois et l'année de publication par l'organisme (ex. `août 2025`) ; affichés sous l'auteur et dans « Crédits et licence »
    - `licence` : seulement si ce n'est pas CC BY-NC-SA 4.0
+   - `filtres_materiel` : pour le filtre Matériel, `sans-ecran` (ni vidéo, ni capsule, ni diaporama) et `rien-a-imprimer`, selon l'atelier (ex. `[sans-ecran, rien-a-imprimer]`, ou `[]`)
    - `type_ressource` : `atelier`, ou `outil` pour un petit outil, comme un questionnaire. Pas encore affiché
 3. Atelier offert à plusieurs âges : copier plutôt `prendre-soin-de-soi.html` et remplir `versions` (une entrée par tranche d'âge). `age` et `duree` donnent alors l'étendue complète, et la carte affiche le nombre de versions.
 
@@ -50,11 +51,12 @@ La section « Autres ateliers » au bas des pages d’atelier aussi (`{% include
 
 Dans les menus Âge et Thème de la page « Ateliers et outils », un choix sans atelier reste gris.
 
-### Ajouter un filtre (durée, type, matériel…)
+### Ajouter un filtre (type, groupe…)
 
-1. Ajouter le champ à la fiche de chaque atelier (ou à chaque version, si la réponse change selon l'âge).
-2. `ateliers.html` : copier un bloc `<div class="filtre">`, changer `choix-…` et `data-filtre`, puis ajouter le champ aux fiches lues par la recherche, au bas de la page.
-3. `recherche.js` : ajouter le filtre à `etat`, à la sélection des ateliers, au calcul des nombres et à l'adresse (`lire` et `ecrire`).
-4. À partir de quatre filtres, les regrouper sur téléphone dans un panneau ouvert par un bouton « Filtrer » (maquette A, `page-ateliers/idees-filtres.png` dans les fichiers du projet).
+Filtres en place : Âge, Thème, Durée, Matériel, et le menu Trier.
+
+1. Créer la liste des choix dans `_data/` (`id` et `nom`, comme `_data/materiel.yml`), puis ajouter le champ à la fiche de chaque atelier (ou à chaque version, si la réponse change selon l'âge).
+2. `ateliers.html` : ajouter une ligne `{% include menu-filtre.html … %}` dans le panneau, puis le champ dans les fiches lues par la recherche, au bas de la page.
+3. `recherche.js` : ajouter le filtre à `FILTRES`, `etat`, `criteres` et `convient`. Les nombres, l'adresse et le panneau du téléphone suivent tout seuls.
 
 Pour ajouter ou renommer un sous-thème : modifier la page du thème, puis `_data/themes.yml`. La définition affichée dans les résultats de recherche est lue directement dans la page du thème.

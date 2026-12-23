@@ -1,0 +1,3 @@
+# Choix du menu « Trier » de la page « Ateliers et outils », en plus de l'ordre de départ (les plus récents).
+- { id: "age", nom: "Des plus jeunes aux plus vieux" }
+- { id: "duree", nom: "Les plus courts d’abord" }

@@ -1,0 +1,5 @@
+# Choix du filtre « Matériel » de la page « Ateliers et outils ». Chaque fiche liste les siens dans `filtres_materiel`.
+# sans-ecran : l'atelier se fait sans vidéo, capsule ni diaporama à projeter.
+# rien-a-imprimer : rien à imprimer pour l'animer (une feuille facultative ne compte pas).
+- { id: "sans-ecran", nom: "Sans écran" }
+- { id: "rien-a-imprimer", nom: "Rien à imprimer" }

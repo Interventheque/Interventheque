@@ -1,0 +1,8 @@
+# Durées des ateliers, de la plus courte à la plus longue (filtre et tri de la page « Ateliers et outils »).
+# Le nom doit être identique au champ `duree` des fiches.
+- { id: "moins-de-15-min", nom: "Moins de 15 min" }
+- { id: "15-a-30-min", nom: "15 à 30 min" }
+- { id: "30-a-45-min", nom: "30 à 45 min" }
+- { id: "45-a-60-min", nom: "45 à 60 min" }
+- { id: "plus-de-60-min", nom: "Plus de 60 min" }
+- { id: "plusieurs-rencontres", nom: "Plusieurs rencontres" }

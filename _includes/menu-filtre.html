@@ -1,0 +1,9 @@
+{% comment %} Menu de la page « Ateliers et outils ». Paramètres : id, nom, tous (premier choix), choix (liste avec id et nom), unite, sans_nombre. {% endcomment %}<div class="filtre filtre--{{ include.id }}">
+          <button class="filtre__bouton" type="button" aria-expanded="false" aria-controls="choix-{{ include.id }}"><span data-nom="{{ include.nom }}">{{ include.nom }}</span><svg class="menu__fleche" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.5 4.5 L6 8 L9.5 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <div class="filtre__choix" id="choix-{{ include.id }}" role="group" aria-label="{{ include.nom }}" hidden>
+            <button type="button" data-filtre="{{ include.id }}" data-valeur="" aria-pressed="true"><span>{{ include.tous }}</span>{% unless include.sans_nombre %}<span class="filtre__nombre"></span>{% endunless %}</button>
+{% for c in include.choix %}
+            <button type="button" data-filtre="{{ include.id }}" data-valeur="{{ c.id }}" aria-pressed="false"><span>{% if include.unite %}{{ c.nom | replace: " ", "&nbsp;" }}&nbsp;{{ include.unite }}{% else %}{{ c.nom }}{% endif %}</span>{% unless include.sans_nombre %}<span class="filtre__nombre"></span>{% endunless %}</button>
+{% endfor %}
+          </div>
+        </div>
