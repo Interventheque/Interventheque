@@ -1,0 +1,120 @@
+---
+# Fiche de l'atelier : remplit l'accueil et la page de thème
+type_page: atelier
+titre: "Boire de l’eau"
+theme: sante
+sous_theme: alimentation
+age: "5 à 6"
+duree: "15 à 30 min"
+apercu: "boire-de-leau-apercu.webp?v=1"
+apercu_vertical: true
+publie: "2026-12-23 06:30"
+type_ressource: atelier
+texte: "En remplissant cinq verres d’eau devant le groupe, les enfants voient d’un coup d’œil la quantité d’eau dont leur corps a besoin en une journée."
+competence: "Comprendre pourquoi le corps a besoin d’eau."
+niveau: "maternelle 5&nbsp;ans"
+groupe: "Groupe-classe ou petits groupes"
+materiel: "Cinq verres d’environ 250&nbsp;ml, une ou plusieurs cruches d’eau, un grand bol transparent ou un verre doseur, un bac ou un plateau, de l’essuie-tout."
+pdf: "Boire-de-leau_5-6-ans_Alberta-Health-Services.pdf"
+auteur: "Alberta Health Services, Nutrition Services"
+publication: "septembre 2025"
+licence: "CC BY-NC-SA 4.0"
+# Mots-clés de la recherche : jamais affichés, mais visibles dans le code (rien de privé)
+mots_cles: "eau, hydratation, soif, boire, verre, corps, santé, expérience, démonstration, plantes, animaux"
+---
+<!doctype html>
+<html lang="fr-CA">
+<head>
+  <meta charset="utf-8">
+  <base href="../">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Interventhèque&nbsp;: Boire de l’eau</title>
+  <meta name="description" content="En remplissant cinq verres d’eau devant le groupe, les enfants voient d’un coup d’œil la quantité d’eau dont leur corps a besoin en une journée. 5 à 6 ans, 15 à 30 min.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#134530">
+
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="assets/favicon-16.png" sizes="16x16" type="image/png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+
+  <link rel="stylesheet" href="styles.css?v=65">
+  <link rel="stylesheet" href="bientot.css?v=3">
+  <link rel="stylesheet" href="theme.css?v=11">
+  <link rel="stylesheet" href="atelier.css?v=11">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <a class="lien-evitement" href="ateliers/boire-de-leau.html#contenu">Aller au contenu</a>
+
+{% include entete.html %}
+
+  <main id="contenu">
+    <section class="theme-haut atelier-haut" aria-labelledby="titre-atelier">
+      <div class="conteneur">
+        <nav class="fil" aria-label="Fil d’Ariane">
+          <ol>
+            <li><a href="./">Accueil</a></li>
+            <li><a href="sante.html">Santé</a></li>
+            <li><a href="sante.html#alimentation">L’alimentation et les repas partagés</a></li>
+          </ol>
+        </nav>
+        <div class="atelier-haut__grille">
+          <div class="atelier-haut__texte">
+{% include titre-atelier.html %}
+            <p class="theme-haut__texte">{{ page.texte }}</p>
+            <p class="atelier-haut__actions"><a class="bouton bouton--principal bouton--grand" href="ateliers/{{ page.pdf }}" target="_blank" rel="noopener">Ouvrir le PDF</a>{% include bouton-courriel.html atelier=page %}</p>
+          </div>
+          <a class="atelier-haut__apercu atelier-haut__apercu--vertical" href="ateliers/{{ page.pdf }}" target="_blank" rel="noopener">
+          <img src="images/ateliers/{{ page.apercu }}" width="1000" height="1294" alt="Aperçu de la première page de l’atelier&nbsp;: Boire de l’eau" loading="eager">
+        </a>
+        </div>
+        <div class="atelier-haut__bas">
+          <p class="atelier__signature"><span class="atelier__signature-texte"><span class="atelier__auteur">Par Alberta Health Services, Nutrition Services</span><span class="atelier__revision">{% include date-externe.html %}</span></span></p>
+          {% include infos-atelier.html age=page.age niveau=page.niveau groupe=page.groupe duree=page.duree %}
+        </div>
+      </div>
+    </section>
+
+    <div class="conteneur animer">
+      <section aria-labelledby="titre-bref">
+        <h2 id="titre-bref">L’atelier en bref</h2>
+        <dl class="animer__liste">
+          <div><dt>Compétence</dt><dd>{{ page.competence }}</dd></div>
+          <div><dt>Objectifs</dt><dd><ul><li>Nommer une façon dont le corps perd de l’eau.</li><li>Montrer la quantité d’eau suggérée pour une journée.</li><li>Nommer d’autres êtres vivants qui ont besoin d’eau.</li></ul></dd></div>
+          <div><dt>Évaluation</dt><dd>Réponses à l’oral, pendant la discussion.</dd></div>
+          <div><dt>Matériel requis</dt><dd>{{ page.materiel }}</dd></div>
+          {% include credits-externe.html titre="Guide à l’intention du personnel enseignant, maternelle" lien="https://publicshare.albertahealthservices.ca/assets/info/nutrition/if-nfs-fr-k-educator-guide.pdf" auteur="Alberta Health Services, Nutrition Services" licence="CC BY-NC-SA 4.0" lien_licence="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.fr" %}
+        </dl>
+      </section>
+      <section aria-labelledby="titre-deroulement">
+        <h2 id="titre-deroulement">Déroulement</h2>
+        <ol class="animer__etapes">
+          <li>Placer cinq verres vides devant le groupe. Si le groupe est nombreux, former des équipes de deux à cinq enfants avec cinq verres chacune.</li>
+          <li>Expliquer que le corps perd de l’eau quand on transpire, qu’on respire ou qu’on va aux toilettes, et qu’il faut la remplacer chaque jour.</li>
+          <li>Remplir un premier verre, puis inviter quatre enfants à remplir les autres. Le guide suggère environ cinq verres par jour, soit 1 250&nbsp;ml.</li>
+          <li>Verser les cinq verres dans le grand bol pour voir toute l’eau d’une journée.</li>
+          <li>Demander&nbsp;: «&nbsp;Quoi d’autre a besoin d’eau pour grandir&nbsp;?&nbsp;» Parler des animaux, des arbres, des fleurs, des légumes et des fruits.</li>
+        </ol>
+      </section>
+    </div>
+
+{% include autres-ateliers.html %}
+
+    <section class="conteneur" aria-labelledby="titre-partage">
+      <div class="bandeau">
+        <a class="bandeau__lien-illu" href="https://forms.gle/kcJ83u1S3pxpbQCv7" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img class="bandeau__illu" src="images/partage-idees.svg?v=1" width="900" height="857" alt=""></a>
+        <div class="bandeau__texte">
+          <h2 id="titre-partage">Vous avez un atelier qui fonctionne&nbsp;?</h2>
+          <p>Interventhèque mise sur l’entraide entre collègues. Partagez vos fiches ou vos idées, nous les rendrons accessibles gratuitement à toute la communauté.</p>
+        </div>
+        <a class="bouton bouton--clair" href="https://forms.gle/kcJ83u1S3pxpbQCv7" target="_blank" rel="noopener">Partager un atelier</a>
+      </div>
+    </section>
+  </main>
+
+{% include pied-plan.html %}
+
+  <script src="menu.js?v=17"></script>
+</body>
+</html>
