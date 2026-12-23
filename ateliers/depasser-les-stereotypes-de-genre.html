@@ -1,0 +1,125 @@
+---
+# Fiche de l'atelier : remplit l'accueil et la page de thème
+type_page: atelier
+titre: "Dépasser les stéréotypes de genre"
+theme: connaissance-de-soi
+sous_theme: identite-genre
+theme_2: communication-relations
+sous_theme_2: respect
+age: "7 à 8"
+duree: "Plusieurs séances"
+apercu: "depasser-les-stereotypes-de-genre-apercu.webp?v=1"
+apercu_vertical: true
+publie: "2026-12-23 22:58"
+type_ressource: atelier
+texte: "Les jeunes choisissent des cadeaux pour Elisa et Tarek, découvrent leurs vrais goûts, puis revoient leur liste sans se fier aux idées toutes faites."
+competence: "Établir des relations saines et égalitaires."
+niveau: "2<sup>e</sup>&nbsp;année"
+groupe: "Grand groupe (11 jeunes et plus)"
+materiel: "Grandes feuilles et crayons, portraits d’Elisa et de Tarek (p. 39 du PDF), court-métrage «&nbsp;Le jouet&nbsp;» (site Genrimages) et tableau de Philippe de Champaigne (p. 36) à projeter."
+lien_pdf: "https://eduscol.education.gouv.fr/sites/default/files/document/2026livretaccompagnementevarce1-127397.pdf#page=31"
+auteur: "ministère de l’Éducation nationale (France), éduscol"
+publication: "juin 2026"
+licence: "Licence Ouverte&nbsp;2.0"
+# Mots-clés de la recherche : jamais affichés, mais visibles dans le code (rien de privé)
+mots_cles: "fille, garçon, jouets, rose et bleu, préjugés, discrimination, moqueries, égalité, cadeau, anniversaire, sexisme, publicité"
+---
+<!doctype html>
+<html lang="fr-CA">
+<head>
+  <meta charset="utf-8">
+  <base href="../">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Interventhèque&nbsp;: Dépasser les stéréotypes de genre</title>
+  <meta name="description" content="Les jeunes choisissent des cadeaux pour Elisa et Tarek, découvrent leurs vrais goûts, puis revoient leur liste sans se fier aux idées toutes faites. 7 à 8 ans, Plusieurs séances.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#134530">
+
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="assets/favicon-16.png" sizes="16x16" type="image/png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+
+  <link rel="stylesheet" href="styles.css?v=67">
+  <link rel="stylesheet" href="bientot.css?v=3">
+  <link rel="stylesheet" href="theme.css?v=16">
+  <link rel="stylesheet" href="atelier.css?v=13">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <a class="lien-evitement" href="ateliers/depasser-les-stereotypes-de-genre.html#contenu">Aller au contenu</a>
+
+{% include entete.html %}
+
+  <main id="contenu">
+    <section class="theme-haut atelier-haut" aria-labelledby="titre-atelier">
+      <div class="conteneur">
+        <nav class="fil" aria-label="Fil d’Ariane">
+          <ol>
+            <li><a href="./">Accueil</a></li>
+            <li><a href="connaissance-de-soi.html">Connaissance de soi</a></li>
+            <li><a href="connaissance-de-soi.html#identite-genre">L’identité de genre</a></li>
+          </ol>
+        </nav>
+        <div class="atelier-haut__grille">
+          <div class="atelier-haut__texte">
+{% include titre-atelier.html %}
+            <p class="theme-haut__texte">{{ page.texte }}</p>
+            <p class="atelier-haut__actions"><a class="bouton bouton--principal bouton--grand" href="{{ page.lien_pdf }}" target="_blank" rel="noopener">Ouvrir le PDF</a>{% include bouton-courriel.html atelier=page %}</p>
+          </div>
+          <a class="atelier-haut__apercu atelier-haut__apercu--vertical" href="{{ page.lien_pdf }}" target="_blank" rel="noopener">
+          <img src="images/ateliers/{{ page.apercu }}" width="1000" height="1413" alt="Aperçu de la première page de la séance «&nbsp;Promouvoir des relations égalitaires&nbsp;» d’éduscol." loading="eager">
+        </a>
+        </div>
+        <div class="atelier-haut__bas">
+          <p class="atelier__signature"><span class="atelier__signature-texte"><span class="atelier__auteur">Par le ministère de l’Éducation nationale (France), éduscol</span><span class="atelier__revision">{% include date-externe.html %}</span></span></p>
+          {% include infos-atelier.html age=page.age niveau=page.niveau groupe=page.groupe duree=page.duree %}
+        </div>
+      </div>
+    </section>
+
+    <div class="conteneur animer">
+      <section aria-labelledby="titre-bref">
+        <h2 id="titre-bref">L’atelier en bref</h2>
+        <dl class="animer__liste">
+          <div><dt>Compétence</dt><dd>{{ page.competence }}</dd></div>
+          <div><dt>Objectifs</dt><dd><ul><li>Reconnaître un stéréotype de genre dans un choix de jouets ou de couleurs.</li><li>Expliquer comment un stéréotype peut limiter ou blesser quelqu’un.</li><li>Choisir un cadeau selon les goûts de la personne.</li></ul></dd></div>
+          <div><dt>Évaluation</dt><dd>Comparaison des deux listes de cadeaux et message à retenir.</dd></div>
+          <div><dt>Matériel requis</dt><dd>{{ page.materiel }}</dd></div>
+          {% include touche-aussi.html %}
+          {% include credits-externe.html intro="Séance de l’axe&nbsp;3 (p.&nbsp;31 à 42) du" titre="Livret d’accompagnement en éducation à la vie affective et relationnelle, CE1" lien="https://eduscol.education.gouv.fr/sites/default/files/document/2026livretaccompagnementevarce1-127397.pdf" auteur="éduscol" licence=page.licence lien_licence="https://www.data.gouv.fr/pages/legal/licences/etalab-2.0" original="Le PDF s’ouvre sur le site de l’organisme." %}
+        </dl>
+      </section>
+      <section aria-labelledby="titre-deroulement">
+        <h2 id="titre-deroulement">Déroulement</h2>
+        <ol class="animer__etapes">
+          <li>Convenir des règles d’échange&nbsp;: respect, écoute et droit de ne pas parler. On parle en général, sans nommer personne.</li>
+          <li>Temps 1 (30 min)&nbsp;: en équipes, dresser une liste de cadeaux pour Elisa, pour Tarek ou pour un enfant dont on ignore le nom. Comparer les listes, puis expliquer ce qu’est un stéréotype.</li>
+          <li>Temps 2 (45 min)&nbsp;: regarder le court-métrage, où une petite fille se trouve au rayon des jouets, et en discuter. Chercher d’où viennent les codes de couleurs, puis observer un tableau de 1649 où ils étaient différents.</li>
+          <li>Temps 3 (30 min)&nbsp;: lire les portraits d’Elisa et de Tarek. Chaque équipe ajuste sa liste selon leurs vrais goûts, puis explique ce qu’elle a gardé, enlevé ou ajouté.</li>
+          <li>Temps 4 (10 min)&nbsp;: écrire ensemble un message à retenir. Par exemple, s’intéresser à ce que la personne aime plutôt que de le supposer.</li>
+          <li>Au choix, chaque jeune rédige sa propre carte-portrait (35 min)&nbsp;: «&nbsp;J’adore…&nbsp;», «&nbsp;Je rêve de…&nbsp;».</li>
+        </ol>
+        {% include avis-atelier.html %}
+      </section>
+    </div>
+
+{% include autres-ateliers.html %}
+
+    <section class="conteneur" aria-labelledby="titre-partage">
+      <div class="bandeau">
+        <a class="bandeau__lien-illu" href="https://forms.gle/kcJ83u1S3pxpbQCv7" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img class="bandeau__illu" src="images/partage-idees.svg?v=1" width="900" height="857" alt=""></a>
+        <div class="bandeau__texte">
+          <h2 id="titre-partage">Vous avez un atelier qui fonctionne&nbsp;?</h2>
+          <p>Interventhèque mise sur l’entraide entre collègues. Partagez vos fiches ou vos idées, nous les rendrons accessibles gratuitement à toute la communauté.</p>
+        </div>
+        <a class="bouton bouton--clair" href="https://forms.gle/kcJ83u1S3pxpbQCv7" target="_blank" rel="noopener">Partager un atelier</a>
+      </div>
+    </section>
+  </main>
+
+{% include pied-plan.html %}
+
+  <script src="menu.js?v=19"></script>
+</body>
+</html>

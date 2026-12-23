@@ -1,0 +1,122 @@
+---
+# Fiche de l'atelier : remplit l'accueil et la page de thème
+type_page: atelier
+titre: "Le défi des dents propres"
+theme: sante
+sous_theme: hygiene
+age: "4 à 6"
+duree: "30 à 45 min"
+apercu: "defi-des-dents-propres-apercu.webp?v=1"
+apercu_vertical: true
+publie: "2026-12-23 22:56"
+type_ressource: atelier
+texte: "Les enfants brossent les dents d’une peluche ou d’une poupée pour apprendre les bons gestes, puis découvrent comment éviter les caries."
+competence: "Prendre soin de son hygiène au quotidien."
+niveau: "préscolaire et maternelle"
+groupe: "Petit ou grand groupe"
+materiel: "Une ou plusieurs peluches ou poupées, une ou plusieurs brosses à dents, de quoi présenter la vidéo."
+pdf: "Defi-des-dents-propres_4-6-ans_e-Bug.pdf"
+auteur: "e-Bug"
+publication: "octobre 2026"
+licence: "CC BY-NC-SA 2.0 UK"
+# Mots-clés de la recherche : jamais affichés, mais visibles dans le code (rien de privé)
+mots_cles: "brossage, brosse à dents, dentifrice, carie, sucre, dentiste, bouche, peluche, poupée, routine, garderie"
+---
+<!doctype html>
+<html lang="fr-CA">
+<head>
+  <meta charset="utf-8">
+  <base href="../">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Interventhèque&nbsp;: Le défi des dents propres</title>
+  <meta name="description" content="Les enfants brossent les dents d’une peluche ou d’une poupée pour apprendre les bons gestes, puis découvrent comment éviter les caries. 4 à 6 ans, 30 à 45 min.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#134530">
+
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="assets/favicon-16.png" sizes="16x16" type="image/png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+
+  <link rel="stylesheet" href="styles.css?v=67">
+  <link rel="stylesheet" href="bientot.css?v=3">
+  <link rel="stylesheet" href="theme.css?v=16">
+  <link rel="stylesheet" href="atelier.css?v=13">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <a class="lien-evitement" href="ateliers/defi-des-dents-propres.html#contenu">Aller au contenu</a>
+
+{% include entete.html %}
+
+  <main id="contenu">
+    <section class="theme-haut atelier-haut" aria-labelledby="titre-atelier">
+      <div class="conteneur">
+        <nav class="fil" aria-label="Fil d’Ariane">
+          <ol>
+            <li><a href="./">Accueil</a></li>
+            <li><a href="sante.html">Santé</a></li>
+            <li><a href="sante.html#hygiene">L’hygiène au quotidien</a></li>
+          </ol>
+        </nav>
+        <div class="atelier-haut__grille">
+          <div class="atelier-haut__texte">
+{% include titre-atelier.html %}
+            <p class="theme-haut__texte">{{ page.texte }}</p>
+            <p class="atelier-haut__actions"><a class="bouton bouton--principal bouton--grand" href="ateliers/{{ page.pdf }}" target="_blank" rel="noopener">Ouvrir le PDF</a>{% include bouton-courriel.html atelier=page %}</p>
+          </div>
+          <a class="atelier-haut__apercu atelier-haut__apercu--vertical" href="ateliers/{{ page.pdf }}" target="_blank" rel="noopener">
+          <img src="images/ateliers/{{ page.apercu }}" width="1000" height="1413" alt="Aperçu du guide «&nbsp;Hygiène bucco-dentaire&nbsp;», maternelle, d’e-Bug." loading="eager">
+        </a>
+        </div>
+        <div class="atelier-haut__bas">
+          <p class="atelier__signature"><span class="atelier__signature-texte"><span class="atelier__auteur">Par e-Bug</span><span class="atelier__revision">{% include date-externe.html %}</span></span></p>
+          {% include infos-atelier.html age=page.age niveau=page.niveau groupe=page.groupe duree=page.duree %}
+        </div>
+      </div>
+    </section>
+
+    <div class="conteneur animer">
+      <section aria-labelledby="titre-bref">
+        <h2 id="titre-bref">L’atelier en bref</h2>
+        <dl class="animer__liste">
+          <div><dt>Compétence</dt><dd>{{ page.competence }}</dd></div>
+          <div><dt>Objectifs</dt><dd><ul><li>Montrer les gestes du brossage des dents.</li><li>Dire pourquoi il est important de se brosser les dents.</li></ul></dd></div>
+          <div><dt>Évaluation</dt><dd>Observation des gestes et questions orales.</dd></div>
+          <div><dt>Matériel requis</dt><dd>{{ page.materiel | replace: "la vidéo", '<a class="lien lien--souligne" href="https://www.youtube.com/watch?v=_rPFOWAfeU0" target="_blank" rel="noopener">la vidéo</a>' }}</dd></div>
+          {% include credits-externe.html intro="Extrait, sans modification, de" titre="Hygiène bucco-dentaire, maternelle" lien="https://e-bug.eu/fr-fr/mat-hygiène-bucco-dentaire" auteur="e-Bug" licence="CC&nbsp;BY-NC-SA&nbsp;2.0&nbsp;UK" lien_licence="https://creativecommons.org/licenses/by-nc-sa/2.0/uk/" original="Casse-têtes, coloriage et tableau de brossage : sur le site de l’organisme." %}
+        </dl>
+      </section>
+      <section aria-labelledby="titre-deroulement">
+        <h2 id="titre-deroulement">Déroulement</h2>
+        <ol class="animer__etapes">
+          <li>Demander aux enfants quand ils se brossent les dents et ce qu’ils utilisent. Leur dire qu’ils vont apprendre à bien le faire.</li>
+          <li>Regarder la vidéo sur le brossage. Elle recommande trois brossages par jour&nbsp;: préciser qu’il en faut au moins deux, le matin et le soir.</li>
+          <li>Montrer les gestes avec une peluche ou une poupée et une brosse à dents. S’il y en a plusieurs, les enfants essaient à leur tour. Ils peuvent aussi mimer les gestes avec un doigt, les mains propres.</li>
+          <li>Demander à quoi servent les dents (manger, parler, sourire) et si les enfants savent ce qu’est une carie.</li>
+          <li>Rappeler comment les éviter&nbsp;: pas trop de sucre ni de grignotage, et un brossage de 2 minutes matin et soir.</li>
+          <li>Au choix, continuer avec les casse-têtes, le coloriage ou le tableau de brossage offerts sur le site d’e-Bug.</li>
+        </ol>
+        {% include avis-atelier.html %}
+      </section>
+    </div>
+
+{% include autres-ateliers.html %}
+
+    <section class="conteneur" aria-labelledby="titre-partage">
+      <div class="bandeau">
+        <a class="bandeau__lien-illu" href="https://forms.gle/kcJ83u1S3pxpbQCv7" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img class="bandeau__illu" src="images/partage-idees.svg?v=1" width="900" height="857" alt=""></a>
+        <div class="bandeau__texte">
+          <h2 id="titre-partage">Vous avez un atelier qui fonctionne&nbsp;?</h2>
+          <p>Interventhèque mise sur l’entraide entre collègues. Partagez vos fiches ou vos idées, nous les rendrons accessibles gratuitement à toute la communauté.</p>
+        </div>
+        <a class="bouton bouton--clair" href="https://forms.gle/kcJ83u1S3pxpbQCv7" target="_blank" rel="noopener">Partager un atelier</a>
+      </div>
+    </section>
+  </main>
+
+{% include pied-plan.html %}
+
+  <script src="menu.js?v=19"></script>
+</body>
+</html>

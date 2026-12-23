@@ -1,0 +1,122 @@
+---
+# Fiche de l'atelier : remplit l'accueil et la page de thème
+type_page: atelier
+titre: "Ce que cachent nos mains"
+theme: sante
+sous_theme: hygiene
+age: "12 à 14"
+duree: "45 à 60 min"
+apercu: "ce-que-cachent-nos-mains-apercu.webp?v=1"
+apercu_vertical: true
+publie: "2026-12-23 22:53"
+type_ressource: atelier
+texte: "À partir de photos d’une vraie expérience, les jeunes comparent les microbes de mains sales et propres, puis suivent leur trajet d’une poignée de main à l’autre."
+competence: "Prendre soin de son hygiène au quotidien."
+niveau: "secondaire 1 et 2"
+groupe: "Grand groupe (11 jeunes et plus)"
+materiel: "Fiches des jeunes, photos de l’expérience et chaîne de l’infection (dans le PDF)."
+pdf: "Ce-que-cachent-nos-mains_12-14-ans_e-Bug.pdf"
+auteur: "e-Bug"
+publication: "mai 2025"
+licence: "CC BY-NC-SA 2.0 UK"
+# Mots-clés de la recherche : jamais affichés, mais visibles dans le code (rien de privé)
+mots_cles: "se laver, savon, germes, bactéries, virus, contagion, poignée de main, expérience, boîte de Pétri, gastro, propreté, sciences"
+---
+<!doctype html>
+<html lang="fr-CA">
+<head>
+  <meta charset="utf-8">
+  <base href="../">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Interventhèque&nbsp;: Ce que cachent nos mains</title>
+  <meta name="description" content="À partir de photos d’une vraie expérience, les jeunes comparent les microbes de mains sales et propres, puis suivent leur trajet d’une poignée de main à l’autre. 12 à 14 ans, 45 à 60 min.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#134530">
+
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="assets/favicon-16.png" sizes="16x16" type="image/png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+
+  <link rel="stylesheet" href="styles.css?v=67">
+  <link rel="stylesheet" href="bientot.css?v=3">
+  <link rel="stylesheet" href="theme.css?v=16">
+  <link rel="stylesheet" href="atelier.css?v=13">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <a class="lien-evitement" href="ateliers/ce-que-cachent-nos-mains.html#contenu">Aller au contenu</a>
+
+{% include entete.html %}
+
+  <main id="contenu">
+    <section class="theme-haut atelier-haut" aria-labelledby="titre-atelier">
+      <div class="conteneur">
+        <nav class="fil" aria-label="Fil d’Ariane">
+          <ol>
+            <li><a href="./">Accueil</a></li>
+            <li><a href="sante.html">Santé</a></li>
+            <li><a href="sante.html#hygiene">L’hygiène au quotidien</a></li>
+          </ol>
+        </nav>
+        <div class="atelier-haut__grille">
+          <div class="atelier-haut__texte">
+{% include titre-atelier.html %}
+            <p class="theme-haut__texte">{{ page.texte }}</p>
+            <p class="atelier-haut__actions"><a class="bouton bouton--principal bouton--grand" href="ateliers/{{ page.pdf }}" target="_blank" rel="noopener">Ouvrir le PDF</a>{% include bouton-courriel.html atelier=page %}</p>
+          </div>
+          <a class="atelier-haut__apercu atelier-haut__apercu--vertical" href="ateliers/{{ page.pdf }}" target="_blank" rel="noopener">
+          <img src="images/ateliers/{{ page.apercu }}" width="1000" height="1413" alt="Aperçu de la première page de la leçon «&nbsp;Hygiène des mains&nbsp;», collège, d’e-Bug." loading="eager">
+        </a>
+        </div>
+        <div class="atelier-haut__bas">
+          <p class="atelier__signature"><span class="atelier__signature-texte"><span class="atelier__auteur">Par e-Bug</span><span class="atelier__revision">{% include date-externe.html %}</span></span></p>
+          {% include infos-atelier.html age=page.age niveau=page.niveau groupe=page.groupe duree=page.duree %}
+        </div>
+      </div>
+    </section>
+
+    <div class="conteneur animer">
+      <section aria-labelledby="titre-bref">
+        <h2 id="titre-bref">L’atelier en bref</h2>
+        <dl class="animer__liste">
+          <div><dt>Compétence</dt><dd>{{ page.competence }}</dd></div>
+          <div><dt>Objectifs</dt><dd><ul><li>Décrire ce qui change entre l’empreinte d’une main sale et celle d’une main lavée.</li><li>Expliquer comment des microbes passent d’une personne à une autre par les mains.</li><li>Nommer cinq situations où il est important de se laver les mains.</li></ul></dd></div>
+          <div><dt>Évaluation</dt><dd>Fiches de résultats du jeune (sections A et B).</dd></div>
+          <div><dt>Matériel requis</dt><dd>{{ page.materiel }}</dd></div>
+          {% include credits-externe.html intro="PDF original, sans modification, de" titre="Hygiène des mains, collège" lien="https://e-bug.eu/fr-fr/collège-hygiène-des-mains" auteur="e-Bug" licence="CC&nbsp;BY-NC-SA&nbsp;2.0&nbsp;UK" lien_licence="https://creativecommons.org/licenses/by-nc-sa/2.0/uk/" %}
+        </dl>
+      </section>
+      <section aria-labelledby="titre-deroulement">
+        <h2 id="titre-deroulement">Déroulement</h2>
+        <ol class="animer__etapes">
+          <li>Demander pourquoi nous ne sommes pas toujours malades, malgré tous les microbes qui nous entourent. Remettre les deux fiches sur la chaîne de l’infection et nommer des façons dont une infection se transmet.</li>
+          <li>Discuter de l’importance de se laver les mains et des moments de la journée où il faut le faire.</li>
+          <li>Section A&nbsp;: remettre les photos des empreintes de mains sales et propres. Les jeunes décrivent les colonies de microbes, puis répondent aux questions de la fiche.</li>
+          <li>Section B&nbsp;: expliquer l’expérience, où un élève aux mains non lavées serre la main d’un deuxième, et ainsi de suite jusqu’au cinquième. Les jeunes comptent les colonies sur les photos et remplissent leur fiche.</li>
+          <li>Revenir sur les résultats&nbsp;: lesquels vous ont surpris&nbsp;? Expliquer que le savon dissout le gras de la peau où se collent les microbes, et que d’autres microbes nous protègent.</li>
+          <li>Au choix, imaginer comment une gastro se propagerait dans l’école à partir d’une seule personne, et ce qui aiderait à mieux se laver les mains.</li>
+        </ol>
+        {% include avis-atelier.html %}
+      </section>
+    </div>
+
+{% include autres-ateliers.html %}
+
+    <section class="conteneur" aria-labelledby="titre-partage">
+      <div class="bandeau">
+        <a class="bandeau__lien-illu" href="https://forms.gle/kcJ83u1S3pxpbQCv7" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img class="bandeau__illu" src="images/partage-idees.svg?v=1" width="900" height="857" alt=""></a>
+        <div class="bandeau__texte">
+          <h2 id="titre-partage">Vous avez un atelier qui fonctionne&nbsp;?</h2>
+          <p>Interventhèque mise sur l’entraide entre collègues. Partagez vos fiches ou vos idées, nous les rendrons accessibles gratuitement à toute la communauté.</p>
+        </div>
+        <a class="bouton bouton--clair" href="https://forms.gle/kcJ83u1S3pxpbQCv7" target="_blank" rel="noopener">Partager un atelier</a>
+      </div>
+    </section>
+  </main>
+
+{% include pied-plan.html %}
+
+  <script src="menu.js?v=19"></script>
+</body>
+</html>
