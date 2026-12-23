@@ -1,0 +1,119 @@
+---
+# Fiche de l'atelier : remplit l'accueil et la page de thème
+type_page: atelier
+titre: "Marketing alimentaire"
+theme: sante
+sous_theme: alimentation
+age: "12 à 13"
+duree: "15 à 30 min"
+apercu: "marketing-alimentaire-apercu.webp?v=1"
+apercu_vertical: true
+publie: "2026-12-23 06:42"
+type_ressource: atelier
+texte: "Les jeunes repèrent la publicité alimentaire autour d’eux et comparent ce qu’elle promet avec ce que la nourriture leur apporte vraiment."
+competence: "Porter un regard critique sur la publicité alimentaire."
+niveau: "secondaire 1"
+groupe: "Seul ou équipes de 2"
+materiel: "Présentation Influences alimentaires et besoins nutritionnels (diapositives 10 à 15), feuille Marketing alimentaire ou besoins alimentaires (facultatif), projecteur."
+pdf: "Marketing-alimentaire_12-13-ans_Alberta-Health-Services.pdf"
+auteur: "Alberta Health Services, Nutrition Services"
+publication: "septembre 2025"
+licence: "CC BY-NC-SA 4.0"
+# Mots-clés de la recherche : jamais affichés, mais visibles dans le code (rien de privé)
+mots_cles: "publicité, marketing, réseaux sociaux, influenceurs, apparence, esprit critique, consommation, marques, besoins, énergie, culture"
+---
+<!doctype html>
+<html lang="fr-CA">
+<head>
+  <meta charset="utf-8">
+  <base href="../">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Interventhèque&nbsp;: Marketing alimentaire</title>
+  <meta name="description" content="Les jeunes repèrent la publicité alimentaire autour d’eux et comparent ce qu’elle promet avec ce que la nourriture leur apporte vraiment. 12 à 13 ans, 15 à 30 min.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#134530">
+
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="assets/favicon-16.png" sizes="16x16" type="image/png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+
+  <link rel="stylesheet" href="styles.css?v=65">
+  <link rel="stylesheet" href="bientot.css?v=3">
+  <link rel="stylesheet" href="theme.css?v=11">
+  <link rel="stylesheet" href="atelier.css?v=11">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <a class="lien-evitement" href="ateliers/marketing-alimentaire.html#contenu">Aller au contenu</a>
+
+{% include entete.html %}
+
+  <main id="contenu">
+    <section class="theme-haut atelier-haut" aria-labelledby="titre-atelier">
+      <div class="conteneur">
+        <nav class="fil" aria-label="Fil d’Ariane">
+          <ol>
+            <li><a href="./">Accueil</a></li>
+            <li><a href="sante.html">Santé</a></li>
+            <li><a href="sante.html#alimentation">L’alimentation et les repas partagés</a></li>
+          </ol>
+        </nav>
+        <div class="atelier-haut__grille">
+          <div class="atelier-haut__texte">
+{% include titre-atelier.html %}
+            <p class="theme-haut__texte">{{ page.texte }}</p>
+            <p class="atelier-haut__actions"><a class="bouton bouton--principal bouton--grand" href="ateliers/{{ page.pdf }}" target="_blank" rel="noopener">Ouvrir le PDF</a>{% include bouton-courriel.html atelier=page %}</p>
+          </div>
+          <a class="atelier-haut__apercu atelier-haut__apercu--vertical" href="ateliers/{{ page.pdf }}" target="_blank" rel="noopener">
+          <img src="images/ateliers/{{ page.apercu }}" width="1000" height="1294" alt="Aperçu de la première page de l’atelier&nbsp;: Marketing alimentaire" loading="eager">
+        </a>
+        </div>
+        <div class="atelier-haut__bas">
+          <p class="atelier__signature"><span class="atelier__signature-texte"><span class="atelier__auteur">Par Alberta Health Services, Nutrition Services</span><span class="atelier__revision">{% include date-externe.html %}</span></span></p>
+          {% include infos-atelier.html age=page.age niveau=page.niveau groupe=page.groupe duree=page.duree %}
+        </div>
+      </div>
+    </section>
+
+    <div class="conteneur animer">
+      <section aria-labelledby="titre-bref">
+        <h2 id="titre-bref">L’atelier en bref</h2>
+        <dl class="animer__liste">
+          <div><dt>Compétence</dt><dd>{{ page.competence }}</dd></div>
+          <div><dt>Objectifs</dt><dd><ul><li>Donner des exemples de marketing alimentaire.</li><li>Expliquer ce qu’une publicité vend en plus du produit.</li><li>Nommer ce que la nourriture apporte vraiment.</li></ul></dd></div>
+          <div><dt>Évaluation</dt><dd>Feuille d’activités et participation à la discussion.</dd></div>
+          <div><dt>Matériel requis</dt><dd>{{ page.materiel | replace: "Présentation Influences alimentaires et besoins nutritionnels", '<a class="lien lien--souligne" href="https://publicshare.albertahealthservices.ca/assets/info/nutrition/if-nfs-fr-grade-7-food-influences-and-nutrition-needs-slides.pdf" target="_blank" rel="noopener">Présentation Influences alimentaires et besoins nutritionnels</a>' | replace: "feuille Marketing alimentaire ou besoins alimentaires", '<a class="lien lien--souligne" href="https://publicshare.albertahealthservices.ca/assets/info/nutrition/if-nfs-fr-grade-7-food-marketing-vs-food-needs.pdf" target="_blank" rel="noopener">feuille Marketing alimentaire ou besoins alimentaires</a>' }}</dd></div>
+          {% include credits-externe.html titre="Guide à l’intention du personnel enseignant, 7e année" lien="https://publicshare.albertahealthservices.ca/assets/info/nutrition/if-nfs-fr-grade-7-educator-guide.pdf" auteur="Alberta Health Services, Nutrition Services" licence="CC BY-NC-SA 4.0" lien_licence="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.fr" %}
+        </dl>
+      </section>
+      <section aria-labelledby="titre-deroulement">
+        <h2 id="titre-deroulement">Déroulement</h2>
+        <ol class="animer__etapes">
+          <li>Demander aux jeunes où ils ont vu de la publicité alimentaire dans la dernière semaine&nbsp;: réseaux sociaux, sport, films, concours ou chansons.</li>
+          <li>Faire remplir la feuille «&nbsp;Marketing alimentaire ou besoins alimentaires&nbsp;», seul ou à deux. Si le temps manque, chercher les idées en groupe.</li>
+          <li>Demander ce que ces publicités vendent en plus de l’aliment&nbsp;: une apparence, un mode de vie, l’idée d’être «&nbsp;cool&nbsp;» ou d’avoir du succès.</li>
+          <li>Demander ce que la nourriture doit vraiment apporter&nbsp;: de l’énergie, de la variété, mais aussi un lien avec sa culture et avec les autres.</li>
+        </ol>
+      </section>
+    </div>
+
+{% include autres-ateliers.html %}
+
+    <section class="conteneur" aria-labelledby="titre-partage">
+      <div class="bandeau">
+        <a class="bandeau__lien-illu" href="https://forms.gle/kcJ83u1S3pxpbQCv7" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img class="bandeau__illu" src="images/partage-idees.svg?v=1" width="900" height="857" alt=""></a>
+        <div class="bandeau__texte">
+          <h2 id="titre-partage">Vous avez un atelier qui fonctionne&nbsp;?</h2>
+          <p>Interventhèque mise sur l’entraide entre collègues. Partagez vos fiches ou vos idées, nous les rendrons accessibles gratuitement à toute la communauté.</p>
+        </div>
+        <a class="bouton bouton--clair" href="https://forms.gle/kcJ83u1S3pxpbQCv7" target="_blank" rel="noopener">Partager un atelier</a>
+      </div>
+    </section>
+  </main>
+
+{% include pied-plan.html %}
+
+  <script src="menu.js?v=17"></script>
+</body>
+</html>
