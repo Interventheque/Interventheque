@@ -1,0 +1,121 @@
+---
+# Fiche de l'atelier : remplit l'accueil et la page de thème
+type_page: atelier
+titre: "Explore les légumes et fruits&nbsp;!"
+theme: sante
+sous_theme: alimentation
+age: "4 à 6"
+duree: "45 à 60 min"
+apercu: "explore-les-legumes-et-fruits-apercu.webp?v=1"
+apercu_vertical: true
+publie: "2026-12-23 06:36"
+type_ressource: atelier
+texte: "Les enfants nomment des légumes et des fruits, les regroupent par couleur, forme ou texture, puis créent leur propre salade, en vrai ou en papier."
+competence: "Découvrir une variété de légumes et de fruits."
+niveau: "préscolaire et maternelle"
+groupe: "Groupe-classe, puis petits groupes"
+materiel: "Cartes Nomme ces légumes et fruits, Guide alimentaire canadien en bref, tableau et marqueurs. Pour la salade en papier&nbsp;: cartes Crée ta propre salade, bols en papier, colle, ciseaux, crayons. Pour la vraie salade&nbsp;: légumes ou fruits, vinaigrette, bols et ustensiles, allergies vérifiées."
+lien_web: "https://www.canada.ca/fr/sante-canada/services/guide-alimentaire/educateurs-professionnels/trousse/activites-4-6/explore-legumes-fruits.html"
+auteur: "Santé Canada, Guide alimentaire canadien"
+publication: "avril 2026"
+licence: "Reproduction non commerciale permise, avec mention de la source"
+# Mots-clés de la recherche : jamais affichés, mais visibles dans le code (rien de privé)
+mots_cles: "légumes, fruits, salade, couleurs, formes, trier, classer, bricolage, cuisine, goûter, guide alimentaire, découverte"
+---
+<!doctype html>
+<html lang="fr-CA">
+<head>
+  <meta charset="utf-8">
+  <base href="../">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Interventhèque&nbsp;: Explore les légumes et fruits&nbsp;!</title>
+  <meta name="description" content="Les enfants nomment des légumes et des fruits, les regroupent par couleur, forme ou texture, puis créent leur propre salade, en vrai ou en papier. 4 à 6 ans, 45 à 60 min.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#134530">
+
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="assets/favicon-16.png" sizes="16x16" type="image/png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+
+  <link rel="stylesheet" href="styles.css?v=65">
+  <link rel="stylesheet" href="bientot.css?v=3">
+  <link rel="stylesheet" href="theme.css?v=11">
+  <link rel="stylesheet" href="atelier.css?v=11">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <a class="lien-evitement" href="ateliers/explore-les-legumes-et-fruits.html#contenu">Aller au contenu</a>
+
+{% include entete.html %}
+
+  <main id="contenu">
+    <section class="theme-haut atelier-haut" aria-labelledby="titre-atelier">
+      <div class="conteneur">
+        <nav class="fil" aria-label="Fil d’Ariane">
+          <ol>
+            <li><a href="./">Accueil</a></li>
+            <li><a href="sante.html">Santé</a></li>
+            <li><a href="sante.html#alimentation">L’alimentation et les repas partagés</a></li>
+          </ol>
+        </nav>
+        <div class="atelier-haut__grille">
+          <div class="atelier-haut__texte">
+{% include titre-atelier.html %}
+            <p class="theme-haut__texte">{{ page.texte }}</p>
+            <p class="atelier-haut__actions"><a class="bouton bouton--principal bouton--grand" href="{{ page.lien_web }}" target="_blank" rel="noopener">Ouvrir l’atelier</a>{% include bouton-courriel.html atelier=page %}</p>
+          </div>
+          <a class="atelier-haut__apercu atelier-haut__apercu--vertical" href="{{ page.lien_web }}" target="_blank" rel="noopener">
+          <img src="images/ateliers/{{ page.apercu }}" width="1000" height="1404" alt="Aperçu de la page de l’activité «&nbsp;Explore les légumes et fruits&nbsp;!&nbsp;» de Santé Canada." loading="eager">
+        </a>
+        </div>
+        <div class="atelier-haut__bas">
+          <p class="atelier__signature"><span class="atelier__signature-texte"><span class="atelier__auteur">Par Santé Canada, Guide alimentaire canadien</span><span class="atelier__revision">{% include date-externe.html %}</span></span></p>
+          {% include infos-atelier.html age=page.age niveau=page.niveau groupe=page.groupe duree=page.duree %}
+        </div>
+      </div>
+    </section>
+
+    <div class="conteneur animer">
+      <section aria-labelledby="titre-bref">
+        <h2 id="titre-bref">L’atelier en bref</h2>
+        <dl class="animer__liste">
+          <div><dt>Compétence</dt><dd>{{ page.competence }}</dd></div>
+          <div><dt>Objectifs</dt><dd><ul><li>Nommer différents légumes et fruits.</li><li>Regrouper des légumes et des fruits selon une caractéristique.</li><li>Expliquer les choix faits pour sa salade.</li></ul></dd></div>
+          <div><dt>Évaluation</dt><dd>Présentation de sa salade au groupe.</dd></div>
+          <div><dt>Matériel requis</dt><dd>{{ page.materiel | replace: "cartes Crée ta propre salade", '<a class="lien lien--souligne" href="https://www.canada.ca/fr/sante-canada/services/guide-alimentaire/educateurs-professionnels/trousse/activites-4-6/explore-legumes-fruits/cree-salade.html" target="_blank" rel="noopener">cartes Crée ta propre salade</a>' | replace: "Cartes Nomme ces légumes et fruits", '<a class="lien lien--souligne" href="https://www.canada.ca/fr/sante-canada/services/guide-alimentaire/educateurs-professionnels/trousse/activites-4-6/explore-legumes-fruits/nomme-legumes-fruits.html" target="_blank" rel="noopener">Cartes Nomme ces légumes et fruits</a>' }}</dd></div>
+          {% include credits-externe.html intro="Atelier original&nbsp;:" titre="Trousse pour les éducateurs&nbsp;: Explore les légumes et fruits&nbsp;!" lien=page.lien_web auteur="Santé Canada" sous="dont" licence="l’avis de Canada.ca" lien_licence="https://www.canada.ca/fr/transparence/avis.html" suite="permet la reproduction non commerciale, avec mention de la source" original="L’atelier s’ouvre sur le site de l’organisme." %}
+        </dl>
+      </section>
+      <section aria-labelledby="titre-deroulement">
+        <h2 id="titre-deroulement">Déroulement</h2>
+        <ol class="animer__etapes">
+          <li>Montrer l’assiette du Guide alimentaire canadien. Demander quels légumes et fruits les enfants y voient, et lesquels ils connaissent qui n’y sont pas. Les dessiner au tableau.</li>
+          <li>Présenter des façons de les regrouper&nbsp;: la taille, le goût, la forme, la sensation ou la couleur.</li>
+          <li>Distribuer des cartes, des jouets ou de vrais aliments. Les enfants les classent comme ils le veulent, puis expliquent leur classement au groupe.</li>
+          <li>Créer une salade en combinant des couleurs, des goûts et des textures. Avec les cartes, on découpe, on colle et on dessine. Avec de vrais aliments, on se lave les mains et on prépare la salade en petits groupes.</li>
+          <li>Inviter chaque enfant à montrer sa salade et à expliquer ses choix.</li>
+          <li>Laisser les enfants décider s’ils veulent goûter et en quelle quantité. Parler des aliments plutôt que des nutriments.</li>
+        </ol>
+      </section>
+    </div>
+
+{% include autres-ateliers.html %}
+
+    <section class="conteneur" aria-labelledby="titre-partage">
+      <div class="bandeau">
+        <a class="bandeau__lien-illu" href="https://forms.gle/kcJ83u1S3pxpbQCv7" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img class="bandeau__illu" src="images/partage-idees.svg?v=1" width="900" height="857" alt=""></a>
+        <div class="bandeau__texte">
+          <h2 id="titre-partage">Vous avez un atelier qui fonctionne&nbsp;?</h2>
+          <p>Interventhèque mise sur l’entraide entre collègues. Partagez vos fiches ou vos idées, nous les rendrons accessibles gratuitement à toute la communauté.</p>
+        </div>
+        <a class="bouton bouton--clair" href="https://forms.gle/kcJ83u1S3pxpbQCv7" target="_blank" rel="noopener">Partager un atelier</a>
+      </div>
+    </section>
+  </main>
+
+{% include pied-plan.html %}
+
+  <script src="menu.js?v=17"></script>
+</body>
+</html>
