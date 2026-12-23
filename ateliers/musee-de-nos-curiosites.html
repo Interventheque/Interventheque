@@ -1,0 +1,117 @@
+---
+# Fiche de l'atelier : remplit l'accueil et la page de thème
+type_page: atelier
+titre: "Le musée de nos curiosités"
+theme: connaissance-de-soi
+sous_theme: gouts-interets
+age: "8 à 10"
+duree: "45 à 60 min"
+apercu: "musee-de-nos-curiosites-apercu.webp?v=1"
+apercu_vertical: true
+publie: "2026-12-23 20:19"
+type_ressource: atelier
+texte: "Les jeunes dessinent quelque chose qu’ils aiment, puis visitent le musée du groupe en se laissant des questions."
+competence: "Reconnaître et exprimer ses goûts et ses intérêts."
+niveau: "3<sup>e</sup> et 4<sup>e</sup>&nbsp;année"
+groupe: "Petit ou grand groupe"
+materiel: "Feuilles, crayons, papillons adhésifs, gommette."
+pdf: "Le-musee-de-nos-curiosites_8-10-ans_Interventheque.pdf"
+# Mots-clés de la recherche : jamais affichés, mais visibles dans le code (rien de privé)
+mots_cles: "passions, loisirs, préférences, dessin, exposition, questions, brise-glace, points communs, se présenter, apprendre à se connaître"
+---
+<!doctype html>
+<html lang="fr-CA">
+<head>
+  <meta charset="utf-8">
+  <base href="../">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Interventhèque&nbsp;: Le musée de nos curiosités</title>
+  <meta name="description" content="Les jeunes dessinent quelque chose qu’ils aiment, puis visitent le musée du groupe en se laissant des questions. 8 à 10 ans, 45 à 60 min.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#134530">
+
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="assets/favicon-16.png" sizes="16x16" type="image/png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+
+  <link rel="stylesheet" href="styles.css?v=66">
+  <link rel="stylesheet" href="bientot.css?v=3">
+  <link rel="stylesheet" href="theme.css?v=15">
+  <link rel="stylesheet" href="atelier.css?v=11">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <a class="lien-evitement" href="ateliers/musee-de-nos-curiosites.html#contenu">Aller au contenu</a>
+
+{% include entete.html %}
+
+  <main id="contenu">
+    <section class="theme-haut atelier-haut" aria-labelledby="titre-atelier">
+      <div class="conteneur">
+        <nav class="fil" aria-label="Fil d’Ariane">
+          <ol>
+            <li><a href="./">Accueil</a></li>
+            <li><a href="connaissance-de-soi.html">Connaissance de soi</a></li>
+            <li><a href="connaissance-de-soi.html#gouts-interets">Les goûts et les intérêts</a></li>
+          </ol>
+        </nav>
+        <div class="atelier-haut__grille">
+          <div class="atelier-haut__texte">
+{% include titre-atelier.html %}
+            <p class="theme-haut__texte">{{ page.texte }}</p>
+            <p class="atelier-haut__actions"><a class="bouton bouton--principal bouton--grand" href="ateliers/{{ page.pdf }}" target="_blank" rel="noopener">Ouvrir le PDF</a>{% include bouton-courriel.html atelier=page %}</p>
+          </div>
+          <a class="atelier-haut__apercu atelier-haut__apercu--vertical" href="ateliers/{{ page.pdf }}" target="_blank" rel="noopener">
+          <img src="images/ateliers/musee-de-nos-curiosites-apercu.webp?v=1" width="1190" height="1540" alt="Aperçu du PDF d’une page : titre violet sur un bandeau de formes colorées, puis la description, le matériel et les cinq étapes." loading="eager">
+        </a>
+        </div>
+        <div class="atelier-haut__bas">
+          {% include signature-communaute.html %}
+          {% include infos-atelier.html age=page.age niveau=page.niveau groupe=page.groupe duree=page.duree %}
+        </div>
+      </div>
+    </section>
+
+    <div class="conteneur animer">
+      <section aria-labelledby="titre-bref">
+        <h2 id="titre-bref">L’atelier en bref</h2>
+        <dl class="animer__liste">
+          <div><dt>Compétence</dt><dd>{{ page.competence }}</dd></div>
+          <div><dt>Objectifs</dt><dd><ul><li>Dessiner un objet lié à un de ses intérêts.</li><li>Écrire des questions sur les intérêts des autres.</li><li>Répondre à une question sur son dessin.</li></ul></dd></div>
+          <div><dt>Évaluation</dt><dd>Dessin, puis réponse à une question devant le groupe.</dd></div>
+          <div><dt>Matériel requis</dt><dd>{{ page.materiel }}</dd></div>
+          <div><dt>Crédits et licence</dt><dd>Texte offert sous licence <a class="lien lien--souligne" href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.fr" target="_blank" rel="noopener">CC&nbsp;BY-NC-SA&nbsp;4.0</a>, qui ne couvre ni la mise en page ni les images, faites avec Canva.</dd></div>
+        </dl>
+      </section>
+      <section aria-labelledby="titre-deroulement">
+        <h2 id="titre-deroulement">Déroulement</h2>
+        <ol class="animer__etapes">
+          <li>Chaque jeune dessine un objet en lien avec quelque chose qu’il aime. Montrer son propre dessin en premier, pour aider ceux qui ne savent pas quoi dessiner.</li>
+          <li>Coller les dessins au mur, avec un titre.</li>
+          <li>Faire le tour avec des papillons adhésifs&nbsp;: chacun écrit au moins deux questions sur les dessins des autres. Préciser qu’on veut des questions, pas des commentaires.</li>
+          <li>Chacun reprend son dessin, lit ses questions et répond devant le groupe à celle qu’il veut.</li>
+          <li>Discuter de ce qu’on a appris sur les autres et de ce qu’on aurait le goût d’essayer.</li>
+        </ol>
+      </section>
+    </div>
+
+{% include autres-ateliers.html %}
+
+    <section class="conteneur" aria-labelledby="titre-partage">
+      <div class="bandeau">
+        <a class="bandeau__lien-illu" href="https://forms.gle/kcJ83u1S3pxpbQCv7" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img class="bandeau__illu" src="images/partage-idees.svg?v=1" width="900" height="857" alt=""></a>
+        <div class="bandeau__texte">
+          <h2 id="titre-partage">Vous avez un atelier qui fonctionne&nbsp;?</h2>
+          <p>Interventhèque mise sur l’entraide entre collègues. Partagez vos fiches ou vos idées, nous les rendrons accessibles gratuitement à toute la communauté.</p>
+        </div>
+        <a class="bouton bouton--clair" href="https://forms.gle/kcJ83u1S3pxpbQCv7" target="_blank" rel="noopener">Partager un atelier</a>
+      </div>
+    </section>
+  </main>
+
+{% include pied-plan.html %}
+
+  <script src="menu.js?v=18"></script>
+</body>
+</html>

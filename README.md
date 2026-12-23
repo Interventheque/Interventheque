@@ -43,7 +43,11 @@ Pour changer le menu ou le pied de page, il suffit de modifier le fichier dans `
      - `Individuel ou en groupe` : se fait aussi seul à seul
    - `lien_pdf` : au lieu de `pdf`, l'adresse complète du PDF quand il reste sur le site de l'organisme (copier `emotimat-regulation.html`)
    - `lien_web` : au lieu de `pdf`, l'adresse de l'atelier quand c'est une page web sans PDF (copier `mangeons-ensemble.html`)
-   - `auteur` : `l’équipe d’Interventhèque`, ou l'organisme pour une ressource externe. À omettre pour un atelier de la communauté : le courriel dit alors « Partagé par un·e membre de la communauté »
+   - `auteur` : `l’équipe d’Interventhèque`, ou l'organisme pour une ressource externe. À omettre pour un atelier de la communauté
+   - Atelier de la communauté : `{% include signature-communaute.html %}` dans la page, et ces champs selon les réponses au formulaire. La signature et le courriel gardent toujours la même forme
+     - `partage_par` : le nom ou le pseudonyme choisi. À omettre pour « Partagé par un·e membre de la communauté »
+     - `partage_metier` : le métier ou le domaine d'études, tel qu'écrit par la personne. À omettre sans réponse
+     - `avatar` : le numéro choisi. À omettre pour la plante (7)
    - `publication` : pour une ressource externe, le mois et l'année de publication par l'organisme (ex. `août 2025`) ; affichés sous l'auteur et dans « Crédits et licence »
    - `equipe: true` : atelier créé ou adapté par l’équipe d’Interventhèque ; au moins un reste toujours dans « Ajoutés récemment »
    - `licence` : seulement si ce n'est pas CC BY-NC-SA 4.0
