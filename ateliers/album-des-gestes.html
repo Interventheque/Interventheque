@@ -1,0 +1,118 @@
+---
+# Fiche de l'atelier : remplit l'accueil et la page de thème
+type_page: atelier
+titre: "L’album des gestes"
+theme: connaissance-de-soi
+sous_theme: image-corporelle
+age: "12 à 14"
+duree: "45 à 60 min"
+apercu: "album-des-gestes-apercu.webp?v=1"
+apercu_vertical: true
+publie: "2026-12-23 21:06"
+type_ressource: atelier
+partage_domaine: "éducation spécialisée"
+avatar: 6
+texte: "Les jeunes choisissent trois gestes importants pour eux et en font un album sans photos, pour parler du corps autrement que par l’apparence."
+competence: "Porter un regard sur son corps qui ne se limite pas à l’apparence."
+niveau: "secondaire 1 et 2"
+groupe: "Petit ou grand groupe"
+materiel: "Feuilles, crayons, tableau."
+pdf: "L-album-des-gestes_12-14-ans_Interventheque.pdf"
+# Mots-clés de la recherche : jamais affichés, mais visibles dans le code (rien de privé)
+mots_cles: "corps, apparence, gestes, album, photos, écriture, légendes, quotidien, estime de soi, discussion"
+---
+<!doctype html>
+<html lang="fr-CA">
+<head>
+  <meta charset="utf-8">
+  <base href="../">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Interventhèque&nbsp;: L’album des gestes</title>
+  <meta name="description" content="Les jeunes choisissent trois gestes importants pour eux et en font un album sans photos, pour parler du corps autrement que par l’apparence. 12 à 14 ans, 45 à 60 min.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#134530">
+
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="assets/favicon-16.png" sizes="16x16" type="image/png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+
+  <link rel="stylesheet" href="styles.css?v=66">
+  <link rel="stylesheet" href="bientot.css?v=3">
+  <link rel="stylesheet" href="theme.css?v=15">
+  <link rel="stylesheet" href="atelier.css?v=11">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <a class="lien-evitement" href="ateliers/album-des-gestes.html#contenu">Aller au contenu</a>
+
+{% include entete.html %}
+
+  <main id="contenu">
+    <section class="theme-haut atelier-haut" aria-labelledby="titre-atelier">
+      <div class="conteneur">
+        <nav class="fil" aria-label="Fil d’Ariane">
+          <ol>
+            <li><a href="./">Accueil</a></li>
+            <li><a href="connaissance-de-soi.html">Connaissance de soi</a></li>
+            <li><a href="connaissance-de-soi.html#image-corporelle">L’image corporelle</a></li>
+          </ol>
+        </nav>
+        <div class="atelier-haut__grille">
+          <div class="atelier-haut__texte">
+{% include titre-atelier.html %}
+            <p class="theme-haut__texte">{{ page.texte }}</p>
+            <p class="atelier-haut__actions"><a class="bouton bouton--principal bouton--grand" href="ateliers/{{ page.pdf }}" target="_blank" rel="noopener">Ouvrir le PDF</a>{% include bouton-courriel.html atelier=page %}</p>
+          </div>
+          <a class="atelier-haut__apercu atelier-haut__apercu--vertical" href="ateliers/{{ page.pdf }}" target="_blank" rel="noopener">
+          <img src="images/ateliers/album-des-gestes-apercu.webp?v=1" width="1190" height="1537" alt="Aperçu du PDF d’une page : titre sur un bandeau bleu qui imite une feuille lignée, trois courtes sections, puis la photo d’un exemple écrit à la main." loading="eager">
+        </a>
+        </div>
+        <div class="atelier-haut__bas">
+          {% include signature-communaute.html %}
+          {% include infos-atelier.html age=page.age niveau=page.niveau groupe=page.groupe duree=page.duree %}
+        </div>
+      </div>
+    </section>
+
+    <div class="conteneur animer">
+      <section aria-labelledby="titre-bref">
+        <h2 id="titre-bref">L’atelier en bref</h2>
+        <dl class="animer__liste">
+          <div><dt>Compétence</dt><dd>{{ page.competence }}</dd></div>
+          <div><dt>Objectifs</dt><dd><ul><li>Choisir trois gestes qu’on aime ou qui sont importants pour soi.</li><li>Décrire chaque geste en une phrase, sans parler d’apparence.</li></ul></dd></div>
+          <div><dt>Évaluation</dt><dd>Album de trois phrases, puis discussion en groupe.</dd></div>
+          <div><dt>Matériel requis</dt><dd>{{ page.materiel }}</dd></div>
+          <div><dt>Crédits et licence</dt><dd>Texte offert sous licence <a class="lien lien--souligne" href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.fr" target="_blank" rel="noopener">CC&nbsp;BY-NC-SA&nbsp;4.0</a>, qui ne couvre pas la mise en page, faite avec Canva.</dd></div>
+        </dl>
+      </section>
+      <section aria-labelledby="titre-deroulement">
+        <h2 id="titre-deroulement">Déroulement</h2>
+        <ol class="animer__etapes">
+          <li>Faire une liste au tableau de gestes qu’on fait tous les jours&nbsp;: rire, texter, flatter son chien, se gratter la tête. Donner les deux ou trois premiers pour lancer le groupe.</li>
+          <li>Chaque jeune choisit trois gestes qu’il aime ou qui sont importants pour lui. Il dessine trois cadres vides, comme des photos dans un album, et écrit une petite phrase sous chacun. Un exemple est dans le PDF.</li>
+          <li>Rappeler la seule consigne&nbsp;: ne pas décrire de quoi on a l’air.</li>
+          <li>Ceux qui veulent lisent une de leurs phrases. Demander ensuite si c’était difficile de ne pas parler d’apparence, et pourquoi.</li>
+        </ol>
+      </section>
+    </div>
+
+{% include autres-ateliers.html %}
+
+    <section class="conteneur" aria-labelledby="titre-partage">
+      <div class="bandeau">
+        <a class="bandeau__lien-illu" href="https://forms.gle/kcJ83u1S3pxpbQCv7" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img class="bandeau__illu" src="images/partage-idees.svg?v=1" width="900" height="857" alt=""></a>
+        <div class="bandeau__texte">
+          <h2 id="titre-partage">Vous avez un atelier qui fonctionne&nbsp;?</h2>
+          <p>Interventhèque mise sur l’entraide entre collègues. Partagez vos fiches ou vos idées, nous les rendrons accessibles gratuitement à toute la communauté.</p>
+        </div>
+        <a class="bouton bouton--clair" href="https://forms.gle/kcJ83u1S3pxpbQCv7" target="_blank" rel="noopener">Partager un atelier</a>
+      </div>
+    </section>
+  </main>
+
+{% include pied-plan.html %}
+
+  <script src="menu.js?v=18"></script>
+</body>
+</html>
