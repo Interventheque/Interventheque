@@ -127,6 +127,7 @@
   }
   /* ---- Tri par durée : selon la version qui convient, s’il y en a plusieurs ---- */
   function rangDuree(d) { return fiches.durees.map(function (x) { return x.nom; }).indexOf(d); }
+  var parDate = ateliers.slice().sort(function (a, b) { return a.publie < b.publie ? 1 : a.publie > b.publie ? -1 : 0; });
   function cleDeTri(fiche, c) {
     var liste = fiche.versions.length ? versions(fiche, c) : [fiche];
     return Math.min.apply(null, liste.map(function (v) { return rangDuree(v.duree); }));
@@ -241,8 +242,8 @@
       var v = age || etat.duree ? versions(f, criteres) : [];
       f.montrer(v.length === 1 ? v[0] : null);
     });
-    // Le tri choisi ; à égalité ou sans tri, les plus pertinents, puis l’ordre de départ (les plus récents).
-    visibles.forEach(function (f) { f.cle = etat.tri ? cleDeTri(f, criteres) : 0; });
+    // Le tri choisi ; à égalité ou sans tri, les plus pertinents, puis l’ordre suggéré (_includes/ordre-equilibre.html).
+    visibles.forEach(function (f) { f.cle = etat.tri === 'date' ? parDate.indexOf(f) : etat.tri ? cleDeTri(f, criteres) : 0; });
     visibles.sort(function (a, b) { return a.cle - b.cle || b.points - a.points || ateliers.indexOf(a) - ateliers.indexOf(b); })
       .concat(ateliers.filter(function (f) { return f.li.hidden; }))
       .forEach(function (f) { grille.insertBefore(f.li, aVenir[0] || null); });
@@ -260,7 +261,7 @@
       b.setAttribute('aria-pressed', String(choisi));
       if (filtre === 'tri') {
         // Pendant une recherche, l’ordre de départ est la pertinence.
-        if (!v) b.firstElementChild.textContent = mots.length ? 'Les plus pertinents' : 'Les plus récents';
+        if (!v) b.firstElementChild.textContent = mots.length ? 'Les plus pertinents' : 'Ordre suggéré';
         return;
       }
       // Nombre d’ateliers avec ce choix, selon la recherche et les autres filtres.

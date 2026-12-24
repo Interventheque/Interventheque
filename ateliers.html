@@ -1,6 +1,6 @@
 ---
 ---
-{% assign ateliers = site.pages | where: "type_page", "atelier" | sort: "publie", "last" | reverse %}
+{% assign a_ranger = site.pages | where: "type_page", "atelier" | sort: "publie", "last" | reverse %}{% capture rien %}{% include ordre-equilibre.html %}{% endcapture %}{% assign ateliers = ordre %}
 <!doctype html>
 <html lang="fr-CA">
 <head>
@@ -64,7 +64,7 @@
         {% include menu-filtre.html id="duree" nom="Durée" tous="Toutes les durées" choix=site.data.durees %}
         <div class="filtres__bas"><button class="liste__effacer filtres__effacer" type="button">Tout effacer</button><button class="bouton bouton--principal filtres__voir" type="button"></button></div>
         </div>
-        {% include menu-filtre.html id="tri" nom="Trier" tous="Les plus récents" choix=site.data.tris sans_nombre=true %}
+        {% include menu-filtre.html id="tri" nom="Trier" tous="Ordre suggéré" choix=site.data.tris sans_nombre=true %}
       </div>
 
       <section aria-labelledby="titre-resultats">
@@ -136,11 +136,11 @@
 {"ages": {{ site.data.ages | jsonify }},
 "durees": {{ site.data.durees | jsonify }},
 "ateliers": [{% for a in ateliers %}{% assign t = site.data.themes | where: "id", a.theme | first %}{% assign s = t.sous_themes | where: "id", a.sous_theme | first %}{% assign t2 = site.data.themes | where: "id", a.theme_2 | first %}{% assign s2 = t2.sous_themes | where: "id", a.sous_theme_2 | first %}{% capture noms_themes %}{{ t.nom }} {{ t2.nom }}{% endcapture %}{% capture noms_notions %}{{ s.nom }} {{ s2.nom }}{% endcapture %}{% capture textes %}{{ a.texte }}{% for v in a.versions %} {{ v.texte }} {{ v.objectifs | join: " " }}{% endfor %}{% endcapture %}
-{"titre": {{ a.titre | jsonify }}, "theme": {{ a.theme | jsonify }}, "theme2": {{ a.theme_2 | jsonify }}, "nomTheme": {{ noms_themes | strip | jsonify }}, "notion": {{ noms_notions | strip | jsonify }}, "age": {{ a.age | jsonify }}, "duree": {{ a.duree | jsonify }}, "mots": {{ a.mots_cles | jsonify }}, "competence": {{ a.competence | jsonify }}, "texte": {{ textes | strip_html | jsonify }}, "versions": [{% for v in a.versions %}{"id": {{ v.id | jsonify }}, "age": {{ v.age | jsonify }}, "duree": {{ v.duree | jsonify }}, "apercu": {{ v.apercu | jsonify }}, "texte": {{ v.texte | strip_html | replace: "&nbsp;", " " | jsonify }}}{% unless forloop.last %}, {% endunless %}{% endfor %}]}{% unless forloop.last %},{% endunless %}{% endfor %}],
+{"titre": {{ a.titre | jsonify }}, "theme": {{ a.theme | jsonify }}, "theme2": {{ a.theme_2 | jsonify }}, "nomTheme": {{ noms_themes | strip | jsonify }}, "notion": {{ noms_notions | strip | jsonify }}, "age": {{ a.age | jsonify }}, "duree": {{ a.duree | jsonify }}, "publie": {{ a.publie | default: "9" | jsonify }}, "mots": {{ a.mots_cles | jsonify }}, "competence": {{ a.competence | jsonify }}, "texte": {{ textes | strip_html | jsonify }}, "versions": [{% for v in a.versions %}{"id": {{ v.id | jsonify }}, "age": {{ v.age | jsonify }}, "duree": {{ v.duree | jsonify }}, "apercu": {{ v.apercu | jsonify }}, "texte": {{ v.texte | strip_html | replace: "&nbsp;", " " | jsonify }}}{% unless forloop.last %}, {% endunless %}{% endfor %}]}{% unless forloop.last %},{% endunless %}{% endfor %}],
 "notions": [{% for t in site.data.themes %}{% assign fichier = t.id | append: ".html" %}{% assign p = site.pages | where: "path", fichier | first %}{% for s in t.sous_themes %}{% capture ancre %}id="{{ s.id }}"{% endcapture %}{% assign definition = p.content | split: ancre | slice: 1, 1 | first | split: 'class="sous-theme__texte">' | slice: 1, 1 | first | split: "</p>" | first %}
 {"lien": "{{ t.id }}.html#{{ s.id }}", "definition": {{ definition | jsonify }}, "titre": {{ s.nom | jsonify }}, "theme": {{ t.id | jsonify }}, "nomTheme": {{ t.nom | jsonify }}, "mots": {{ s.mots | jsonify }}}{% unless forloop.last and forloop.parentloop.last %},{% endunless %}{% endfor %}{% endfor %}]}
   </script>
   <script src="menu.js?v=19"></script>
-  <script src="recherche.js?v=10"></script>
+  <script src="recherche.js?v=11"></script>
 </body>
 </html>

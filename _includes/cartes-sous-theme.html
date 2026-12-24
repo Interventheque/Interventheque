@@ -1,12 +1,12 @@
 {% comment %}
-  Ateliers d'un sous-thème, du plus récent au plus ancien : ceux dont c'est la notion principale, et ceux dont
+  Ateliers d'un sous-thème, dans l'ordre équilibré de ordre-equilibre.html : ceux dont c'est la notion principale, et ceux dont
   c'est la deuxième notion (theme_2 et sous_theme_2 de la fiche).
   Longue liste : 6 cartes sur ordinateur et 4 sur téléphone, puis un bouton montre les autres (theme.css, theme.js).
   places : nombre minimal de cartes, complété par des cartes « Atelier à venir ».
 {% endcomment %}
 {% assign ateliers = site.pages | where: "type_page", "atelier" %}
 {% assign aussi = ateliers | where: "theme_2", include.theme | where: "sous_theme_2", include.sous_theme %}
-{% assign liste = ateliers | where: "theme", include.theme | where: "sous_theme", include.sous_theme | concat: aussi | sort: "publie", "last" | reverse %}
+{% assign a_ranger = ateliers | where: "theme", include.theme | where: "sous_theme", include.sous_theme | concat: aussi | sort: "publie", "last" | reverse %}{% capture rien %}{% include ordre-equilibre.html %}{% endcapture %}{% assign liste = ordre %}
             <ul class="grille-ateliers grille-ateliers--deux{% if liste.size > 4 %} grille-ateliers--abregee{% endif %}" id="ateliers-{{ include.sous_theme }}">
 {% for atelier in liste %}
               <li>
