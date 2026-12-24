@@ -52,7 +52,7 @@ Pour changer le menu ou le pied de page, il suffit de modifier le fichier dans `
      - `partage_domaine` : le domaine de travail ou d'études, en minuscules (ex. `éducation spécialisée`), affiché entre parenthèses. À omettre sans réponse
      - `avatar` : le numéro choisi. À omettre pour la plante (7)
    - `publication` : pour une ressource externe, le mois et l'année de publication par l'organisme (ex. `août 2025`) ; affichés sous l'auteur et dans « Crédits et licence »
-   - `equipe: true` : atelier créé ou adapté par l’équipe d’Interventhèque ; au moins un reste toujours dans « Ajoutés récemment »
+   - `equipe: true` : atelier créé ou adapté par l’équipe d’Interventhèque ; le plus récent a toujours sa place dans « Ajoutés récemment »
    - `licence` : seulement si ce n'est pas CC BY-NC-SA 4.0
    - `type_ressource` : `atelier`, ou `outil` pour un petit outil, comme un questionnaire. Pas encore affiché
 3. Atelier offert à plusieurs âges : copier plutôt `prendre-soin-de-soi.html` et remplir `versions` (une entrée par tranche d'âge). `age` et `duree` donnent alors l'étendue complète, et la carte affiche le nombre de versions.
@@ -65,6 +65,8 @@ La section « Autres ateliers » au bas des pages d’atelier aussi (`{% include
 La ligne « Vous avez animé cet atelier ? » (`{% include avis-atelier.html %}`, juste après la liste du déroulement) est à garder dans toute nouvelle page, peu importe la provenance de l'atelier. Le titre se remplit seul dans le courriel ; avec `versions`, ajouter `id=v.id age=v.age`.
 
 Ordre des listes : le dernier publié passe devant, selon `publie`, même si plusieurs ateliers sont publiés le même jour. Une fiche sans `publie` passe avant toutes les autres : toujours le remplir.
+
+« Ajoutés récemment » (accueil) : une place pour le plus récent de l’équipe, les deux autres pour les plus récents de deux sources différentes (organisme, ou la communauté). La source est tirée de `auteur` ; les signatures de HORS-PISTE, d’e-Bug et d’éduscol sont regroupées. Si un même organisme signe de plusieurs façons, ajouter `source: "Nom"` à la fiche.
 
 Dans les menus Âge et Thème de la page « Ateliers et outils », un choix sans atelier reste gris.
 

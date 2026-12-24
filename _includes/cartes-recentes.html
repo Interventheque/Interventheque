@@ -1,15 +1,36 @@
 {% comment %}
-  « Ajoutés récemment » : les 3 ateliers les plus récents (champ « publie » de leur fiche,
-  date et heure). Le dernier publié passe devant.
-  Au moins un des 3 vient de l’équipe d’Interventhèque (« equipe: true » dans la fiche) : si les 3 derniers
-  sont tous externes, le plus récent de l’équipe prend la troisième place.
+  « Ajoutés récemment » : 3 ateliers, montrés du plus récent au plus ancien (champ « publie » de leur fiche,
+  date et heure).
+  - Une place pour le plus récent de l’équipe d’Interventhèque (« equipe: true »).
+  - Les deux autres pour les plus récents de deux sources différentes, pour que la section reste variée
+    quand plusieurs ateliers d’un même organisme sont ajoutés d’un coup. La communauté (fiche sans
+    « auteur » ni « equipe ») compte comme une source.
+  La source est le champ « source » s’il y en a un, sinon « auteur » (les signatures de HORS-PISTE, d’e-Bug
+  et d’éduscol sont regroupées).
+  S’il manque une source ou un atelier de l’équipe, les plus récents complètent.
   Tant qu'il y en a moins de 3, des cartes « À venir » complètent la rangée.
 {% endcomment %}
 {% assign recents = site.pages | where: "type_page", "atelier" | sort: "publie", "last" | reverse %}
-{% assign montres = recents | slice: 0, 3 %}
-{% assign equipe_montres = montres | where: "equipe", true %}
-{% assign equipe_tous = recents | where: "equipe", true %}
-{% if recents.size > 3 and equipe_montres.size == 0 and equipe_tous.size > 0 %}{% assign montres = recents | slice: 0, 2 | push: equipe_tous.first %}{% endif %}
+{% assign montres = "" | split: "" %}
+{% assign de_equipe = recents | where: "equipe", true %}
+{% if de_equipe.size > 0 %}{% assign montres = montres | push: de_equipe.first %}{% endif %}
+{% assign sources = "|" %}
+{% for a in recents %}
+  {% if montres.size >= 3 %}{% break %}{% endif %}
+  {% if a.equipe %}{% continue %}{% endif %}
+  {% assign src = a.source | default: a.auteur | default: "communauté" %}
+  {% if src contains "HORS-PISTE" %}{% assign src = "HORS-PISTE" %}{% elsif src contains "e-Bug" %}{% assign src = "e-Bug" %}{% elsif src contains "éduscol" %}{% assign src = "éduscol" %}{% endif %}
+  {% assign cle = src | prepend: "|" | append: "|" %}
+  {% if sources contains cle %}{% continue %}{% endif %}
+  {% assign sources = sources | append: src | append: "|" %}
+  {% assign montres = montres | push: a %}
+{% endfor %}
+{% for a in recents %}
+  {% if montres.size >= 3 %}{% break %}{% endif %}
+  {% assign deja = montres | where: "url", a.url %}
+  {% if deja.size == 0 %}{% assign montres = montres | push: a %}{% endif %}
+{% endfor %}
+{% assign montres = montres | sort: "publie", "last" | reverse %}
         <ul class="grille-ateliers">
 {% for atelier in montres %}
           <li>
