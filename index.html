@@ -6,8 +6,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Interventhèque&nbsp;: Accueil</title>
-  {% include partage.html titre="Interventhèque" description="Des ateliers prêts à animer, partagés entre intervenant·es. Des ressources clés en main pour les intervenant·es psychosociaux qui travaillent auprès des jeunes, partout au Québec." %}
-  <meta name="description" content="Des ateliers prêts à animer, partagés entre intervenant·es. Des ressources clés en main pour les intervenant·es psychosociaux qui travaillent auprès des jeunes, partout au Québec.">
+  {% include partage.html titre="Interventhèque" description="Trouvez gratuitement des ateliers en français à animer auprès des jeunes, ou partagez les vôtres avec d’autres intervenant·es du Québec." %}
+  <meta name="description" content="Trouvez gratuitement des ateliers en français à animer auprès des jeunes, ou partagez les vôtres avec d’autres intervenant·es du Québec.">
   <meta name="robots" content="noindex, nofollow">
   <meta name="theme-color" content="#134530">
 
@@ -136,13 +136,6 @@
     .bandeau .bouton { align-self: start; }
   }
 
-  /* Textes propres à l’ordinateur ou au téléphone */
-  .ordi-seul { display: none; }
-  @media (min-width: 1000px) {
-    .ordi-seul { display: inline; }
-    .mobile-seul { display: none; }
-  }
-
   /* Ordinateur : texte à gauche, illustration à droite, à cheval sur la ligne entre le vert et le blanc cassé */
   @media (min-width: 1000px) {
     :root { --larg-illu: min(625px, 46vw); }
@@ -213,7 +206,7 @@
     <section class="accueil accueil--d" aria-labelledby="titre-accueil">
       <div class="conteneur accueil__contenu">
         <h1 id="titre-accueil">Des ateliers prêts à animer, partagés entre intervenant·es</h1>
-        <p class="accueil__texte"><span class="mobile-seul">Trouvez gratuitement l’atelier qu’il vous faut ou partagez-en un avec la communauté.</span><span class="ordi-seul">Trouvez gratuitement un atelier d’intervention jeunesse, ou partagez le vôtre.</span></p>
+        <p class="accueil__texte">Trouvez gratuitement un atelier d’intervention jeunesse, ou partagez le vôtre.</p>
 
         <!-- Les mots cherchés passent après le # de l’adresse (recherche.js) : ils ne sont envoyés à aucun serveur.
              Le champ n’a pas de « name », pour que ce soit vrai aussi sans JavaScript. -->
@@ -257,7 +250,7 @@
         <a class="bandeau__lien-illu" href="https://forms.gle/kcJ83u1S3pxpbQCv7" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img class="bandeau__illu" src="images/partage-idees.svg?v=1" width="900" height="857" alt=""></a>
         <div class="bandeau__texte">
           <h2 id="titre-partage">Vous avez un atelier qui fonctionne&nbsp;?</h2>
-          <p>Interventhèque mise sur l’entraide entre collègues. Partagez vos fiches ou vos idées, nous les rendrons accessibles gratuitement à toute la communauté.</p>
+          <p>Envoyez-nous une fiche ou une idée. Si nous la publions, toute la communauté pourra s’en servir gratuitement.</p>
         </div>
         <a class="bouton bouton--clair" href="https://forms.gle/kcJ83u1S3pxpbQCv7" target="_blank" rel="noopener">Partager un atelier</a>
       </div>

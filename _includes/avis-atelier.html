@@ -14,7 +14,7 @@ Ce que je changerais :
 (Merci de ne pas inclure d’information qui permettrait de reconnaître un jeune.){% endcapture %}
 {% assign avis_id = "avis" %}{% if include.id %}{% assign avis_id = "avis-" | append: include.id %}{% endif %}
 <div class="avis">
-  <p>Vous avez animé cet atelier&nbsp;? <button class="avis__bouton" type="button" aria-expanded="false" aria-controls="{{ avis_id }}">Votre avis nous aide à nous améliorer</button></p>
+  <p>Vous avez animé cet atelier&nbsp;? <button class="avis__bouton" type="button" aria-expanded="false" aria-controls="{{ avis_id }}">Dites-nous comment ça s’est passé</button></p>
   <div class="avis__bulle" id="{{ avis_id }}">
     <p class="avis__merci">Merci de prendre le temps&nbsp;!</p>
     <a class="avis__lien" href="mailto:interventheque@gmail.com?subject={{ avis_sujet | strip_html | replace: "&nbsp;", " " | url_encode | replace: "+", "%20" }}&amp;body={{ avis_corps | url_encode | replace: "+", "%20" | replace: "%0A", "%0D%0A" }}"><svg class="ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M3 7l9 6 9-6"/></svg><span>Envoyer vos commentaires par courriel</span></a>
