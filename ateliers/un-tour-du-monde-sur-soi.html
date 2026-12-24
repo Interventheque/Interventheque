@@ -1,0 +1,125 @@
+---
+# Fiche de l'atelier : remplit l'accueil et la page de thème
+type_page: atelier
+titre: "Un tour du monde sur soi avec les écoémotions"
+theme: emotions
+sous_theme: anxiete
+theme_2: emotions
+sous_theme_2: nommer
+age: "14 à 17"
+duree: "Plus de 60 min"
+apercu: "un-tour-du-monde-sur-soi-apercu.webp?v=1"
+apercu_vertical: true
+publie: "2026-12-24 01:16"
+type_ressource: atelier
+texte: "Les jeunes nomment ce que l’état de la planète leur fait vivre, puis cherchent des solutions en équipe, de la maison jusqu’à la politique."
+competence: "Composer avec ses émotions et s’engager socialement."
+niveau: "secondaire 3 à 5"
+groupe: "Grand groupe (11 jeunes et plus)"
+materiel: "Fiches des cinq équipes (dans le PDF), une copie, crayons, feuilles, vidéo (lien dans le PDF), diaporama d’animation (site de HORS-PISTE)."
+pdf: "Un-tour-du-monde-sur-soi_14-17-ans_HORS-PISTE.pdf"
+auteur: "Programme HORS-PISTE, Centre RBC, Université de Sherbrooke"
+publication: "septembre 2024"
+licence: "Diffusion non commerciale permise, avec mention de la source"
+# Mots-clés de la recherche : jamais affichés, mais visibles dans le code (rien de privé)
+mots_cles: "écoanxiété, environnement, changements climatiques, planète, espoir, impuissance, engagement, solutions, nature, écocitoyenneté, inquiétude, HORS-PISTE"
+---
+<!doctype html>
+<html lang="fr-CA">
+<head>
+  <meta charset="utf-8">
+  <base href="../">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Interventhèque&nbsp;: Un tour du monde sur soi avec les écoémotions</title>
+  <meta name="description" content="Les jeunes nomment ce que l’état de la planète leur fait vivre, puis cherchent des solutions en équipe, de la maison jusqu’à la politique. 14 à 17 ans, Plus de 60 min.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#134530">
+
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="assets/favicon-16.png" sizes="16x16" type="image/png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+
+  <link rel="stylesheet" href="styles.css?v=67">
+  <link rel="stylesheet" href="bientot.css?v=3">
+  <link rel="stylesheet" href="theme.css?v=16">
+  <link rel="stylesheet" href="atelier.css?v=13">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <a class="lien-evitement" href="ateliers/un-tour-du-monde-sur-soi.html#contenu">Aller au contenu</a>
+
+{% include entete.html %}
+
+  <main id="contenu">
+    <section class="theme-haut atelier-haut" aria-labelledby="titre-atelier">
+      <div class="conteneur">
+        <nav class="fil" aria-label="Fil d’Ariane">
+          <ol>
+            <li><a href="./">Accueil</a></li>
+            <li><a href="emotions.html">Émotions</a></li>
+            <li><a href="emotions.html#anxiete">L’anxiété</a></li>
+          </ol>
+        </nav>
+        <div class="atelier-haut__grille">
+          <div class="atelier-haut__texte">
+{% include titre-atelier.html %}
+            <p class="theme-haut__texte">{{ page.texte }}</p>
+            <p class="atelier-haut__actions"><a class="bouton bouton--principal bouton--grand" href="ateliers/{{ page.pdf }}" target="_blank" rel="noopener">Ouvrir le PDF</a>{% include bouton-courriel.html atelier=page %}</p>
+          </div>
+          <a class="atelier-haut__apercu atelier-haut__apercu--vertical" href="ateliers/{{ page.pdf }}" target="_blank" rel="noopener">
+          <img src="images/ateliers/{{ page.apercu }}" width="1000" height="1294" alt="Aperçu de la première page de l’atelier&nbsp;: Un tour du monde sur soi avec les écoémotions." loading="eager">
+        </a>
+        </div>
+        <div class="atelier-haut__bas">
+          <p class="atelier__signature"><span class="atelier__signature-texte"><span class="atelier__auteur">Par le Programme HORS-PISTE, Université de Sherbrooke</span><span class="atelier__revision">{% include date-externe.html %}</span></span></p>
+          {% include infos-atelier.html age=page.age niveau=page.niveau groupe=page.groupe duree=page.duree %}
+        </div>
+      </div>
+    </section>
+
+    <div class="conteneur animer">
+      <section aria-labelledby="titre-bref">
+        <h2 id="titre-bref">L’atelier en bref</h2>
+        <dl class="animer__liste">
+          <div><dt>Compétence</dt><dd>{{ page.competence }}</dd></div>
+          <div><dt>Objectifs</dt><dd><ul><li>Expliquer ce que sont les écoémotions et l’écoanxiété.</li><li>Nommer les émotions liées à l’état de la planète.</li><li>Proposer des actions pour l’environnement à différents niveaux.</li></ul></dd></div>
+          <div><dt>Évaluation</dt><dd>Pistes de solutions présentées en équipe et échanges en groupe.</dd></div>
+          <div><dt>Matériel requis</dt><dd>{{ page.materiel | replace: "site de HORS-PISTE", '<a class="lien lien--souligne" href="https://sante-mentale-jeunesse.usherbrooke.ca/hors-piste/programme-secondaire/" target="_blank" rel="noopener">site de HORS-PISTE</a>' }}</dd></div>
+          {% include credits-externe.html intro="PDF original, sans modification, de" titre="Un tour du monde sur soi avec les écoémotions" lien="https://sante-mentale-jeunesse.usherbrooke.ca/wp-content/uploads/2024/10/HPs12_atelier_ecoemotions_2024-09-24.pdf" auteur="Programme HORS-PISTE, Centre RBC d’expertise universitaire en santé mentale, Université de Sherbrooke" sous="dont" licence="l’avis aux lecteurs" lien_licence="https://sante-mentale-jeunesse.usherbrooke.ca/" suite="permet la diffusion non commerciale, avec mention de la source" %}
+        </dl>
+      </section>
+      <section aria-labelledby="titre-deroulement">
+        <h2 id="titre-deroulement">Déroulement</h2>
+        <ol class="animer__etapes">
+          <li>Brise-glace&nbsp;: à chaque question, les jeunes montrent s’ils se sentent plutôt autruche (j’aime mieux ne pas y penser), pangolin (pessimiste) ou golden retriever (optimiste). Discuter des émotions que ça suscite. (10 min)</li>
+          <li>Demander ce qu’ils connaissent des changements climatiques et présenter la vidéo. Rappeler que la responsabilité est collective et ne repose pas seulement sur leurs épaules. (10 min)</li>
+          <li>Demander ce que veut dire l’écoanxiété, puis compléter. Il s’agit d’une réaction normale, à accueillir plutôt qu’à éliminer. Présenter ses quatre dimensions. (10 min)</li>
+          <li>Former cinq équipes&nbsp;: individu, famille, classe et école, quartier, politique. Chacune répond aux questions de sa fiche et va chercher une idée auprès d’une autre équipe. Mettre les solutions en commun. (20 min)</li>
+          <li>Expliquer que les écoémotions peuvent être désagréables, comme la tristesse ou la colère, ou agréables, comme la fierté ou l’émerveillement. Les nommer aide à se sentir mieux. (5 min)</li>
+          <li>Parler de changements déjà faits à l’école, dans le quartier et au Québec. (10 min)</li>
+          <li>Demander à chacun une chose à partager avec quelqu’un de son entourage, puis terminer avec des images de nature. (5 min) L’atelier dure 75 minutes. Une icône dans le PDF montre quoi retirer pour la version de 60 minutes.</li>
+        </ol>
+        {% include avis-atelier.html %}
+      </section>
+    </div>
+
+{% include autres-ateliers.html %}
+
+    <section class="conteneur" aria-labelledby="titre-partage">
+      <div class="bandeau">
+        <a class="bandeau__lien-illu" href="https://forms.gle/kcJ83u1S3pxpbQCv7" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img class="bandeau__illu" src="images/partage-idees.svg?v=1" width="900" height="857" alt=""></a>
+        <div class="bandeau__texte">
+          <h2 id="titre-partage">Vous avez un atelier qui fonctionne&nbsp;?</h2>
+          <p>Interventhèque mise sur l’entraide entre collègues. Partagez vos fiches ou vos idées, nous les rendrons accessibles gratuitement à toute la communauté.</p>
+        </div>
+        <a class="bouton bouton--clair" href="https://forms.gle/kcJ83u1S3pxpbQCv7" target="_blank" rel="noopener">Partager un atelier</a>
+      </div>
+    </section>
+  </main>
+
+{% include pied-plan.html %}
+
+  <script src="menu.js?v=19"></script>
+</body>
+</html>

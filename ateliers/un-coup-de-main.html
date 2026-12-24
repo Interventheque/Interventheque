@@ -1,0 +1,124 @@
+---
+# Fiche de l'atelier : remplit l'accueil et la page de thème
+type_page: atelier
+titre: "Un coup de main"
+theme: connaissance-de-soi
+sous_theme: forces-defis
+theme_2: connaissance-de-soi
+sous_theme_2: estime-de-soi
+age: "6 à 7"
+duree: "30 à 45 min"
+apercu: "un-coup-de-main-apercu.webp?v=1"
+apercu_vertical: true
+publie: "2026-12-24 01:19"
+type_ressource: atelier
+texte: "En équipe, les enfants font un grand dessin où chacun n’a qu’une seule couleur, puis nomment les forces qu’ils ont utilisées."
+competence: "Développer sa confiance en soi."
+niveau: "1<sup>re</sup>&nbsp;année"
+groupe: "Grand groupe (11 jeunes et plus)"
+materiel: "Grandes feuilles blanches, une par équipe, crayons de couleurs différentes, un par enfant."
+pdf: "Un-coup-de-main_6-7-ans_HORS-PISTE.pdf"
+auteur: "Programme HORS-PISTE, Centre RBC, Université de Sherbrooke"
+publication: "août 2025"
+licence: "Diffusion non commerciale permise, avec mention de la source"
+# Mots-clés de la recherche : jamais affichés, mais visibles dans le code (rien de privé)
+mots_cles: "confiance en soi, forces, qualités, dessin, travail d’équipe, coopération, découragement, fierté, je ne suis pas capable, talents, entraide, HORS-PISTE"
+---
+<!doctype html>
+<html lang="fr-CA">
+<head>
+  <meta charset="utf-8">
+  <base href="../">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Interventhèque&nbsp;: Un coup de main</title>
+  <meta name="description" content="En équipe, les enfants font un grand dessin où chacun n’a qu’une seule couleur, puis nomment les forces qu’ils ont utilisées. 6 à 7 ans, 30 à 45 min.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#134530">
+
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="assets/favicon-16.png" sizes="16x16" type="image/png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+
+  <link rel="stylesheet" href="styles.css?v=67">
+  <link rel="stylesheet" href="bientot.css?v=3">
+  <link rel="stylesheet" href="theme.css?v=16">
+  <link rel="stylesheet" href="atelier.css?v=13">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <a class="lien-evitement" href="ateliers/un-coup-de-main.html#contenu">Aller au contenu</a>
+
+{% include entete.html %}
+
+  <main id="contenu">
+    <section class="theme-haut atelier-haut" aria-labelledby="titre-atelier">
+      <div class="conteneur">
+        <nav class="fil" aria-label="Fil d’Ariane">
+          <ol>
+            <li><a href="./">Accueil</a></li>
+            <li><a href="connaissance-de-soi.html">Connaissance de soi</a></li>
+            <li><a href="connaissance-de-soi.html#forces-defis">Les forces et les défis</a></li>
+          </ol>
+        </nav>
+        <div class="atelier-haut__grille">
+          <div class="atelier-haut__texte">
+{% include titre-atelier.html %}
+            <p class="theme-haut__texte">{{ page.texte }}</p>
+            <p class="atelier-haut__actions"><a class="bouton bouton--principal bouton--grand" href="ateliers/{{ page.pdf }}" target="_blank" rel="noopener">Ouvrir le PDF</a>{% include bouton-courriel.html atelier=page %}</p>
+          </div>
+          <a class="atelier-haut__apercu atelier-haut__apercu--vertical" href="ateliers/{{ page.pdf }}" target="_blank" rel="noopener">
+          <img src="images/ateliers/{{ page.apercu }}" width="1000" height="1294" alt="Aperçu de la première page de l’atelier&nbsp;: Un coup de main." loading="eager">
+        </a>
+        </div>
+        <div class="atelier-haut__bas">
+          <p class="atelier__signature"><span class="atelier__signature-texte"><span class="atelier__auteur">Par le Programme HORS-PISTE, Université de Sherbrooke</span><span class="atelier__revision">{% include date-externe.html %}</span></span></p>
+          {% include infos-atelier.html age=page.age niveau=page.niveau groupe=page.groupe duree=page.duree %}
+        </div>
+      </div>
+    </section>
+
+    <div class="conteneur animer">
+      <section aria-labelledby="titre-bref">
+        <h2 id="titre-bref">L’atelier en bref</h2>
+        <dl class="animer__liste">
+          <div><dt>Compétence</dt><dd>{{ page.competence }}</dd></div>
+          <div><dt>Objectifs</dt><dd><ul><li>Nommer une force ou une qualité qu’on a.</li><li>Contribuer à un dessin d’équipe.</li><li>Expliquer comment les forces de chacun se complètent.</li></ul></dd></div>
+          <div><dt>Évaluation</dt><dd>Participation au dessin d’équipe et échanges en groupe.</dd></div>
+          <div><dt>Matériel requis</dt><dd>{{ page.materiel }}</dd></div>
+          {% include credits-externe.html intro="PDF original, sans modification, de" titre="Un coup de main (atelier 1.3)" lien="https://sante-mentale-jeunesse.usherbrooke.ca/wp-content/uploads/2024/07/HPp1_1.3_un_coup_de_main_2024-2025.pdf" auteur="Programme HORS-PISTE, Centre RBC d’expertise universitaire en santé mentale, Université de Sherbrooke" sous="dont" licence="l’avis aux lecteurs" lien_licence="https://sante-mentale-jeunesse.usherbrooke.ca/" suite="permet la diffusion non commerciale, avec mention de la source" %}
+        </dl>
+      </section>
+      <section aria-labelledby="titre-deroulement">
+        <h2 id="titre-deroulement">Déroulement</h2>
+        <ol class="animer__etapes">
+          <li>Lire l’histoire&nbsp;: Charlie pense qu’elle n’est pas capable, et Léo lui rappelle ce qu’elle a réussi. Si l’atelier est animé seul, laisser de côté le retour sur l’atelier précédent.</li>
+          <li>Demander&nbsp;: que dirais-tu à Charlie pour la rassurer&nbsp;? T’arrive-t-il de penser que tu n’es pas capable&nbsp;? Que fais-tu alors&nbsp;?</li>
+          <li>Expliquer que chacun a ses forces et ses talents, et que s’en souvenir aide à surmonter une difficulté.</li>
+          <li>Former des équipes de quatre ou cinq. Chaque enfant reçoit un crayon d’une couleur différente. Ensemble, ils dessinent le campement de Léo et de Charlie, et chacun doit participer avec sa couleur.</li>
+          <li>Discuter&nbsp;: quelles forces as-tu utilisées&nbsp;? De quoi es-tu fier ou fière&nbsp;? Aurais-tu pu faire le même dessin seul&nbsp;? Rappeler que chacun a sa place dans une équipe.</li>
+          <li>Lancer le défi&nbsp;: au prochain travail d’équipe, nommer une force de chaque membre.</li>
+        </ol>
+        {% include avis-atelier.html %}
+      </section>
+    </div>
+
+{% include autres-ateliers.html %}
+
+    <section class="conteneur" aria-labelledby="titre-partage">
+      <div class="bandeau">
+        <a class="bandeau__lien-illu" href="https://forms.gle/kcJ83u1S3pxpbQCv7" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img class="bandeau__illu" src="images/partage-idees.svg?v=1" width="900" height="857" alt=""></a>
+        <div class="bandeau__texte">
+          <h2 id="titre-partage">Vous avez un atelier qui fonctionne&nbsp;?</h2>
+          <p>Interventhèque mise sur l’entraide entre collègues. Partagez vos fiches ou vos idées, nous les rendrons accessibles gratuitement à toute la communauté.</p>
+        </div>
+        <a class="bouton bouton--clair" href="https://forms.gle/kcJ83u1S3pxpbQCv7" target="_blank" rel="noopener">Partager un atelier</a>
+      </div>
+    </section>
+  </main>
+
+{% include pied-plan.html %}
+
+  <script src="menu.js?v=19"></script>
+</body>
+</html>

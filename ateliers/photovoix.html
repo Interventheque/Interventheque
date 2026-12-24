@@ -1,0 +1,125 @@
+---
+# Fiche de l'atelier : remplit l'accueil et la page de thème
+type_page: atelier
+titre: "Le Photovoix (#sansfiltre)"
+theme: emotions
+sous_theme: strategies
+theme_2: communication-relations
+sous_theme_2: habiletes-sociales
+age: "14 à 17"
+duree: "Plusieurs séances"
+apercu: "photovoix-apercu.webp?v=1"
+apercu_vertical: true
+publie: "2026-12-24 01:15"
+type_ressource: atelier
+texte: "Les jeunes prennent trois photos de ce qui aide ou nuit à leur bien-être à l’école, en discutent en groupe, puis préparent une exposition."
+competence: "S’exprimer sur ce qui influence son bien-être."
+niveau: "secondaire 3 à 5"
+groupe: "Petit groupe (2 à 10 jeunes)"
+materiel: "Appareil photo ou cellulaire, plateforme de partage de fichiers, photos imprimées, matériel d’exposition, local pour les rencontres."
+pdf: "Photovoix_14-17-ans_HORS-PISTE.pdf"
+auteur: "Programme HORS-PISTE, Centre RBC, Université de Sherbrooke"
+publication: "novembre 2023"
+licence: "Diffusion non commerciale permise, avec mention de la source"
+# Mots-clés de la recherche : jamais affichés, mais visibles dans le code (rien de privé)
+mots_cles: "photo, photographie, bien-être, santé mentale, école, exposition, prise de parole, participation, projet, besoins des jeunes, engagement, art, HORS-PISTE"
+---
+<!doctype html>
+<html lang="fr-CA">
+<head>
+  <meta charset="utf-8">
+  <base href="../">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Interventhèque&nbsp;: Le Photovoix (#sansfiltre)</title>
+  <meta name="description" content="Les jeunes prennent trois photos de ce qui aide ou nuit à leur bien-être à l’école, en discutent en groupe, puis préparent une exposition. 14 à 17 ans, Plusieurs séances.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#134530">
+
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="assets/favicon-16.png" sizes="16x16" type="image/png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+
+  <link rel="stylesheet" href="styles.css?v=67">
+  <link rel="stylesheet" href="bientot.css?v=3">
+  <link rel="stylesheet" href="theme.css?v=16">
+  <link rel="stylesheet" href="atelier.css?v=13">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <a class="lien-evitement" href="ateliers/photovoix.html#contenu">Aller au contenu</a>
+
+{% include entete.html %}
+
+  <main id="contenu">
+    <section class="theme-haut atelier-haut" aria-labelledby="titre-atelier">
+      <div class="conteneur">
+        <nav class="fil" aria-label="Fil d’Ariane">
+          <ol>
+            <li><a href="./">Accueil</a></li>
+            <li><a href="emotions.html">Émotions</a></li>
+            <li><a href="emotions.html#strategies">Les stratégies</a></li>
+          </ol>
+        </nav>
+        <div class="atelier-haut__grille">
+          <div class="atelier-haut__texte">
+{% include titre-atelier.html %}
+            <p class="theme-haut__texte">{{ page.texte }}</p>
+            <p class="atelier-haut__actions"><a class="bouton bouton--principal bouton--grand" href="ateliers/{{ page.pdf }}" target="_blank" rel="noopener">Ouvrir le PDF</a>{% include bouton-courriel.html atelier=page %}</p>
+          </div>
+          <a class="atelier-haut__apercu atelier-haut__apercu--vertical" href="ateliers/{{ page.pdf }}" target="_blank" rel="noopener">
+          <img src="images/ateliers/{{ page.apercu }}" width="1000" height="1294" alt="Aperçu de la première page de l’atelier&nbsp;: Le Photovoix (#sansfiltre)." loading="eager">
+        </a>
+        </div>
+        <div class="atelier-haut__bas">
+          <p class="atelier__signature"><span class="atelier__signature-texte"><span class="atelier__auteur">Par le Programme HORS-PISTE, Université de Sherbrooke</span><span class="atelier__revision">{% include date-externe.html %}</span></span></p>
+          {% include infos-atelier.html age=page.age niveau=page.niveau groupe=page.groupe duree=page.duree %}
+        </div>
+      </div>
+    </section>
+
+    <div class="conteneur animer">
+      <section aria-labelledby="titre-bref">
+        <h2 id="titre-bref">L’atelier en bref</h2>
+        <dl class="animer__liste">
+          <div><dt>Compétence</dt><dd>{{ page.competence }}</dd></div>
+          <div><dt>Objectifs</dt><dd><ul><li>Illustrer en photos ce qui aide ou nuit à son bien-être.</li><li>Expliquer le sens de ses photos au groupe.</li><li>Proposer des pistes pour améliorer la vie à l’école.</li></ul></dd></div>
+          <div><dt>Évaluation</dt><dd>Photos commentées, messages clés de l’exposition et retour en groupe.</dd></div>
+          <div><dt>Matériel requis</dt><dd>{{ page.materiel }}</dd></div>
+          {% include credits-externe.html intro="PDF original, sans modification, de" titre="Le Photovoix pour promouvoir la santé mentale positive des élèves du 2<sup>e</sup>&nbsp;cycle du secondaire" lien="https://sante-mentale-jeunesse.usherbrooke.ca/wp-content/uploads/2023/11/HP12_Photovoix_guide_animation_2023-11-28.pdf" auteur="A.-M. Tougas, M. Gauthier, M.&nbsp;L. Biron et autres (2023), Programme HORS-PISTE, Centre RBC d’expertise universitaire en santé mentale, Université de Sherbrooke" sous="dont" licence="l’avis aux lecteurs" lien_licence="https://sante-mentale-jeunesse.usherbrooke.ca/" suite="permet la diffusion non commerciale, avec mention de la source" %}
+        </dl>
+      </section>
+      <section aria-labelledby="titre-deroulement">
+        <h2 id="titre-deroulement">Déroulement</h2>
+        <ol class="animer__etapes">
+          <li>Préparer le projet&nbsp;: obtenir l’accord de la direction, inviter de 8 à 10 jeunes aux réalités variées, fixer un calendrier et réserver un local. Prévoir environ deux mois en tout.</li>
+          <li>Première rencontre (environ 60 min)&nbsp;: faire un brise-glace, expliquer le projet et discuter de ce que veut dire «&nbsp;une bonne santé mentale à l’école&nbsp;». Présenter les règles&nbsp;: confidentialité, présence, respect.</li>
+          <li>Présenter les consignes de photo&nbsp;: rester en sécurité dans des lieux familiers, ne montrer aucune personne reconnaissable ni situation d’intimité, utiliser des métaphores.</li>
+          <li>Pendant une à deux semaines, chaque jeune prend trois photos de ce qui aide ou nuit à son bien-être à l’école, puis les envoie avant la date prévue.</li>
+          <li>Échanger sur les photos en deux rencontres ou plus (environ 60 min chacune). Chacun présente les siennes&nbsp;: que voit-on&nbsp;? Qu’est-ce que ça veut dire&nbsp;? Que pourrait-on améliorer ou préserver&nbsp;? Dégager ensuite les idées communes.</li>
+          <li>Planifier l’exposition (environ 60 min)&nbsp;: choisir les photos ensemble, écrire un message clé pour chacune, décider du lieu, du moment et du public. Chaque jeune choisit librement d’afficher son nom, un pseudonyme ou rien.</li>
+          <li>Tenir l’exposition, puis revenir sur l’expérience&nbsp;: comment as-tu vécu les étapes&nbsp;? Qu’est-ce que le projet a changé, ou pourrait changer&nbsp;? Diriger au besoin un jeune vers les ressources du milieu.</li>
+        </ol>
+        {% include avis-atelier.html %}
+      </section>
+    </div>
+
+{% include autres-ateliers.html %}
+
+    <section class="conteneur" aria-labelledby="titre-partage">
+      <div class="bandeau">
+        <a class="bandeau__lien-illu" href="https://forms.gle/kcJ83u1S3pxpbQCv7" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img class="bandeau__illu" src="images/partage-idees.svg?v=1" width="900" height="857" alt=""></a>
+        <div class="bandeau__texte">
+          <h2 id="titre-partage">Vous avez un atelier qui fonctionne&nbsp;?</h2>
+          <p>Interventhèque mise sur l’entraide entre collègues. Partagez vos fiches ou vos idées, nous les rendrons accessibles gratuitement à toute la communauté.</p>
+        </div>
+        <a class="bouton bouton--clair" href="https://forms.gle/kcJ83u1S3pxpbQCv7" target="_blank" rel="noopener">Partager un atelier</a>
+      </div>
+    </section>
+  </main>
+
+{% include pied-plan.html %}
+
+  <script src="menu.js?v=19"></script>
+</body>
+</html>

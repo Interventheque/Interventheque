@@ -1,0 +1,125 @@
+---
+# Fiche de l'atelier : remplit l'accueil et la page de thème
+type_page: atelier
+titre: "Mode avion&nbsp;: parlons des écrans"
+theme: sante
+sous_theme: ecrans
+theme_2: emotions
+sous_theme_2: strategies
+age: "14 à 17"
+duree: "45 à 60 min"
+apercu: "mode-avion-apercu.webp?v=1"
+apercu_vertical: true
+publie: "2026-12-24 01:22"
+type_ressource: atelier
+texte: "Les jeunes cherchent le vrai besoin derrière leur utilisation des écrans, parlent de la peur de manquer quelque chose et trouvent des options hors écran."
+competence: "Utiliser des habitudes de vie qui contribuent au bien-être."
+niveau: "secondaire 3 à 5"
+groupe: "Grand groupe (11 jeunes et plus)"
+materiel: "Fiche «&nbsp;Le vrai besoin derrière l’écran&nbsp;», une par jeune, et tableaux «&nbsp;Agir au lieu de scroller&nbsp;» découpés (dans le PDF), papillons adhésifs, tableau, diaporama d’animation (site de HORS-PISTE)."
+pdf: "Mode-avion_14-17-ans_HORS-PISTE.pdf"
+auteur: "Programme HORS-PISTE, Centre RBC, Université de Sherbrooke"
+publication: "août 2026"
+licence: "Contenu écrit sous licence CC BY-NC 4.0"
+# Mots-clés de la recherche : jamais affichés, mais visibles dans le code (rien de privé)
+mots_cles: "cellulaire, téléphone, réseaux sociaux, notifications, FOMO, peur de manquer quelque chose, ennui, attention, scroller, jeux vidéo, habitudes de vie, besoins, HORS-PISTE"
+---
+<!doctype html>
+<html lang="fr-CA">
+<head>
+  <meta charset="utf-8">
+  <base href="../">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Interventhèque&nbsp;: Mode avion&nbsp;: parlons des écrans</title>
+  <meta name="description" content="Les jeunes cherchent le vrai besoin derrière leur utilisation des écrans, parlent de la peur de manquer quelque chose et trouvent des options hors écran. 14 à 17 ans, 45 à 60 min.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#134530">
+
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="assets/favicon-16.png" sizes="16x16" type="image/png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+
+  <link rel="stylesheet" href="styles.css?v=67">
+  <link rel="stylesheet" href="bientot.css?v=3">
+  <link rel="stylesheet" href="theme.css?v=16">
+  <link rel="stylesheet" href="atelier.css?v=13">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <a class="lien-evitement" href="ateliers/mode-avion.html#contenu">Aller au contenu</a>
+
+{% include entete.html %}
+
+  <main id="contenu">
+    <section class="theme-haut atelier-haut" aria-labelledby="titre-atelier">
+      <div class="conteneur">
+        <nav class="fil" aria-label="Fil d’Ariane">
+          <ol>
+            <li><a href="./">Accueil</a></li>
+            <li><a href="sante.html">Santé</a></li>
+            <li><a href="sante.html#ecrans">Les écrans</a></li>
+          </ol>
+        </nav>
+        <div class="atelier-haut__grille">
+          <div class="atelier-haut__texte">
+{% include titre-atelier.html %}
+            <p class="theme-haut__texte">{{ page.texte }}</p>
+            <p class="atelier-haut__actions"><a class="bouton bouton--principal bouton--grand" href="ateliers/{{ page.pdf }}" target="_blank" rel="noopener">Ouvrir le PDF</a>{% include bouton-courriel.html atelier=page %}</p>
+          </div>
+          <a class="atelier-haut__apercu atelier-haut__apercu--vertical" href="ateliers/{{ page.pdf }}" target="_blank" rel="noopener">
+          <img src="images/ateliers/{{ page.apercu }}" width="1000" height="1294" alt="Aperçu de la première page de l’atelier&nbsp;: Mode avion&nbsp;: parlons des écrans." loading="eager">
+        </a>
+        </div>
+        <div class="atelier-haut__bas">
+          <p class="atelier__signature"><span class="atelier__signature-texte"><span class="atelier__auteur">Par le Programme HORS-PISTE, Université de Sherbrooke</span><span class="atelier__revision">{% include date-externe.html %}</span></span></p>
+          {% include infos-atelier.html age=page.age niveau=page.niveau groupe=page.groupe duree=page.duree %}
+        </div>
+      </div>
+    </section>
+
+    <div class="conteneur animer">
+      <section aria-labelledby="titre-bref">
+        <h2 id="titre-bref">L’atelier en bref</h2>
+        <dl class="animer__liste">
+          <div><dt>Compétence</dt><dd>{{ page.competence }}</dd></div>
+          <div><dt>Objectifs</dt><dd><ul><li>Décrire l’effet des notifications sur l’attention et l’écoute.</li><li>Faire des liens entre ses émotions, ses besoins et les écrans.</li><li>Proposer une action hors écran pour répondre à un besoin.</li></ul></dd></div>
+          <div><dt>Évaluation</dt><dd>Fiche « Le vrai besoin derrière l’écran », tableaux en équipe et échanges en groupe.</dd></div>
+          <div><dt>Matériel requis</dt><dd>{{ page.materiel | replace: "site de HORS-PISTE", '<a class="lien lien--souligne" href="https://sante-mentale-jeunesse.usherbrooke.ca/hors-piste/programme-secondaire/" target="_blank" rel="noopener">site de HORS-PISTE</a>' }}</dd></div>
+          {% include credits-externe.html intro="PDF original, sans modification, de" titre="Mode avion&nbsp;: parlons des écrans" lien="https://sante-mentale-jeunesse.usherbrooke.ca/wp-content/uploads/2026/08/HPs12_atelier_ecran_2026-08-11.pdf" auteur="Programme HORS-PISTE, Centre RBC d’expertise universitaire en santé mentale, Université de Sherbrooke" licence="CC&nbsp;BY-NC" lien_licence="https://creativecommons.org/licenses/by-nc/4.0/deed.fr" %}
+        </dl>
+      </section>
+      <section aria-labelledby="titre-deroulement">
+        <h2 id="titre-deroulement">Déroulement</h2>
+        <ol class="animer__etapes">
+          <li>Brise-glace&nbsp;: si ton écran pouvait parler, que dirait-il de ton utilisation&nbsp;? Pendant la discussion, le diaporama fait apparaitre des sons et des images de notifications. Revenir sur leur effet sur la concentration, puis présenter la vidéo. (10 min)</li>
+          <li>Expliquer le lien entre pensées, émotions et réactions. Par exemple, «&nbsp;je n’ai rien à faire&nbsp;» amène de l’ennui, puis l’envie de prendre son téléphone. Demander d’autres exemples. (10 min)</li>
+          <li>Remettre la fiche «&nbsp;Le vrai besoin derrière l’écran&nbsp;». Discuter&nbsp;: l’écran répond-il vraiment à ce besoin, ou est-ce qu’il t’en éloigne&nbsp;?</li>
+          <li>Parler du FOMO, la peur de manquer quelque chose. Lire les situations du PDF&nbsp;: les jeunes lèvent la main, les yeux fermés, et seuls ceux qui se reconnaissent ouvrent les yeux un instant. Revenir sur l’expérience. (20 min avec la fiche)</li>
+          <li>Présenter cinq domaines du bien-être, puis former cinq équipes. Chacune reçoit une situation&nbsp;: quelle émotion, quelle réaction liée aux écrans, est-ce aidant, et quelle autre stratégie essayer&nbsp;?</li>
+          <li>Mettre en commun. Chaque jeune note sur des papillons des gestes réalistes qui lui font du bien, à garder pour ses pauses d’écran. (20 min avec les équipes)</li>
+          <li>Lancer le défi&nbsp;: faire une pause pendant qu’on utilise un écran, trouver le besoin derrière ce geste et une façon d’y répondre hors écran.</li>
+        </ol>
+        {% include avis-atelier.html %}
+      </section>
+    </div>
+
+{% include autres-ateliers.html %}
+
+    <section class="conteneur" aria-labelledby="titre-partage">
+      <div class="bandeau">
+        <a class="bandeau__lien-illu" href="https://forms.gle/kcJ83u1S3pxpbQCv7" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img class="bandeau__illu" src="images/partage-idees.svg?v=1" width="900" height="857" alt=""></a>
+        <div class="bandeau__texte">
+          <h2 id="titre-partage">Vous avez un atelier qui fonctionne&nbsp;?</h2>
+          <p>Interventhèque mise sur l’entraide entre collègues. Partagez vos fiches ou vos idées, nous les rendrons accessibles gratuitement à toute la communauté.</p>
+        </div>
+        <a class="bouton bouton--clair" href="https://forms.gle/kcJ83u1S3pxpbQCv7" target="_blank" rel="noopener">Partager un atelier</a>
+      </div>
+    </section>
+  </main>
+
+{% include pied-plan.html %}
+
+  <script src="menu.js?v=19"></script>
+</body>
+</html>
