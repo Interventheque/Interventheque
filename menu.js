@@ -146,7 +146,77 @@ document.querySelectorAll('.bouton-depli').forEach(function (bouton) {
   if (!colonnes.length || !window.matchMedia) return;
   var mobile = window.matchMedia('(max-width: 640px)');
   var chevron = '<svg class="pied__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg>';
+  // Une seule section ouverte à la fois. L’ouverture, la fermeture de l’autre et le défilement forment
+  // un seul mouvement, au même rythme que les notions des pages de thème (theme.js).
+  var animation = 0;
+  var finir = null;
+  var suivre = true;
+  ['touchstart', 'wheel'].forEach(function (type) {
+    window.addEventListener(type, function () { suivre = false; }, { passive: true });
+  });
+  function regler(col, ouvert) {
+    col.classList.toggle('pied__colonne--ouverte', ouvert);
+    var bouton = col.querySelector('.pied__bouton');
+    if (bouton) bouton.setAttribute('aria-expanded', ouvert ? 'true' : 'false');
+  }
+  function basculer(col) {
+    if (finir) finir();
+    var ouvrir = !col.classList.contains('pied__colonne--ouverte');
+    var changes = Array.prototype.filter.call(colonnes, function (c) {
+      return c === col || (ouvrir && c.classList.contains('pied__colonne--ouverte'));
+    });
+    var listes = changes.map(function (c) { return c.querySelector('ul'); });
+    var avant = listes.map(mesurer);
+    var depart = window.scrollY;
+    changes.forEach(function (c) { regler(c, c === col && ouvrir); });
+    var apres = listes.map(mesurer);
+
+    // Défiler seulement si la section ouverte dépasse de l’écran, juste assez pour la voir au complet.
+    var arrivee = depart;
+    if (ouvrir) {
+      var cadre = col.getBoundingClientRect();
+      var entete = document.querySelector('.entete__rangee');
+      var haut = cadre.top + window.scrollY - (entete ? entete.offsetHeight : 0) - 8;
+      var bas = cadre.bottom + window.scrollY - document.documentElement.clientHeight;
+      arrivee = Math.max(0, Math.min(Math.max(depart, bas), haut));
+    }
+    arrivee = Math.min(arrivee, document.documentElement.scrollHeight - document.documentElement.clientHeight);
+
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      window.scrollTo({ top: arrivee, behavior: 'instant' });
+      return;
+    }
+    function placer(e) {
+      listes.forEach(function (liste, i) {
+        liste.style.display = 'flex';
+        liste.style.overflow = 'hidden';
+        liste.style.height = avant[i].h + (apres[i].h - avant[i].h) * e + 'px';
+        liste.style.paddingBottom = avant[i].p + (apres[i].p - avant[i].p) * e + 'px';
+        liste.style.opacity = apres[i].h ? e : 1 - e;
+      });
+      if (suivre) window.scrollTo({ top: depart + (arrivee - depart) * e, behavior: 'instant' });
+    }
+    finir = function () {
+      cancelAnimationFrame(animation);
+      listes.forEach(function (liste) { liste.removeAttribute('style'); });
+      finir = null;
+    };
+    suivre = true;
+    placer(0);
+    var debut = null;
+    animation = requestAnimationFrame(function avancer(temps) {
+      if (debut === null) debut = temps;
+      var t = Math.min((temps - debut) / 450, 1);
+      placer(1 - Math.pow(1 - t, 3));
+      if (t < 1) animation = requestAnimationFrame(avancer); else finir();
+    });
+  }
+  function mesurer(liste) {
+    var h = liste.offsetHeight;
+    return { h: h, p: h ? parseFloat(getComputedStyle(liste).paddingBottom) : 0 };
+  }
   function maj() {
+    if (finir) finir();
     colonnes.forEach(function (col) {
       var titre = col.querySelector('.pied__titre');
       var liste = col.querySelector('ul');
@@ -160,10 +230,7 @@ document.querySelectorAll('.bouton-depli').forEach(function (bouton) {
         bouton.setAttribute('aria-expanded', col.classList.contains('pied__colonne--ouverte') ? 'true' : 'false');
         bouton.innerHTML = '<span></span>' + chevron;
         bouton.firstChild.textContent = texte;
-        bouton.addEventListener('click', function () {
-          var ouvert = col.classList.toggle('pied__colonne--ouverte');
-          bouton.setAttribute('aria-expanded', ouvert ? 'true' : 'false');
-        });
+        bouton.addEventListener('click', function () { basculer(col); });
         titre.textContent = '';
         titre.appendChild(bouton);
       } else if (!mobile.matches && bouton) {
