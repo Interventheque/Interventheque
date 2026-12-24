@@ -37,7 +37,7 @@ Pour changer le menu ou le pied de page, il suffit de modifier le fichier dans `
    - `apercu_vertical: true` si l'aperçu est en hauteur
    - `mots_cles` : de 8 à 12 mots séparés par des virgules (synonymes, mots du terrain, situations). Ils servent à la recherche et ne s'affichent pas, mais restent visibles dans le code : rien de privé. Inutile d'y remettre le titre ou le thème, ni les pluriels
    - `texte` (la phrase sous le titre) et `competence` : aussi lus par la recherche. `texte` est repris sur la carte, coupé à 2 lignes : dire ce que les jeunes font dès les premiers mots. Avec `versions`, le texte est dans chaque version, et la carte montre celui de la première
-   - `niveau`, `groupe`, `materiel` et `pdf` (nom du fichier) : affichés sur la page et repris dans le courriel. Avec `versions`, ils sont dans chaque version
+   - `niveau`, `groupe`, `materiel` et `pdf` (nom du fichier) : affichés sur la page. Avec `versions`, ils sont dans chaque version
    - `groupe` : une seule de ces cinq étiquettes, écrite exactement ainsi. Elle dit combien de jeunes l'atelier demande, pas comment on les répartit : les équipes de deux ou les sous-groupes vont dans le déroulement, et un public particulier dans `texte`
      - `Individuel` : seul à seul seulement
      - `Petit groupe (2 à 10 jeunes)`
@@ -48,7 +48,7 @@ Pour changer le menu ou le pied de page, il suffit de modifier le fichier dans `
    - `lien_web` : au lieu de `pdf`, l'adresse de l'atelier quand c'est une page web sans PDF (copier `mangeons-ensemble.html`)
    - Avec `lien_pdf` ou `lien_web`, le bouton est `{% include bouton-externe.html %}` ; pour un nouvel organisme, ajouter son nom dans `_includes/site-externe.html`
    - `auteur` : `l’équipe d’Interventhèque`, ou l'organisme pour une ressource externe. À omettre pour un atelier de la communauté
-   - Atelier de la communauté : `{% include signature-communaute.html %}` dans la page, et ces champs selon les réponses au formulaire. La signature et le courriel gardent toujours la même forme
+   - Atelier de la communauté : `{% include signature-communaute.html %}` dans la page, et ces champs selon les réponses au formulaire. La signature garde toujours la même forme
      - « Crédits et licence » : `{% include credits-communaute.html %}` après « Matériel requis », la même phrase pour tous (`suite="…"` pour ajouter une source précise donnée par la personne)
      - `partage_par` : le nom ou le pseudonyme choisi. À omettre pour « Partagé par un·e membre de la communauté »
      - `partage_domaine` : le domaine de travail ou d'études, en minuscules (ex. `éducation spécialisée`), affiché entre parenthèses. À omettre sans réponse
@@ -59,9 +59,7 @@ Pour changer le menu ou le pied de page, il suffit de modifier le fichier dans `
    - `type_ressource` : `atelier`, ou `outil` pour un petit outil, comme un questionnaire. Pas encore affiché
 3. Atelier offert à plusieurs âges : copier plutôt `prendre-soin-de-soi.html` et remplir `versions` (une entrée par tranche d'âge). `age` et `duree` donnent alors l'étendue complète, et la carte affiche le nombre de versions.
 
-Le bouton « Me l'envoyer par courriel » (`_includes/bouton-courriel.html`) se remplit avec la fiche. Le lien complet doit rester sous 2 000 caractères, sinon certains logiciels de courriel le coupent : garder `texte` et `materiel` courts.
-
-Le bouton « Partager cet atelier » (`{% include bouton-partage.html %}`, juste après `bouton-courriel.html` ; avec `versions`, ajouter `atelier=v id=v.id`) est à garder dans toute nouvelle page. Sur téléphone et tablette, il ouvre le menu de partage de l'appareil. Sur ordinateur, il ouvre un petit menu : Copier le lien, Envoyer par courriel et, si le navigateur le permet, Autres applications. Aucun traceur ni script externe.
+Le bouton « Partager cet atelier » (`{% include bouton-partage.html %}`, juste après le bouton « Ouvrir » ; avec `versions`, ajouter `atelier=v id=v.id`) est à garder dans toute nouvelle page. Sur téléphone et tablette, il ouvre le menu de partage de l'appareil. Sur ordinateur, il ouvre un petit menu : Copier le lien, Envoyer par courriel et, si le navigateur le permet, Autres applications. Aucun traceur ni script externe.
 
 Les mots à garder : « Proposer un atelier » pour nous envoyer le sien (formulaire), « Partager » pour envoyer un atelier du site à quelqu'un d'autre.
 

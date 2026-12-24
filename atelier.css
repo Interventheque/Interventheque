@@ -14,8 +14,6 @@
   @media (max-width: 360px) { .atelier-haut .titre-long { --plein: 34px; } }
 }
 .atelier-haut__actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: auto; padding-top: 26px; }
-/* Un peu moins de marge que les autres grands boutons : les trois tiennent sur une ligne à 1280 px */
-.atelier-haut__actions .bouton--grand { padding-inline: 18px; }
 /* Colonne étroite (téléphone, iPad en portrait) : un bouton par ligne, tous de la même largeur */
 @container (max-width: 420px) {
   .atelier-haut__actions .bouton, .atelier-haut__actions .partage { flex: 1 1 100%; }

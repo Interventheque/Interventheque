@@ -41,7 +41,7 @@ mots_cles: "bienveillance, autocritique, échec, erreur, amitié, encouragement,
   <link rel="stylesheet" href="styles.css?v=67">
   <link rel="stylesheet" href="bientot.css?v=5">
   <link rel="stylesheet" href="theme.css?v=16">
-  <link rel="stylesheet" href="atelier.css?v=15">
+  <link rel="stylesheet" href="atelier.css?v=16">
   <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
@@ -63,7 +63,7 @@ mots_cles: "bienveillance, autocritique, échec, erreur, amitié, encouragement,
           <div class="atelier-haut__texte">
 {% include titre-atelier.html %}
             <p class="theme-haut__texte">{{ page.texte }}</p>
-            <div class="atelier-haut__actions"><a class="bouton bouton--principal bouton--grand" href="ateliers/{{ page.pdf }}" target="_blank" rel="noopener">Ouvrir le PDF</a>{% include bouton-courriel.html atelier=page %}{% include bouton-partage.html %}</div>
+            <div class="atelier-haut__actions"><a class="bouton bouton--principal bouton--grand" href="ateliers/{{ page.pdf }}" target="_blank" rel="noopener">Ouvrir le PDF</a>{% include bouton-partage.html %}</div>
           </div>
           <a class="atelier-haut__apercu atelier-haut__apercu--vertical" href="ateliers/{{ page.pdf }}" target="_blank" rel="noopener">
           <img src="images/ateliers/message-vocal-apercu.webp?v=2" width="1190" height="1537" alt="Aperçu de la première page du PDF : titre violet sur un bandeau de formes colorées, puis la description, le matériel et les cinq étapes." loading="eager">

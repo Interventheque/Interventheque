@@ -42,7 +42,7 @@ mots_cles: "stéréotypes, préjugés, filles, garçons, normes, égalité, mét
   <link rel="stylesheet" href="styles.css?v=67">
   <link rel="stylesheet" href="bientot.css?v=5">
   <link rel="stylesheet" href="theme.css?v=16">
-  <link rel="stylesheet" href="atelier.css?v=15">
+  <link rel="stylesheet" href="atelier.css?v=16">
   <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
@@ -64,7 +64,7 @@ mots_cles: "stéréotypes, préjugés, filles, garçons, normes, égalité, mét
           <div class="atelier-haut__texte">
 {% include titre-atelier.html %}
             <p class="theme-haut__texte">{{ page.texte }}</p>
-            <div class="atelier-haut__actions"><a class="bouton bouton--principal bouton--grand" href="ateliers/{{ page.pdf }}" target="_blank" rel="noopener">Ouvrir le PDF</a>{% include bouton-courriel.html atelier=page %}{% include bouton-partage.html %}</div>
+            <div class="atelier-haut__actions"><a class="bouton bouton--principal bouton--grand" href="ateliers/{{ page.pdf }}" target="_blank" rel="noopener">Ouvrir le PDF</a>{% include bouton-partage.html %}</div>
           </div>
           <a class="atelier-haut__apercu atelier-haut__apercu--vertical" href="ateliers/{{ page.pdf }}" target="_blank" rel="noopener">
           <img src="images/ateliers/{{ page.apercu }}" width="1000" height="1414" alt="Aperçu de la première page de l’atelier&nbsp;: Réservé à…." loading="eager">
