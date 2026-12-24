@@ -63,7 +63,7 @@ mots_cles: "cuisine, cuisiner, recette, cuisson, four, vapeur, guide alimentaire
           <div class="atelier-haut__texte">
 {% include titre-atelier.html %}
             <p class="theme-haut__texte">{{ page.texte }}</p>
-            <p class="atelier-haut__actions"><a class="bouton bouton--principal bouton--grand" href="{{ page.lien_web }}" target="_blank" rel="noopener">Ouvrir l’atelier</a>{% include bouton-courriel.html atelier=page %}</p>
+            <p class="atelier-haut__actions">{% include bouton-externe.html %}{% include bouton-courriel.html atelier=page %}</p>
           </div>
           <a class="atelier-haut__apercu atelier-haut__apercu--vertical" href="{{ page.lien_web }}" target="_blank" rel="noopener">
           <img src="images/ateliers/{{ page.apercu }}" width="1000" height="1404" alt="Aperçu de la page de l’activité «&nbsp;À vos marques. Prêts. Cuisinez&nbsp;!&nbsp;» de Santé Canada." loading="eager">

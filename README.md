@@ -44,6 +44,7 @@ Pour changer le menu ou le pied de page, il suffit de modifier le fichier dans `
      - `Individuel ou en groupe` : se fait aussi seul à seul
    - `lien_pdf` : au lieu de `pdf`, l'adresse complète du PDF quand il reste sur le site de l'organisme (copier `emotimat-regulation.html`)
    - `lien_web` : au lieu de `pdf`, l'adresse de l'atelier quand c'est une page web sans PDF (copier `mangeons-ensemble.html`)
+   - Avec `lien_pdf` ou `lien_web`, le bouton est `{% include bouton-externe.html %}` ; pour un nouvel organisme, ajouter son nom dans `_includes/site-externe.html`
    - `auteur` : `l’équipe d’Interventhèque`, ou l'organisme pour une ressource externe. À omettre pour un atelier de la communauté
    - Atelier de la communauté : `{% include signature-communaute.html %}` dans la page, et ces champs selon les réponses au formulaire. La signature et le courriel gardent toujours la même forme
      - `partage_par` : le nom ou le pseudonyme choisi. À omettre pour « Partagé par un·e membre de la communauté »

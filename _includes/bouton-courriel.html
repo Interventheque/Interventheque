@@ -11,7 +11,7 @@
 {% capture courriel_sujet %}Atelier Interventhèque : {{ courriel_titre }}{% endcapture %}
 {% comment %} Atelier hébergé ailleurs : nommer le site sous le lien. {% endcomment %}
 {% assign lien_externe = c.lien_web | default: c.lien_pdf %}
-{% if lien_externe contains "canada.ca/" %}{% assign site_externe = "de Santé Canada" %}{% elsif lien_externe contains "fondation-lamap.org" %}{% assign site_externe = "de la Fondation La main à la pâte" %}{% elsif lien_externe contains "eduscol.education.gouv.fr" %}{% assign site_externe = "d’éduscol" %}{% elsif lien_externe contains "lpnc.univ-grenoble-alpes.fr" %}{% assign site_externe = "du laboratoire LPNC" %}{% else %}{% assign site_externe = "de l’organisme" %}{% endif %}
+{% include site-externe.html adresse=lien_externe %}
 {% capture courriel_corps %}Bonjour,
 
 Voici l’atelier que vous avez demandé sur Interventhèque.

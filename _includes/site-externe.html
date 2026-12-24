@@ -1,0 +1,6 @@
+{% comment %}
+  Nom du site d'un atelier hébergé ailleurs, d'après son adresse (include.adresse).
+  site_bouton : « Ouvrir sur … » ; site_externe : « sur le site … » (courriel).
+  Nouvel organisme : ajouter une ligne ici.
+{% endcomment %}
+{% if include.adresse contains "canada.ca/" %}{% assign site_bouton = "Santé Canada" %}{% assign site_externe = "de Santé Canada" %}{% elsif include.adresse contains "fondation-lamap.org" %}{% assign site_bouton = "La main à la pâte" %}{% assign site_externe = "de la Fondation La main à la pâte" %}{% elsif include.adresse contains "eduscol.education.gouv.fr" %}{% assign site_bouton = "éduscol" %}{% assign site_externe = "d’éduscol" %}{% elsif include.adresse contains "lpnc.univ-grenoble-alpes.fr" %}{% assign site_bouton = "le site du LPNC" %}{% assign site_externe = "du laboratoire LPNC" %}{% else %}{% assign site_bouton = "le site de l’organisme" %}{% assign site_externe = "de l’organisme" %}{% endif %}
