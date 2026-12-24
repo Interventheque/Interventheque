@@ -1,5 +1,0 @@
-{% comment %}
-  « Touche aussi à » : la deuxième notion de l'atelier (theme_2 et sous_theme_2 de sa fiche), avec un lien.
-  Le nom vient de _data/themes.yml.
-{% endcomment %}
-{% if page.sous_theme_2 %}{% assign theme_2 = site.data.themes | where: "id", page.theme_2 | first %}{% assign notion_2 = theme_2.sous_themes | where: "id", page.sous_theme_2 | first %}<div><dt>Touche aussi à</dt><dd><a class="lien lien--souligne" href="{{ page.theme_2 }}.html#{{ page.sous_theme_2 }}">{{ notion_2.nom }}</a></dd></div>{% endif %}
