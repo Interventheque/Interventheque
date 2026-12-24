@@ -1,0 +1,124 @@
+---
+# Fiche de l'atelier : remplit l'accueil et la page de thème
+type_page: atelier
+titre: "L’autobus en panne"
+theme: emotions
+sous_theme: strategies
+theme_2: emotions
+sous_theme_2: nommer
+age: "5 à 6"
+duree: "30 à 45 min"
+apercu: "lautobus-en-panne-apercu.webp?v=1"
+apercu_vertical: true
+publie: "2026-12-24 00:25"
+type_ressource: atelier
+texte: "Les enfants choisissent et miment ce qu’ils ressentiraient dans différentes situations, puis cherchent des moyens de se calmer et essaient une méditation."
+competence: "Composer avec ses émotions et son stress."
+niveau: "maternelle 5&nbsp;ans"
+groupe: "Grand groupe (11 jeunes et plus)"
+materiel: "Cartes des émotions, une par enfant, et quatre mises en situation (dans le PDF), vidéo de méditation (4 min 40)."
+pdf: "Lautobus-en-panne_5-6-ans_HORS-PISTE.pdf"
+auteur: "Programme HORS-PISTE, Centre RBC, Université de Sherbrooke"
+publication: "août 2023"
+licence: "Diffusion non commerciale permise, avec mention de la source"
+# Mots-clés de la recherche : jamais affichés, mais visibles dans le code (rien de privé)
+mots_cles: "joie, colère, tristesse, peur, se calmer, apaisement, méditation, mimer, grosse émotion, garderie, coin calme, HORS-PISTE"
+---
+<!doctype html>
+<html lang="fr-CA">
+<head>
+  <meta charset="utf-8">
+  <base href="../">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Interventhèque&nbsp;: L’autobus en panne</title>
+  <meta name="description" content="Les enfants choisissent et miment ce qu’ils ressentiraient dans différentes situations, puis cherchent des moyens de se calmer et essaient une méditation. 5 à 6 ans, 30 à 45 min.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#134530">
+
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="assets/favicon-16.png" sizes="16x16" type="image/png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+
+  <link rel="stylesheet" href="styles.css?v=67">
+  <link rel="stylesheet" href="bientot.css?v=3">
+  <link rel="stylesheet" href="theme.css?v=16">
+  <link rel="stylesheet" href="atelier.css?v=13">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <a class="lien-evitement" href="ateliers/lautobus-en-panne.html#contenu">Aller au contenu</a>
+
+{% include entete.html %}
+
+  <main id="contenu">
+    <section class="theme-haut atelier-haut" aria-labelledby="titre-atelier">
+      <div class="conteneur">
+        <nav class="fil" aria-label="Fil d’Ariane">
+          <ol>
+            <li><a href="./">Accueil</a></li>
+            <li><a href="emotions.html">Émotions</a></li>
+            <li><a href="emotions.html#strategies">Les stratégies</a></li>
+          </ol>
+        </nav>
+        <div class="atelier-haut__grille">
+          <div class="atelier-haut__texte">
+{% include titre-atelier.html %}
+            <p class="theme-haut__texte">{{ page.texte }}</p>
+            <p class="atelier-haut__actions"><a class="bouton bouton--principal bouton--grand" href="ateliers/{{ page.pdf }}" target="_blank" rel="noopener">Ouvrir le PDF</a>{% include bouton-courriel.html atelier=page %}</p>
+          </div>
+          <a class="atelier-haut__apercu atelier-haut__apercu--vertical" href="ateliers/{{ page.pdf }}" target="_blank" rel="noopener">
+          <img src="images/ateliers/{{ page.apercu }}" width="1000" height="1294" alt="Aperçu de la première page de l’atelier&nbsp;: L’autobus en panne." loading="eager">
+        </a>
+        </div>
+        <div class="atelier-haut__bas">
+          <p class="atelier__signature"><span class="atelier__signature-texte"><span class="atelier__auteur">Par le Programme HORS-PISTE, Université de Sherbrooke</span><span class="atelier__revision">{% include date-externe.html %}</span></span></p>
+          {% include infos-atelier.html age=page.age niveau=page.niveau groupe=page.groupe duree=page.duree %}
+        </div>
+      </div>
+    </section>
+
+    <div class="conteneur animer">
+      <section aria-labelledby="titre-bref">
+        <h2 id="titre-bref">L’atelier en bref</h2>
+        <dl class="animer__liste">
+          <div><dt>Compétence</dt><dd>{{ page.competence }}</dd></div>
+          <div><dt>Objectifs</dt><dd><ul><li>Nommer l’émotion ressentie dans une situation.</li><li>Montrer une émotion à différentes intensités.</li><li>Nommer des moyens de se calmer.</li></ul></dd></div>
+          <div><dt>Évaluation</dt><dd>Choix des cartes et échanges en groupe.</dd></div>
+          <div><dt>Matériel requis</dt><dd>{{ page.materiel | replace: "vidéo de méditation", '<a class="lien lien--souligne" href="https://youtu.be/WnxOoifQ398" target="_blank" rel="noopener">vidéo de méditation</a>' }}</dd></div>
+          {% include credits-externe.html intro="PDF original, sans modification, de" titre="L’autobus en panne (atelier M5.1)" lien="https://sante-mentale-jeunesse.usherbrooke.ca/wp-content/uploads/2023/08/M5.1_autobus_en_panne_2023-2024.pdf" auteur="Programme HORS-PISTE, Centre RBC d’expertise universitaire en santé mentale, Université de Sherbrooke" sous="dont" licence="l’avis aux lecteurs" lien_licence="https://sante-mentale-jeunesse.usherbrooke.ca/" suite="permet la diffusion non commerciale, avec mention de la source" %}
+        </dl>
+      </section>
+      <section aria-labelledby="titre-deroulement">
+        <h2 id="titre-deroulement">Déroulement</h2>
+        <ol class="animer__etapes">
+          <li>Avant l’atelier, imprimer les cartes des émotions pour chaque enfant. Présenter les personnages, puis lire l’histoire&nbsp;: l’autobus de Léo et Charlie tombe en panne en pleine forêt.</li>
+          <li>À l’aide des cartes, demander comment Léo et Charlie peuvent se sentir, puis comment chacun se sentirait à leur place. Rappeler qu’il est normal que les émotions changent au cours d’une journée.</li>
+          <li>Lire les quatre mises en situation. Pour chacune, les enfants choisissent une carte, se lèvent et font semblant de vivre l’émotion, parfois un peu, parfois beaucoup.</li>
+          <li>Inviter des volontaires à raconter une grosse colère, une grosse peine ou une grosse joie. On peut aussi partager un exemple à soi.</li>
+          <li>Demander comment on peut se calmer, puis compléter&nbsp;: respirer, dessiner, écouter de la musique douce, bouger, en parler ou crier dans un coussin.</li>
+          <li>Écouter la méditation, puis montrer avec une carte comment on se sent. Lancer le défi&nbsp;: expliquer ses cartes des émotions à ses parents.</li>
+        </ol>
+        {% include avis-atelier.html %}
+      </section>
+    </div>
+
+{% include autres-ateliers.html %}
+
+    <section class="conteneur" aria-labelledby="titre-partage">
+      <div class="bandeau">
+        <a class="bandeau__lien-illu" href="https://forms.gle/kcJ83u1S3pxpbQCv7" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img class="bandeau__illu" src="images/partage-idees.svg?v=1" width="900" height="857" alt=""></a>
+        <div class="bandeau__texte">
+          <h2 id="titre-partage">Vous avez un atelier qui fonctionne&nbsp;?</h2>
+          <p>Interventhèque mise sur l’entraide entre collègues. Partagez vos fiches ou vos idées, nous les rendrons accessibles gratuitement à toute la communauté.</p>
+        </div>
+        <a class="bouton bouton--clair" href="https://forms.gle/kcJ83u1S3pxpbQCv7" target="_blank" rel="noopener">Partager un atelier</a>
+      </div>
+    </section>
+  </main>
+
+{% include pied-plan.html %}
+
+  <script src="menu.js?v=19"></script>
+</body>
+</html>

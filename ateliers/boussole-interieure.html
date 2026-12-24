@@ -1,0 +1,124 @@
+---
+# Fiche de l'atelier : remplit l'accueil et la page de thème
+type_page: atelier
+titre: "Retrouver le «&nbsp;Nord&nbsp;» grâce à la boussole intérieure"
+theme: connaissance-de-soi
+sous_theme: aspirations
+theme_2: connaissance-de-soi
+sous_theme_2: valeurs
+age: "14 à 17"
+duree: "45 à 60 min"
+apercu: "boussole-interieure-apercu.webp?v=1"
+apercu_vertical: true
+publie: "2026-12-24 00:29"
+type_ressource: atelier
+texte: "Les jeunes remplissent une boussole pour voir ce qui compte pour eux, ce qui les en éloigne et les habitudes de vie qui les en rapprochent."
+competence: "Se connaître et choisir des habitudes de vie qui contribuent au bien-être."
+niveau: "secondaire 3 à 5"
+groupe: "Grand groupe (11 jeunes et plus)"
+materiel: "Fiche «&nbsp;Ma boussole intérieure&nbsp;» recto verso (dans le PDF), une par jeune, tableau, cinq fiches sur les habitudes de vie, diaporama avec extraits vidéo et cahier de réinvestissement (sur le site de HORS-PISTE)."
+pdf: "Boussole-interieure_14-17-ans_HORS-PISTE.pdf"
+auteur: "Programme HORS-PISTE, Centre RBC, Université de Sherbrooke"
+publication: "août 2023"
+licence: "Diffusion non commerciale permise, avec mention de la source"
+# Mots-clés de la recherche : jamais affichés, mais visibles dans le code (rien de privé)
+mots_cles: "valeurs, buts, habitudes de vie, sommeil, écrans, alimentation, activité physique, consommation, motivation, évitement, introspection, HORS-PISTE"
+---
+<!doctype html>
+<html lang="fr-CA">
+<head>
+  <meta charset="utf-8">
+  <base href="../">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Interventhèque&nbsp;: Retrouver le «&nbsp;Nord&nbsp;» grâce à la boussole intérieure</title>
+  <meta name="description" content="Les jeunes remplissent une boussole pour voir ce qui compte pour eux, ce qui les en éloigne et les habitudes de vie qui les en rapprochent. 14 à 17 ans, 45 à 60 min.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#134530">
+
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="assets/favicon-16.png" sizes="16x16" type="image/png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+
+  <link rel="stylesheet" href="styles.css?v=67">
+  <link rel="stylesheet" href="bientot.css?v=3">
+  <link rel="stylesheet" href="theme.css?v=16">
+  <link rel="stylesheet" href="atelier.css?v=13">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <a class="lien-evitement" href="ateliers/boussole-interieure.html#contenu">Aller au contenu</a>
+
+{% include entete.html %}
+
+  <main id="contenu">
+    <section class="theme-haut atelier-haut" aria-labelledby="titre-atelier">
+      <div class="conteneur">
+        <nav class="fil" aria-label="Fil d’Ariane">
+          <ol>
+            <li><a href="./">Accueil</a></li>
+            <li><a href="connaissance-de-soi.html">Connaissance de soi</a></li>
+            <li><a href="connaissance-de-soi.html#aspirations">Les aspirations</a></li>
+          </ol>
+        </nav>
+        <div class="atelier-haut__grille">
+          <div class="atelier-haut__texte">
+{% include titre-atelier.html %}
+            <p class="theme-haut__texte">{{ page.texte }}</p>
+            <p class="atelier-haut__actions"><a class="bouton bouton--principal bouton--grand" href="ateliers/{{ page.pdf }}" target="_blank" rel="noopener">Ouvrir le PDF</a>{% include bouton-courriel.html atelier=page %}</p>
+          </div>
+          <a class="atelier-haut__apercu atelier-haut__apercu--vertical" href="ateliers/{{ page.pdf }}" target="_blank" rel="noopener">
+          <img src="images/ateliers/{{ page.apercu }}" width="1000" height="1294" alt="Aperçu de la première page de l’atelier&nbsp;: Retrouver le «&nbsp;Nord&nbsp;» grâce à la boussole intérieure." loading="eager">
+        </a>
+        </div>
+        <div class="atelier-haut__bas">
+          <p class="atelier__signature"><span class="atelier__signature-texte"><span class="atelier__auteur">Par le Programme HORS-PISTE, Université de Sherbrooke</span><span class="atelier__revision">{% include date-externe.html %}</span></span></p>
+          {% include infos-atelier.html age=page.age niveau=page.niveau groupe=page.groupe duree=page.duree %}
+        </div>
+      </div>
+    </section>
+
+    <div class="conteneur animer">
+      <section aria-labelledby="titre-bref">
+        <h2 id="titre-bref">L’atelier en bref</h2>
+        <dl class="animer__liste">
+          <div><dt>Compétence</dt><dd>{{ page.competence }}</dd></div>
+          <div><dt>Objectifs</dt><dd><ul><li>Nommer la valeur la plus importante pour soi en ce moment.</li><li>Reconnaître ce qui nous en éloigne, comme l’évitement ou des habitudes nuisibles.</li><li>Choisir deux habitudes ou actions qui nous en rapprochent.</li></ul></dd></div>
+          <div><dt>Évaluation</dt><dd>Fiche « Ma boussole intérieure » et échanges en groupe.</dd></div>
+          <div><dt>Matériel requis</dt><dd>{{ page.materiel }}</dd></div>
+          {% include credits-externe.html intro="PDF original, sans modification, de" titre="Retrouver le «&nbsp;Nord&nbsp;» grâce à la boussole intérieure" lien="https://sante-mentale-jeunesse.usherbrooke.ca/wp-content/uploads/2023/09/Boussole_interieure_SHV_2023-09-21.pdf" auteur="Programme HORS-PISTE, Centre RBC d’expertise universitaire en santé mentale, Université de Sherbrooke" sous="dont" licence="l’avis aux lecteurs" lien_licence="https://sante-mentale-jeunesse.usherbrooke.ca/" suite="permet la diffusion non commerciale, avec mention de la source" %}
+        </dl>
+      </section>
+      <section aria-labelledby="titre-deroulement">
+        <h2 id="titre-deroulement">Déroulement</h2>
+        <ol class="animer__etapes">
+          <li>Demander ce que sont les habitudes de vie. En cinq équipes, répondre à des questions sur l’activité physique, les écrans, le sommeil, l’alimentation ou la consommation, puis partager (15 min).</li>
+          <li>Poser «&nbsp;la question qui tue&nbsp;»&nbsp;: pourquoi ne les adopte-t-on pas toujours&nbsp;? Parler de l’effort, de l’inconfort et de la recherche du plaisir. Garder une discussion ouverte et sans jugement.</li>
+          <li>Prendre une pause active&nbsp;: bouger le dos, les épaules et la tête au rythme de sa respiration (5 min).</li>
+          <li>Remettre la boussole. Avec les extraits vidéo du diaporama, chaque jeune la remplit une section à la fois&nbsp;: ce qui est important, ses obstacles intérieurs, ce qui l’éloigne et ce qui l’aide à s’approcher (35 min avec l’étape 5).</li>
+          <li>Revenir au calme, puis discuter&nbsp;: qu’est-ce que cela vous a appris sur vous&nbsp;? Mettre en commun les stratégies aidantes. Chacun peut en ajouter à sa boussole et la prendre en photo.</li>
+          <li>Lancer le défi&nbsp;: essayer deux des actions ou habitudes notées dans la quatrième section au cours des prochaines semaines (5 min).</li>
+        </ol>
+        {% include avis-atelier.html %}
+      </section>
+    </div>
+
+{% include autres-ateliers.html %}
+
+    <section class="conteneur" aria-labelledby="titre-partage">
+      <div class="bandeau">
+        <a class="bandeau__lien-illu" href="https://forms.gle/kcJ83u1S3pxpbQCv7" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img class="bandeau__illu" src="images/partage-idees.svg?v=1" width="900" height="857" alt=""></a>
+        <div class="bandeau__texte">
+          <h2 id="titre-partage">Vous avez un atelier qui fonctionne&nbsp;?</h2>
+          <p>Interventhèque mise sur l’entraide entre collègues. Partagez vos fiches ou vos idées, nous les rendrons accessibles gratuitement à toute la communauté.</p>
+        </div>
+        <a class="bouton bouton--clair" href="https://forms.gle/kcJ83u1S3pxpbQCv7" target="_blank" rel="noopener">Partager un atelier</a>
+      </div>
+    </section>
+  </main>
+
+{% include pied-plan.html %}
+
+  <script src="menu.js?v=19"></script>
+</body>
+</html>

@@ -1,0 +1,124 @@
+---
+# Fiche de l'atelier : remplit l'accueil et la page de thème
+type_page: atelier
+titre: "La grande aventure"
+theme: emotions
+sous_theme: nommer
+theme_2: emotions
+sous_theme_2: strategies
+age: "4 à 5"
+duree: "30 à 45 min"
+apercu: "la-grande-aventure-apercu.webp?v=1"
+apercu_vertical: true
+publie: "2026-12-24 00:24"
+type_ressource: atelier
+texte: "Les enfants miment et devinent des émotions à partir de l’histoire de Léo et Charlie, puis se calment en faisant monter une peluche sur leur ventre."
+competence: "Composer avec ses émotions et son stress."
+niveau: "maternelle 4&nbsp;ans"
+groupe: "Grand groupe (11 jeunes et plus)"
+materiel: "Cartes des émotions (dans le PDF), une par enfant, une peluche par enfant, coin tranquille, musique douce et miroirs au choix."
+pdf: "La-grande-aventure_4-5-ans_HORS-PISTE.pdf"
+auteur: "Programme HORS-PISTE, Centre RBC, Université de Sherbrooke"
+publication: "août 2023"
+licence: "Diffusion non commerciale permise, avec mention de la source"
+# Mots-clés de la recherche : jamais affichés, mais visibles dans le code (rien de privé)
+mots_cles: "joie, colère, tristesse, peur, dégoût, surprise, mimer, visage, respiration, peluche, se calmer, garderie, HORS-PISTE"
+---
+<!doctype html>
+<html lang="fr-CA">
+<head>
+  <meta charset="utf-8">
+  <base href="../">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Interventhèque&nbsp;: La grande aventure</title>
+  <meta name="description" content="Les enfants miment et devinent des émotions à partir de l’histoire de Léo et Charlie, puis se calment en faisant monter une peluche sur leur ventre. 4 à 5 ans, 30 à 45 min.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#134530">
+
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="assets/favicon-16.png" sizes="16x16" type="image/png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+
+  <link rel="stylesheet" href="styles.css?v=67">
+  <link rel="stylesheet" href="bientot.css?v=3">
+  <link rel="stylesheet" href="theme.css?v=16">
+  <link rel="stylesheet" href="atelier.css?v=13">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <a class="lien-evitement" href="ateliers/la-grande-aventure.html#contenu">Aller au contenu</a>
+
+{% include entete.html %}
+
+  <main id="contenu">
+    <section class="theme-haut atelier-haut" aria-labelledby="titre-atelier">
+      <div class="conteneur">
+        <nav class="fil" aria-label="Fil d’Ariane">
+          <ol>
+            <li><a href="./">Accueil</a></li>
+            <li><a href="emotions.html">Émotions</a></li>
+            <li><a href="emotions.html#nommer">Nommer ses émotions</a></li>
+          </ol>
+        </nav>
+        <div class="atelier-haut__grille">
+          <div class="atelier-haut__texte">
+{% include titre-atelier.html %}
+            <p class="theme-haut__texte">{{ page.texte }}</p>
+            <p class="atelier-haut__actions"><a class="bouton bouton--principal bouton--grand" href="ateliers/{{ page.pdf }}" target="_blank" rel="noopener">Ouvrir le PDF</a>{% include bouton-courriel.html atelier=page %}</p>
+          </div>
+          <a class="atelier-haut__apercu atelier-haut__apercu--vertical" href="ateliers/{{ page.pdf }}" target="_blank" rel="noopener">
+          <img src="images/ateliers/{{ page.apercu }}" width="1000" height="1294" alt="Aperçu de la première page de l’atelier&nbsp;: La grande aventure." loading="eager">
+        </a>
+        </div>
+        <div class="atelier-haut__bas">
+          <p class="atelier__signature"><span class="atelier__signature-texte"><span class="atelier__auteur">Par le Programme HORS-PISTE, Université de Sherbrooke</span><span class="atelier__revision">{% include date-externe.html %}</span></span></p>
+          {% include infos-atelier.html age=page.age niveau=page.niveau groupe=page.groupe duree=page.duree %}
+        </div>
+      </div>
+    </section>
+
+    <div class="conteneur animer">
+      <section aria-labelledby="titre-bref">
+        <h2 id="titre-bref">L’atelier en bref</h2>
+        <dl class="animer__liste">
+          <div><dt>Compétence</dt><dd>{{ page.competence }}</dd></div>
+          <div><dt>Objectifs</dt><dd><ul><li>Reconnaître une émotion sur un visage.</li><li>Mimer une émotion pour la faire deviner.</li><li>Utiliser la respiration du ventre pour se calmer.</li></ul></dd></div>
+          <div><dt>Évaluation</dt><dd>Observation pendant le mime et la respiration.</dd></div>
+          <div><dt>Matériel requis</dt><dd>{{ page.materiel }}</dd></div>
+          {% include credits-externe.html intro="PDF original, sans modification, de" titre="La grande aventure (atelier M4.1)" lien="https://sante-mentale-jeunesse.usherbrooke.ca/wp-content/uploads/2023/08/M4.1_LA_GRANDE_AVENTURE_2023-2024.pdf" auteur="Programme HORS-PISTE, Centre RBC d’expertise universitaire en santé mentale, Université de Sherbrooke" sous="dont" licence="l’avis aux lecteurs" lien_licence="https://sante-mentale-jeunesse.usherbrooke.ca/" suite="permet la diffusion non commerciale, avec mention de la source" %}
+        </dl>
+      </section>
+      <section aria-labelledby="titre-deroulement">
+        <h2 id="titre-deroulement">Déroulement</h2>
+        <ol class="animer__etapes">
+          <li>Avant l’atelier, imprimer les cartes des émotions pour chaque enfant. Présenter les personnages, puis lire l’histoire&nbsp;: Léo est triste dans l’autobus qui mène au camp, et Charlie l’aide à se sentir mieux.</li>
+          <li>Expliquer qu’on peut reconnaître les émotions en regardant un visage. Demander ce que Charlie a remarqué sur celui de Léo, et comment était le visage de Charlie.</li>
+          <li>Remettre les cartes des émotions. Les enfants décrivent ce qu’ils voient sur les visages.</li>
+          <li>En cercle, souffler une émotion à l’oreille d’un enfant, qui la mime. Les autres la devinent et nomment les indices qui les ont aidés. Avec un miroir, chacun peut observer son propre visage.</li>
+          <li>Chaque enfant s’allonge dans un coin tranquille, une peluche sur le ventre. Il gonfle son ventre pour la faire monter, puis relâche, pour au moins 10 respirations.</li>
+          <li>Demander comment les enfants se sentent. Lancer le défi&nbsp;: montrer la respiration du ventre à ses parents.</li>
+        </ol>
+        {% include avis-atelier.html %}
+      </section>
+    </div>
+
+{% include autres-ateliers.html %}
+
+    <section class="conteneur" aria-labelledby="titre-partage">
+      <div class="bandeau">
+        <a class="bandeau__lien-illu" href="https://forms.gle/kcJ83u1S3pxpbQCv7" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img class="bandeau__illu" src="images/partage-idees.svg?v=1" width="900" height="857" alt=""></a>
+        <div class="bandeau__texte">
+          <h2 id="titre-partage">Vous avez un atelier qui fonctionne&nbsp;?</h2>
+          <p>Interventhèque mise sur l’entraide entre collègues. Partagez vos fiches ou vos idées, nous les rendrons accessibles gratuitement à toute la communauté.</p>
+        </div>
+        <a class="bouton bouton--clair" href="https://forms.gle/kcJ83u1S3pxpbQCv7" target="_blank" rel="noopener">Partager un atelier</a>
+      </div>
+    </section>
+  </main>
+
+{% include pied-plan.html %}
+
+  <script src="menu.js?v=19"></script>
+</body>
+</html>
