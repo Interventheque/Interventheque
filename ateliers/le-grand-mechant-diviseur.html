@@ -1,0 +1,122 @@
+---
+# Fiche de l'atelier : remplit l'accueil et la page de thème
+type_page: atelier
+titre: "Le grand méchant diviseur"
+theme: communication-relations
+sous_theme: respect
+age: "9 à 12"
+duree: "30 à 45 min"
+apercu: "le-grand-mechant-diviseur-apercu.webp?v=1"
+apercu_vertical: true
+publie: "2026-12-24 03:48"
+type_ressource: atelier
+texte: "Les jeunes sont divisés en groupes selon un critère secret, le devinent, puis discutent de ce qui mène à la discrimination et à l’exclusion."
+competence: "Respecter les différences."
+niveau: "4<sup>e</sup> à 6<sup>e</sup>&nbsp;année"
+groupe: "Grand groupe (11 jeunes et plus)"
+materiel: "Aucun."
+pdf: "Le-grand-mechant-diviseur_9-12-ans_UNESCO.pdf"
+auteur: "UNESCO"
+publication: "mai 2014"
+licence: "CC BY-NC 4.0"
+# Mots-clés de la recherche : jamais affichés, mais visibles dans le code (rien de privé)
+mots_cles: "discrimination, exclusion, racisme, intimidation, rejet, injustice, étiquettes, normal, handicap, jeu, homophobie"
+---
+<!doctype html>
+<html lang="fr-CA">
+<head>
+  <meta charset="utf-8">
+  <base href="../">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Interventhèque&nbsp;: Le grand méchant diviseur</title>
+  <meta name="description" content="Les jeunes sont divisés en groupes selon un critère secret, le devinent, puis discutent de ce qui mène à la discrimination et à l’exclusion. 9 à 12 ans, 30 à 45 min.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#134530">
+
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="assets/favicon-16.png" sizes="16x16" type="image/png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+
+  <link rel="stylesheet" href="styles.css?v=67">
+  <link rel="stylesheet" href="bientot.css?v=3">
+  <link rel="stylesheet" href="theme.css?v=16">
+  <link rel="stylesheet" href="atelier.css?v=13">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <a class="lien-evitement" href="ateliers/le-grand-mechant-diviseur.html#contenu">Aller au contenu</a>
+
+{% include entete.html %}
+
+  <main id="contenu">
+    <section class="theme-haut atelier-haut" aria-labelledby="titre-atelier">
+      <div class="conteneur">
+        <nav class="fil" aria-label="Fil d’Ariane">
+          <ol>
+            <li><a href="./">Accueil</a></li>
+            <li><a href="communication-relations.html">Communication et relations</a></li>
+            <li><a href="communication-relations.html#respect">Le respect</a></li>
+          </ol>
+        </nav>
+        <div class="atelier-haut__grille">
+          <div class="atelier-haut__texte">
+{% include titre-atelier.html %}
+            <p class="theme-haut__texte">{{ page.texte }}</p>
+            <p class="atelier-haut__actions"><a class="bouton bouton--principal bouton--grand" href="ateliers/{{ page.pdf }}" target="_blank" rel="noopener">Ouvrir le PDF</a>{% include bouton-courriel.html atelier=page %}</p>
+          </div>
+          <a class="atelier-haut__apercu atelier-haut__apercu--vertical" href="ateliers/{{ page.pdf }}" target="_blank" rel="noopener">
+          <img src="images/ateliers/{{ page.apercu }}" width="1000" height="1414" alt="Aperçu de la première page de l’atelier&nbsp;: Le grand méchant diviseur." loading="eager">
+        </a>
+        </div>
+        <div class="atelier-haut__bas">
+          <p class="atelier__signature"><span class="atelier__signature-texte"><span class="atelier__auteur">Par l’UNESCO</span><span class="atelier__revision">{% include date-externe.html %}</span></span></p>
+          {% include infos-atelier.html age=page.age niveau=page.niveau groupe=page.groupe duree=page.duree %}
+        </div>
+      </div>
+    </section>
+
+    <div class="conteneur animer">
+      <section aria-labelledby="titre-bref">
+        <h2 id="titre-bref">L’atelier en bref</h2>
+        <dl class="animer__liste">
+          <div><dt>Compétence</dt><dd>{{ page.competence }}</dd></div>
+          <div><dt>Objectifs</dt><dd><ul><li>Deviner et remettre en question les critères qui divisent un groupe.</li><li>Nommer des critères qui divisent les gens dans la vraie vie.</li><li>Expliquer comment une division peut mener à l’exclusion.</li></ul></dd></div>
+          <div><dt>Évaluation</dt><dd>Échanges en groupe pendant et après le jeu.</dd></div>
+          <div><dt>Matériel requis</dt><dd>{{ page.materiel }}</dd></div>
+          {% include credits-externe.html intro="Extrait, sans modification, de" titre="Combattre l’homophobie et la transphobie&nbsp;: propositions pédagogiques (activité&nbsp;2)" lien="https://gcedclearinghouse.org/sites/default/files/resources/190130fre.pdf" auteur="UNESCO, traduction soutenue par la Commission suisse pour l’UNESCO" licence="CC&nbsp;BY-NC&nbsp;4.0" lien_licence="https://creativecommons.org/licenses/by-nc/4.0/deed.fr" %}
+        </dl>
+      </section>
+      <section aria-labelledby="titre-deroulement">
+        <h2 id="titre-deroulement">Déroulement</h2>
+        <ol class="animer__etapes">
+          <li>Expliquer qu’on va chercher pourquoi des personnes sont injustes avec d’autres, et comment se sentent celles qui sont traitées injustement. Établir des règles de respect.</li>
+          <li>Choisir un jeune ou un petit groupe pour être le «&nbsp;grand méchant diviseur&nbsp;». L’adulte peut jouer ce rôle au début.</li>
+          <li>Le diviseur répartit les jeunes en groupes selon un critère secret, facile à voir, comme la couleur des chaussures. Exclure tout critère qui pourrait stigmatiser.</li>
+          <li>Chaque groupe devine le critère. Discuter&nbsp;: est-ce que ce critère a du sens&nbsp;? Auriez-vous formé les mêmes groupes&nbsp;?</li>
+          <li>Avec les plus vieux, nommer des «&nbsp;diviseurs&nbsp;» réels, comme la couleur de la peau, l’âge, un handicap ou les normes de genre. Au besoin, rejouer avec un autre diviseur.</li>
+          <li>Récapituler les critères et expliquer comment diviser ainsi peut mener à la discrimination et à l’exclusion.</li>
+        </ol>
+        {% include avis-atelier.html %}
+      </section>
+    </div>
+
+{% include autres-ateliers.html %}
+
+    <section class="conteneur" aria-labelledby="titre-partage">
+      <div class="bandeau">
+        <a class="bandeau__lien-illu" href="https://forms.gle/kcJ83u1S3pxpbQCv7" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img class="bandeau__illu" src="images/partage-idees.svg?v=1" width="900" height="857" alt=""></a>
+        <div class="bandeau__texte">
+          <h2 id="titre-partage">Vous avez un atelier qui fonctionne&nbsp;?</h2>
+          <p>Interventhèque mise sur l’entraide entre collègues. Partagez vos fiches ou vos idées, nous les rendrons accessibles gratuitement à toute la communauté.</p>
+        </div>
+        <a class="bouton bouton--clair" href="https://forms.gle/kcJ83u1S3pxpbQCv7" target="_blank" rel="noopener">Partager un atelier</a>
+      </div>
+    </section>
+  </main>
+
+{% include pied-plan.html %}
+
+  <script src="menu.js?v=19"></script>
+</body>
+</html>
