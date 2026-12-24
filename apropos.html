@@ -18,7 +18,7 @@
   <link rel="stylesheet" href="styles.css?v=67">
   <link rel="stylesheet" href="bientot.css?v=3">
   <link rel="stylesheet" href="theme.css?v=16">
-  <link rel="stylesheet" href="legal.css?v=8">
+  <link rel="stylesheet" href="legal.css?v=9">
 </head>
 <body>
   <a class="lien-evitement" href="#contenu">Aller au contenu</a>
@@ -48,9 +48,10 @@
         <h2 id="titre-communaute">Par et pour les intervenant·es</h2>
         <p>Ce projet existe grâce à la collaboration et au partage entre collègues. Nous relisons avec soin chaque atelier partagé avant de le publier, pour veiller à sa clarté et à sa pertinence. Un énorme merci à nos contributeur·rices&nbsp;! 🫶 Chaque atelier partagé enrichit la boîte à outils des intervenant·es de partout au Québec. Vous avez un atelier qui fonctionne bien dans votre pratique&nbsp;? <a href="https://forms.gle/kcJ83u1S3pxpbQCv7" target="_blank" rel="noopener">Partagez-le avec nous</a>.</p>
 
+        <span id="rejoindre-equipe"></span>
         <h2 id="titre-joindre">Nous joindre</h2>
         <p>Vos commentaires et vos suggestions sont les bienvenus. Pour une idée, une erreur à signaler ou une question, écrivez-nous à <a href="mailto:interventheque@gmail.com">interventheque@gmail.com</a>.</p>
-        <p>Envie de vous impliquer&nbsp;? Nous cherchons des collègues qui ont des idées et l’envie de bâtir ce projet avec nous. Toute l’équipe y contribue bénévolement. Écrivez-nous à la même adresse.</p>
+        <p class="page-legale__equipe">Envie de vous impliquer&nbsp;? Nous cherchons des collègues qui ont des idées et l’envie de bâtir ce projet avec nous. Toute l’équipe y contribue bénévolement. Écrivez-nous à la même adresse.</p>
       </div>
     </article>
   </main>
@@ -58,5 +59,15 @@
 {% include pied-plan.html %}
 
   <script src="menu.js?v=19"></script>
+  <script>
+    // Relance le surlignage quand on reclique « Rejoindre l’équipe » depuis cette page
+    document.addEventListener('click', function (e) {
+      if (location.hash !== '#rejoindre-equipe' || !e.target.closest('a[href$="#rejoindre-equipe"]')) return;
+      var passage = document.querySelector('.page-legale__equipe');
+      passage.style.animation = 'none';
+      void passage.offsetWidth;
+      passage.style.animation = '';
+    });
+  </script>
 </body>
 </html>
