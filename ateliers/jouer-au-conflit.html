@@ -42,7 +42,7 @@ mots_cles: "chicane, dispute, jeu de rôle, théâtre, solutions, compromis, se 
   <link rel="stylesheet" href="styles.css?v=67">
   <link rel="stylesheet" href="bientot.css?v=5">
   <link rel="stylesheet" href="theme.css?v=16">
-  <link rel="stylesheet" href="atelier.css?v=14">
+  <link rel="stylesheet" href="atelier.css?v=15">
   <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
@@ -64,7 +64,7 @@ mots_cles: "chicane, dispute, jeu de rôle, théâtre, solutions, compromis, se 
           <div class="atelier-haut__texte">
 {% include titre-atelier.html %}
             <p class="theme-haut__texte">{{ page.texte }}</p>
-            <p class="atelier-haut__actions"><a class="bouton bouton--principal bouton--grand" href="ateliers/{{ page.pdf }}" target="_blank" rel="noopener">Ouvrir le PDF</a>{% include bouton-courriel.html atelier=page %}</p>
+            <div class="atelier-haut__actions"><a class="bouton bouton--principal bouton--grand" href="ateliers/{{ page.pdf }}" target="_blank" rel="noopener">Ouvrir le PDF</a>{% include bouton-courriel.html atelier=page %}{% include bouton-partage.html %}</div>
           </div>
           <a class="atelier-haut__apercu atelier-haut__apercu--vertical" href="ateliers/{{ page.pdf }}" target="_blank" rel="noopener">
           <img src="images/ateliers/{{ page.apercu }}" width="1000" height="1294" alt="Aperçu de la première page de l’atelier&nbsp;: Jouer au conflit." loading="eager">
@@ -111,13 +111,13 @@ mots_cles: "chicane, dispute, jeu de rôle, théâtre, solutions, compromis, se 
           <h2 id="titre-partage">Vous avez un atelier qui fonctionne&nbsp;?</h2>
           <p>Envoyez-nous une fiche ou une idée. Si nous la publions, toute la communauté pourra s’en servir gratuitement.</p>
         </div>
-        <a class="bouton bouton--clair" href="https://forms.gle/kcJ83u1S3pxpbQCv7" target="_blank" rel="noopener">Partager un atelier</a>
+        <a class="bouton bouton--clair" href="https://forms.gle/kcJ83u1S3pxpbQCv7" target="_blank" rel="noopener">Proposer un atelier</a>
       </div>
     </section>
   </main>
 
 {% include pied-plan.html %}
 
-  <script src="menu.js?v=20"></script>
+  <script src="menu.js?v=21"></script>
 </body>
 </html>

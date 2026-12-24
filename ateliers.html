@@ -125,7 +125,7 @@
           <h2 id="titre-partage">Vous avez un atelier qui fonctionne&nbsp;?</h2>
           <p>Envoyez-nous une fiche ou une idée. Si nous la publions, toute la communauté pourra s’en servir gratuitement.</p>
         </div>
-        <a class="bouton bouton--clair" href="https://forms.gle/kcJ83u1S3pxpbQCv7" target="_blank" rel="noopener">Partager un atelier</a>
+        <a class="bouton bouton--clair" href="https://forms.gle/kcJ83u1S3pxpbQCv7" target="_blank" rel="noopener">Proposer un atelier</a>
       </div>
     </section>
   </main>
@@ -141,7 +141,7 @@
 "notions": [{% for t in site.data.themes %}{% assign fichier = t.id | append: ".html" %}{% assign p = site.pages | where: "path", fichier | first %}{% for s in t.sous_themes %}{% capture ancre %}id="{{ s.id }}"{% endcapture %}{% assign definition = p.content | split: ancre | slice: 1, 1 | first | split: 'class="sous-theme__texte">' | slice: 1, 1 | first | split: "</p>" | first %}
 {"lien": "{{ t.id }}.html#{{ s.id }}", "definition": {{ definition | jsonify }}, "titre": {{ s.nom | jsonify }}, "theme": {{ t.id | jsonify }}, "nomTheme": {{ t.nom | jsonify }}, "mots": {{ s.mots | jsonify }}}{% unless forloop.last and forloop.parentloop.last %},{% endunless %}{% endfor %}{% endfor %}]}
   </script>
-  <script src="menu.js?v=20"></script>
-  <script src="recherche.js?v=11"></script>
+  <script src="menu.js?v=21"></script>
+  <script src="recherche.js?v=12"></script>
 </body>
 </html>

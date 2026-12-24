@@ -302,10 +302,10 @@
     vide.hidden = n > 0;
     if (!n) {
       vide.textContent = (trouvees.length ? 'Nous n’avons pas encore d’atelier sur ce sujet. En attendant, vous pouvez lire nos explications ci-dessous.'
-        : 'Essayez un autre mot, ou explorez les thèmes ci-dessous.') + ' Vous avez un atelier à proposer\u00a0? ';
+        : 'Essayez un autre mot, ou explorez les thèmes ci-dessous.') + ' Vous avez un atelier qui fonctionne\u00a0? ';
       var lien = document.createElement('a');
       lien.href = 'https://forms.gle/kcJ83u1S3pxpbQCv7'; lien.target = '_blank'; lien.rel = 'noopener';
-      lien.textContent = 'Partagez-le avec la communauté';
+      lien.textContent = 'Proposez-le à la communauté';
       vide.append(lien, '.');
     }
   }

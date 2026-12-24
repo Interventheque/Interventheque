@@ -14,6 +14,13 @@
   @media (max-width: 360px) { .atelier-haut .titre-long { --plein: 34px; } }
 }
 .atelier-haut__actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: auto; padding-top: 26px; }
+/* Un peu moins de marge que les autres grands boutons : les trois tiennent sur une ligne à 1280 px */
+.atelier-haut__actions .bouton--grand { padding-inline: 18px; }
+/* Colonne étroite (téléphone, iPad en portrait) : un bouton par ligne, tous de la même largeur */
+@container (max-width: 420px) {
+  .atelier-haut__actions .bouton, .atelier-haut__actions .partage { flex: 1 1 100%; }
+  .partage__bouton { width: 100%; }
+}
 .atelier-haut .bouton--principal { background: var(--creme); color: var(--vert-fonce); }
 .atelier-haut .bouton--principal:hover { background: #fff; }
 .atelier-haut .bouton--contour { color: var(--creme); box-shadow: inset 0 0 0 1.5px rgba(246, 243, 236, .7); }
@@ -113,3 +120,25 @@ html:not(.js) .avis__fermer { display: none; }
 .js .avis__bulle--ouverte { display: block; }
 /* Pointe de la bulle, vers la phrase */
 .avis__bulle::before { content: ""; position: absolute; top: -7px; left: 28px; width: 12px; height: 12px; background: inherit; border: solid #C9D3C4; border-width: 1px 0 0 1px; transform: rotate(45deg); }
+
+/* « Partager cet atelier » : le bouton et son petit menu (menu.js). Sans JavaScript, le bouton ne servirait à rien : il est caché. */
+html:not(.js) .partage { display: none; }
+.partage { position: relative; }
+/* Le menu passe devant l’aperçu et la ligne du bas */
+.atelier-haut__texte { z-index: 1; }
+.partage__menu { position: absolute; z-index: 5; top: calc(100% + 8px); left: 0; min-width: 100%; width: max-content; max-width: min(320px, 100cqi); padding: 6px; background: var(--carte); color: var(--encre); border: 1px solid rgba(23, 33, 28, .12); border-radius: 12px; box-shadow: 0 12px 32px rgba(23, 33, 28, .24); scroll-margin-block: 110px 20px; }
+.partage__menu ul { list-style: none; margin: 0; padding: 0; }
+.partage__choix { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 46px; padding: 8px 12px; border: 0; border-radius: 8px; background: none; color: var(--encre); font: 600 16px/1.3 var(--texte); text-align: left; text-decoration: none; cursor: pointer; }
+.partage__choix:hover { background: var(--haut); }
+.partage__choix:focus-visible { outline: 3px solid var(--vert); outline-offset: -3px; }
+.partage__choix .ico { flex: none; color: var(--vert); }
+.partage__ico-fait, .partage__copier--fait .partage__ico-lien { display: none; }
+.partage__copier--fait { color: var(--vert); }
+.partage__copier--fait .partage__ico-fait { display: inline; }
+.partage__secours { padding: 8px 12px 10px; font-size: 14px; line-height: 1.45; }
+.partage__secours input { display: block; width: 100%; min-height: 44px; margin-top: 8px; padding: 8px 10px; border: 1.5px solid var(--vert); border-radius: 8px; background: #fff; color: var(--encre); font: 400 16px/1.3 var(--texte); }
+@media (max-width: 640px) {
+  .atelier-haut__actions .partage { flex: 1 1 100%; }
+  .partage__bouton { width: 100%; }
+  .partage__menu { max-width: none; width: 100%; }
+}

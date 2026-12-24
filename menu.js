@@ -263,3 +263,102 @@ document.querySelectorAll('.avis').forEach(function (bloc) {
   });
   document.addEventListener('click', function (e) { if (!bloc.contains(e.target)) basculer(false); });
 });
+
+// « Partager cet atelier » : sur téléphone et tablette, ouvre le menu de partage de l'appareil.
+// Ailleurs, ou si ce menu manque, ouvre un petit menu : copier le lien, courriel, autres applications.
+// Le menu se ferme avec Échap, un deuxième clic sur le bouton ou un clic ailleurs.
+document.querySelectorAll('.partage').forEach(function (bloc) {
+  var bouton = bloc.querySelector('.partage__bouton');
+  var menu = bloc.querySelector('.partage__menu');
+  var copier = bloc.querySelector('.partage__copier');
+  var autres = bloc.querySelector('.partage__autres');
+  var secours = bloc.querySelector('.partage__secours');
+  var champ = secours.querySelector('input');
+  var annonce = bloc.querySelector('[role="status"]');
+  var donnees = { title: bloc.dataset.titre, url: bloc.dataset.lien };
+  var partageAppareil = !!navigator.share && (!navigator.canShare || navigator.canShare(donnees));
+  var tactile = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
+
+  function estOuvert() { return !menu.hidden; }
+  function marquerCopie(faite) {
+    copier.classList.toggle('partage__copier--fait', faite);
+    copier.querySelector('span').textContent = faite ? 'Lien copié' : 'Copier le lien';
+    annonce.textContent = faite ? 'Lien copié' : '';
+  }
+  function basculer(ouvrir) {
+    menu.hidden = !ouvrir;
+    bouton.setAttribute('aria-expanded', ouvrir ? 'true' : 'false');
+    marquerCopie(false);
+    secours.hidden = true;
+    if (ouvrir) menu.scrollIntoView({ block: 'nearest' });
+  }
+  function choix() { return Array.prototype.slice.call(menu.querySelectorAll('li:not([hidden]) .partage__choix')); }
+
+  // Menu de partage de l'appareil. S'il refuse de s'ouvrir, il reste la copie et le courriel.
+  function partagerAppareil() {
+    navigator.share(donnees).then(function () { basculer(false); }, function (erreur) {
+      if (erreur && erreur.name === 'AbortError') return; // la personne a fermé le menu
+      partageAppareil = false;
+      autres.parentNode.hidden = true;
+      basculer(true);
+      choix()[0].focus();
+    });
+  }
+
+  // Copie de secours : le lien est montré et sélectionné, puis copié si le navigateur l'accepte.
+  function copieSecours() {
+    secours.hidden = false;
+    champ.focus();
+    champ.select();
+    var faite = false;
+    try { faite = document.execCommand('copy'); } catch (e) { faite = false; }
+    if (faite) {
+      secours.hidden = true;
+      copier.focus();
+      marquerCopie(true);
+    } else {
+      menu.scrollIntoView({ block: 'nearest' });
+    }
+  }
+
+  autres.parentNode.hidden = !partageAppareil;
+  if (partageAppareil && tactile) {
+    bouton.removeAttribute('aria-expanded');
+    bouton.removeAttribute('aria-controls');
+  }
+
+  bouton.addEventListener('click', function () {
+    if (partageAppareil && tactile) partagerAppareil(); else basculer(!estOuvert());
+  });
+  copier.addEventListener('click', function () {
+    marquerCopie(false);
+    secours.hidden = true;
+    if (!navigator.clipboard || !navigator.clipboard.writeText) { copieSecours(); return; }
+    navigator.clipboard.writeText(donnees.url).then(function () { marquerCopie(true); }, copieSecours);
+  });
+  autres.addEventListener('click', partagerAppareil);
+  champ.addEventListener('focus', function () { champ.select(); });
+
+  bloc.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && estOuvert()) { basculer(false); bouton.focus(); return; }
+    if ((e.key !== 'ArrowDown' && e.key !== 'ArrowUp') || e.target === champ) return;
+    if (e.target === bouton) {
+      if (e.key === 'ArrowUp' || (partageAppareil && tactile)) return;
+      e.preventDefault();
+      if (!estOuvert()) basculer(true);
+      choix()[0].focus();
+      return;
+    }
+    var liste = choix();
+    var i = liste.indexOf(document.activeElement);
+    if (i < 0) return;
+    e.preventDefault();
+    liste[(i + (e.key === 'ArrowDown' ? 1 : -1) + liste.length) % liste.length].focus();
+  });
+  bloc.addEventListener('focusout', function (e) {
+    if (estOuvert() && e.relatedTarget && !bloc.contains(e.relatedTarget)) basculer(false);
+  });
+  document.addEventListener('click', function (e) {
+    if (estOuvert() && !bloc.contains(e.target)) basculer(false);
+  });
+});

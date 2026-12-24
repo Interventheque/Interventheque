@@ -1,0 +1,33 @@
+{% comment %}
+  Bouton « Partager cet atelier », pour envoyer l'atelier à quelqu'un d'autre (menu.js). À ne pas confondre avec
+  « Proposer un atelier », qui mène au formulaire pour nous envoyer le sien.
+  Téléphone et tablette : le menu de partage de l'appareil. Ordinateur, ou appareil sans ce menu : le petit menu ci-dessous.
+  Atelier à plusieurs âges : atelier (une entrée de versions) et id (l'ancre de la version), pour partager l'âge affiché.
+  « Autres applications » reste caché si le navigateur ne peut pas ouvrir le menu de partage de l'ordinateur.
+  Rien n'est envoyé à Interventhèque ni à un réseau social : le lien est l'adresse de la page, sans suivi.
+{% endcomment %}
+{% capture partage_titre %}{{ page.titre }}{% if include.id %} ({{ include.atelier.age }} ans){% endif %}{% endcapture %}
+{% capture partage_lien %}{{ site.url_site }}{{ page.url }}{% if include.id %}#{{ include.id }}{% endif %}{% endcapture %}
+{% capture partage_sujet %}Atelier à découvrir : {{ partage_titre }}{% endcapture %}
+{% capture partage_corps %}Bonjour,
+
+Voici un atelier gratuit d’Interventhèque qui pourrait être utile :
+
+{{ partage_titre }}
+{{ partage_lien }}{% endcapture %}
+{% assign partage_id = "partage" %}{% if include.id %}{% assign partage_id = "partage-" | append: include.id %}{% endif %}
+<div class="partage" data-titre="{{ partage_titre | strip_html | escape_once }}" data-lien="{{ partage_lien }}">
+  <button class="partage__bouton bouton bouton--contour bouton--grand" type="button" aria-expanded="false" aria-controls="{{ partage_id }}">Partager cet atelier</button>
+  <div class="partage__menu" id="{{ partage_id }}" hidden>
+    <ul>
+      <li><button class="partage__choix partage__copier" type="button"><svg class="ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><g class="partage__ico-lien"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></g><path class="partage__ico-fait" d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Copier le lien</span></button></li>
+      <li><a class="partage__choix partage__courriel" href="mailto:?subject={{ partage_sujet | strip_html | replace: "&nbsp;", " " | url_encode | replace: "+", "%20" }}&amp;body={{ partage_corps | strip_html | replace: "&nbsp;", " " | url_encode | replace: "+", "%20" | replace: "%0A", "%0D%0A" }}"><svg class="ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M3 7l9 6 9-6"/></svg><span>Envoyer par courriel</span></a></li>
+      <li hidden><button class="partage__choix partage__autres" type="button"><svg class="ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3M7.5 7.5L12 3l4.5 4.5"/><path d="M8 11H6a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-6a2 2 0 0 0-2-2h-2"/></svg><span>Autres applications</span></button></li>
+    </ul>
+    <div class="partage__secours" hidden>
+      <label for="{{ partage_id }}-lien">La copie n’a pas fonctionné. Voici le lien à copier&nbsp;:</label>
+      <input id="{{ partage_id }}-lien" type="text" readonly value="{{ partage_lien }}">
+    </div>
+  </div>
+  <span class="visuellement-cache" role="status"></span>
+</div>

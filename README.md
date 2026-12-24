@@ -16,7 +16,7 @@ Le site est fait en HTML et CSS tout simples (palette Pousse), publié avec GitH
 - `_includes/pied.html` : le pied de page, commun à toutes les pages
 - `styles.css` : les couleurs, les polices et la mise en page
 - `_includes/partage.html` : l'aperçu des liens partagés. L'adresse du site est dans `_config.yml` (`url_site`)
-- `menu.js` : le menu déroulant Thèmes et les boutons qui se déplient
+- `menu.js` : le menu déroulant Thèmes, les boutons qui se déplient et le menu « Partager cet atelier »
 - `assets/` : le logo et les icônes
 - `polices/` : les polices Young Serif et Instrument Sans, hébergées sur le site (licence OFL), pour ne pas passer par Google Fonts
 
@@ -60,6 +60,10 @@ Pour changer le menu ou le pied de page, il suffit de modifier le fichier dans `
 3. Atelier offert à plusieurs âges : copier plutôt `prendre-soin-de-soi.html` et remplir `versions` (une entrée par tranche d'âge). `age` et `duree` donnent alors l'étendue complète, et la carte affiche le nombre de versions.
 
 Le bouton « Me l'envoyer par courriel » (`_includes/bouton-courriel.html`) se remplit avec la fiche. Le lien complet doit rester sous 2 000 caractères, sinon certains logiciels de courriel le coupent : garder `texte` et `materiel` courts.
+
+Le bouton « Partager cet atelier » (`{% include bouton-partage.html %}`, juste après `bouton-courriel.html` ; avec `versions`, ajouter `atelier=v id=v.id`) est à garder dans toute nouvelle page. Sur téléphone et tablette, il ouvre le menu de partage de l'appareil. Sur ordinateur, il ouvre un petit menu : Copier le lien, Envoyer par courriel et, si le navigateur le permet, Autres applications. Aucun traceur ni script externe.
+
+Les mots à garder : « Proposer un atelier » pour nous envoyer le sien (formulaire), « Partager » pour envoyer un atelier du site à quelqu'un d'autre.
 
 L'accueil (« Ajoutés récemment »), la page du thème et la page « Ateliers et outils » se mettent à jour seuls à la publication.
 La section « Autres ateliers » au bas des pages d’atelier aussi (`{% include autres-ateliers.html %}`, à garder dans toute nouvelle page) : même sous-thème, sinon même thème. Le titre vient du champ `autres` de `_data/themes.yml`.
