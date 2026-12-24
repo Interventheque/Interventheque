@@ -1,0 +1,122 @@
+---
+# Fiche de l'atelier : remplit l'accueil et la page de thème
+type_page: atelier
+titre: "La gestion de la colère"
+theme: emotions
+sous_theme: colere
+age: "14 à 17"
+duree: "Plus de 60 min"
+apercu: "la-gestion-de-la-colere-apercu.webp?v=1"
+apercu_vertical: true
+publie: "2026-12-24 03:34"
+type_ressource: atelier
+texte: "Les jeunes repèrent les signes de la colère dans leur corps, puis cherchent l’émotion ou le besoin qui se cache derrière."
+competence: "Reconnaître sa colère et l’exprimer de façon constructive."
+niveau: "secondaire 3 à 5"
+groupe: "Petit ou grand groupe"
+materiel: "Tableau, crayons rouge et vert, feuilles et crayons."
+pdf: "La-gestion-de-la-colere_14-17-ans_SupAgro-Florac.pdf"
+auteur: "SupAgro, Institut de Florac"
+publication: "juin 2016"
+licence: "CC BY-SA 3.0 France"
+# Mots-clés de la recherche : jamais affichés, mais visibles dans le code (rien de privé)
+mots_cles: "fâché, frustration, violence, conflit, émotion cachée, besoin, limites, respect, signes physiques, impulsivité, remue-méninges, se calmer"
+---
+<!doctype html>
+<html lang="fr-CA">
+<head>
+  <meta charset="utf-8">
+  <base href="../">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Interventhèque&nbsp;: La gestion de la colère</title>
+  <meta name="description" content="Les jeunes repèrent les signes de la colère dans leur corps, puis cherchent l’émotion ou le besoin qui se cache derrière. 14 à 17 ans, Plus de 60 min.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#134530">
+
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="assets/favicon-16.png" sizes="16x16" type="image/png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+
+  <link rel="stylesheet" href="styles.css?v=67">
+  <link rel="stylesheet" href="bientot.css?v=3">
+  <link rel="stylesheet" href="theme.css?v=16">
+  <link rel="stylesheet" href="atelier.css?v=13">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <a class="lien-evitement" href="ateliers/la-gestion-de-la-colere.html#contenu">Aller au contenu</a>
+
+{% include entete.html %}
+
+  <main id="contenu">
+    <section class="theme-haut atelier-haut" aria-labelledby="titre-atelier">
+      <div class="conteneur">
+        <nav class="fil" aria-label="Fil d’Ariane">
+          <ol>
+            <li><a href="./">Accueil</a></li>
+            <li><a href="emotions.html">Émotions</a></li>
+            <li><a href="emotions.html#colere">La colère</a></li>
+          </ol>
+        </nav>
+        <div class="atelier-haut__grille">
+          <div class="atelier-haut__texte">
+{% include titre-atelier.html %}
+            <p class="theme-haut__texte">{{ page.texte }}</p>
+            <p class="atelier-haut__actions"><a class="bouton bouton--principal bouton--grand" href="ateliers/{{ page.pdf }}" target="_blank" rel="noopener">Ouvrir le PDF</a>{% include bouton-courriel.html atelier=page %}</p>
+          </div>
+          <a class="atelier-haut__apercu atelier-haut__apercu--vertical" href="ateliers/{{ page.pdf }}" target="_blank" rel="noopener">
+          <img src="images/ateliers/{{ page.apercu }}" width="1000" height="1395" alt="Aperçu de la première page de l’atelier&nbsp;: La gestion de la colère." loading="eager">
+        </a>
+        </div>
+        <div class="atelier-haut__bas">
+          <p class="atelier__signature"><span class="atelier__signature-texte"><span class="atelier__auteur">Par SupAgro, Institut de Florac</span><span class="atelier__revision">{% include date-externe.html %}</span></span></p>
+          {% include infos-atelier.html age=page.age niveau=page.niveau groupe=page.groupe duree=page.duree %}
+        </div>
+      </div>
+    </section>
+
+    <div class="conteneur animer">
+      <section aria-labelledby="titre-bref">
+        <h2 id="titre-bref">L’atelier en bref</h2>
+        <dl class="animer__liste">
+          <div><dt>Compétence</dt><dd>{{ page.competence }}</dd></div>
+          <div><dt>Objectifs</dt><dd><ul><li>Nommer des côtés positifs et négatifs de la colère.</li><li>Décrire comment la colère se manifeste dans son corps.</li><li>Trouver l’émotion ou le besoin caché derrière une situation de colère.</li></ul></dd></div>
+          <div><dt>Évaluation</dt><dd>Liste de cinq situations de colère et échanges en groupe.</dd></div>
+          <div><dt>Matériel requis</dt><dd>{{ page.materiel }}</dd></div>
+          {% include credits-externe.html titre="Livret pédagogique&nbsp;: Aborder la gestion de conflit" lien="https://portaileduc.net/website/wp-content/uploads/2024/01/livret_pedagogique_gestion_de_conflit.compressed.pdf#page=18" auteur="Anne Saubusse et Alain Manuel, SupAgro, Institut de Florac, illustrations de Marion Aigouy" licence="CC&nbsp;BY-SA&nbsp;3.0&nbsp;France" lien_licence="https://creativecommons.org/licenses/by-sa/3.0/fr/" %}
+        </dl>
+      </section>
+      <section aria-labelledby="titre-deroulement">
+        <h2 id="titre-deroulement">Déroulement</h2>
+        <ol class="animer__etapes">
+          <li>Faire un remue-méninges et noter les mots liés à la colère. Souligner en vert les mots positifs et en rouge les mots négatifs. Que remarque-t-on&nbsp;? Quelles sont les vertus de la colère&nbsp;?</li>
+          <li>Expliquer que la colère est une émotion de base, ni bonne ni mauvaise&nbsp;: elle peut donner l’énergie de se défendre, de changer les choses ou de faire respecter ses limites.</li>
+          <li>Seul, réfléchir à la façon dont la colère se manifeste dans son corps. Partager, puis compléter la liste ensemble&nbsp;: poings fermés, mâchoires serrées, cœur qui bat plus vite.</li>
+          <li>Expliquer que la colère apparaît quand on rencontre un obstacle. Chaque jeune écrit cinq situations qui l’ont mis en colère et la cause de chacune.</li>
+          <li>Présenter l’idée d’«&nbsp;émotion écran&nbsp;»&nbsp;: la colère peut cacher une autre émotion ou un besoin. Reprendre les cinq situations et chercher ce qui se cachait derrière.</li>
+          <li>Discuter des moyens de désamorcer la colère&nbsp;: en reconnaître les premiers signaux, se calmer (s’isoler un moment, respirer, courir, dessiner), puis se demander quel est l’obstacle, l’émotion cachée, le besoin et la demande à faire.</li>
+        </ol>
+        {% include avis-atelier.html %}
+      </section>
+    </div>
+
+{% include autres-ateliers.html %}
+
+    <section class="conteneur" aria-labelledby="titre-partage">
+      <div class="bandeau">
+        <a class="bandeau__lien-illu" href="https://forms.gle/kcJ83u1S3pxpbQCv7" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img class="bandeau__illu" src="images/partage-idees.svg?v=1" width="900" height="857" alt=""></a>
+        <div class="bandeau__texte">
+          <h2 id="titre-partage">Vous avez un atelier qui fonctionne&nbsp;?</h2>
+          <p>Interventhèque mise sur l’entraide entre collègues. Partagez vos fiches ou vos idées, nous les rendrons accessibles gratuitement à toute la communauté.</p>
+        </div>
+        <a class="bouton bouton--clair" href="https://forms.gle/kcJ83u1S3pxpbQCv7" target="_blank" rel="noopener">Partager un atelier</a>
+      </div>
+    </section>
+  </main>
+
+{% include pied-plan.html %}
+
+  <script src="menu.js?v=19"></script>
+</body>
+</html>
