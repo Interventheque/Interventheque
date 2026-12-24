@@ -3,30 +3,36 @@
   d'ateliers d'un coup ne cache pas les autres. Calculé à la création du site : même ordre à chaque visite.
   - HORS-PISTE : environ un atelier sur trois au début, puis de plus en plus, et jamais plus de deux de suite
     tant qu'il reste d'autres ateliers.
-  - Équipe et communauté : environ un atelier sur cinq, jusqu'à épuisement. Les deux alternent tant qu'il en reste,
-    pour qu'un atelier de la communauté (fiche sans « auteur » ni « equipe ») soit parmi les premiers.
+  - Équipe (fiche avec « equipe ») : environ un atelier sur cinq, jusqu'à épuisement.
+  - Communauté (fiche sans « auteur » ni « equipe ») : environ un sur huit, jusqu'à épuisement, dont un dans les 10 premiers.
+  - Autres organismes : les places qui restent.
   - Dans chaque groupe, du plus récent au plus ancien, sans répéter la notion de la carte d'avant si possible.
-  Un petit décalage (« ecart ») évite un motif régulier.
+  Un petit décalage (« ecart ») évite un motif régulier; la communauté n'en a pas, pour ne pas suivre l'équipe pas à pas.
 {% endcomment %}
 {% assign ordre = "" | split: "" %}{% assign q_hp = ordre %}{% assign q_equipe = ordre %}{% assign q_communaute = ordre %}{% assign q_autres = ordre %}
 {% for a in a_ranger %}{% if a.auteur contains "HORS-PISTE" %}{% assign q_hp = q_hp | push: a %}{% elsif a.equipe %}{% assign q_equipe = q_equipe | push: a %}{% elsif a.auteur == nil %}{% assign q_communaute = q_communaute | push: a %}{% else %}{% assign q_autres = q_autres | push: a %}{% endif %}{% endfor %}
-{% assign total = a_ranger.size %}{% assign n_hp = 0 %}{% assign n_nous = 0 %}{% assign n_equipe = 0 %}{% assign n_communaute = 0 %}{% assign taille_nous = q_equipe.size | plus: q_communaute.size %}{% assign n_autres = 0 %}{% assign suite_hp = 0 %}{% assign places = "|" %}{% assign notion_avant = "" %}
+{% assign total = a_ranger.size %}{% assign n_hp = 0 %}{% assign n_equipe = 0 %}{% assign n_communaute = 0 %}{% assign n_autres = 0 %}{% assign suite_hp = 0 %}{% assign places = "|" %}{% assign notion_avant = "" %}
 {% assign part_hp = 0 %}{% if total > 0 %}{% assign part_hp = q_hp.size | times: 1000 | divided_by: total %}{% endif %}
 {% assign debut_hp = part_hp | at_most: 300 %}
-{% assign etendue_nous = taille_nous | times: 5 | at_most: total | at_least: 1 %}
+{% assign etendue_equipe = q_equipe.size | times: 5 | at_most: total | at_least: 1 %}
+{% assign etendue_communaute = q_communaute.size | times: 8 | at_most: total | at_least: 1 %}
 {% for rang in (1..total) %}
 {% assign ecart = rang | times: 4 | plus: 9 | times: rang | modulo: 11 | minus: 5 | times: 140 %}
 {% assign vise_hp = part_hp | minus: debut_hp | times: rang | divided_by: total | plus: debut_hp | times: rang | plus: ecart %}
-{% assign vise_nous = taille_nous | times: 1000 | times: rang | divided_by: etendue_nous | minus: ecart %}
-{% assign fait_hp = n_hp | times: 1000 | plus: 500 %}{% assign fait_nous = n_nous | times: 1000 | plus: 500 %}
-{% assign reste_hp = q_hp.size | minus: n_hp %}{% assign reste_nous = taille_nous | minus: n_nous %}{% assign reste_autres = q_autres.size | minus: n_autres %}
-{% assign reste_non_hp = reste_nous | plus: reste_autres %}
+{% assign vise_equipe = q_equipe.size | times: 1000 | times: rang | divided_by: etendue_equipe | minus: ecart %}
+{% assign vise_communaute = q_communaute.size | times: 1000 | times: rang | divided_by: etendue_communaute %}
+{% assign fait_hp = n_hp | times: 1000 | plus: 500 %}{% assign fait_equipe = n_equipe | times: 1000 | plus: 500 %}{% assign fait_communaute = n_communaute | times: 1000 | plus: 500 %}
+{% assign retard_equipe = vise_equipe | minus: fait_equipe %}{% assign retard_communaute = vise_communaute | minus: fait_communaute %}
+{% assign reste_hp = q_hp.size | minus: n_hp %}{% assign reste_equipe = q_equipe.size | minus: n_equipe %}{% assign reste_communaute = q_communaute.size | minus: n_communaute %}{% assign reste_autres = q_autres.size | minus: n_autres %}
+{% assign reste_nous = reste_equipe | plus: reste_communaute %}{% assign reste_non_hp = reste_nous | plus: reste_autres %}
+{% assign nous = "equipe" %}{% assign retard_nous = retard_equipe %}
+{% if reste_equipe == 0 or reste_communaute > 0 and retard_communaute > retard_equipe %}{% assign nous = "communaute" %}{% assign retard_nous = retard_communaute %}{% endif %}
 {% assign choix = "autres" %}
 {% if reste_non_hp == 0 %}{% assign choix = "hp" %}
 {% elsif reste_hp > 0 and suite_hp < 2 and fait_hp < vise_hp %}{% assign choix = "hp" %}
-{% elsif reste_autres == 0 %}{% assign choix = "nous" %}
-{% elsif reste_nous > 0 and fait_nous < vise_nous %}{% assign choix = "nous" %}{% endif %}
-{% case choix %}{% when "hp" %}{% assign file = q_hp %}{% assign n_hp = n_hp | plus: 1 %}{% assign suite_hp = suite_hp | plus: 1 %}{% when "nous" %}{% assign tour = n_nous | modulo: 2 %}{% assign n_nous = n_nous | plus: 1 %}{% if n_equipe == q_equipe.size or tour == 1 and n_communaute < q_communaute.size %}{% assign file = q_communaute %}{% assign n_communaute = n_communaute | plus: 1 %}{% else %}{% assign file = q_equipe %}{% assign n_equipe = n_equipe | plus: 1 %}{% endif %}{% assign suite_hp = 0 %}{% else %}{% assign file = q_autres %}{% assign n_autres = n_autres | plus: 1 %}{% assign suite_hp = 0 %}{% endcase %}
+{% elsif reste_autres == 0 %}{% assign choix = nous %}
+{% elsif reste_nous > 0 and retard_nous > 0 %}{% assign choix = nous %}{% endif %}
+{% case choix %}{% when "hp" %}{% assign file = q_hp %}{% assign n_hp = n_hp | plus: 1 %}{% assign suite_hp = suite_hp | plus: 1 %}{% when "equipe" %}{% assign file = q_equipe %}{% assign n_equipe = n_equipe | plus: 1 %}{% assign suite_hp = 0 %}{% when "communaute" %}{% assign file = q_communaute %}{% assign n_communaute = n_communaute | plus: 1 %}{% assign suite_hp = 0 %}{% else %}{% assign file = q_autres %}{% assign n_autres = n_autres | plus: 1 %}{% assign suite_hp = 0 %}{% endcase %}
 {% assign premier = nil %}{% assign pris = nil %}
 {% for a in file %}{% capture cle %}|{{ a.url }}|{% endcapture %}{% if places contains cle %}{% continue %}{% endif %}
 {% if premier == nil %}{% assign premier = a %}{% endif %}
