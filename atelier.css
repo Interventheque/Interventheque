@@ -83,6 +83,8 @@
 }
 @media (max-width: 640px) {
   .atelier-haut__actions .bouton { flex: 1 1 100%; }
+  /* âge, groupe et durée : un par ligne */
+  .atelier-haut .carte__infos { flex-direction: column; gap: 4px; }
   .animer h2, .autres h2 { font-size: 27px; }
   .animer h2 { margin-bottom: 18px; }
   .animer__liste dt { font-size: 20px; }
