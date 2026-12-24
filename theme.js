@@ -9,6 +9,10 @@
     section.classList.toggle('sous-theme--ouvert', ouvert);
     section.querySelector('.sous-theme__bouton').setAttribute('aria-expanded', ouvert ? 'true' : 'false');
   }
+  // Sur téléphone, une seule section ouverte à la fois.
+  function ouvrirSeul(section) {
+    sections.forEach(function (s) { ouvrir(s, s === section); });
+  }
   function choisir(id) {
     sections.forEach(function (s) { s.classList.toggle('sous-theme--actif', s.id === id); });
     liens.forEach(function (a) {
@@ -27,8 +31,10 @@
     ouvrir(s, s.classList.contains('sous-theme--ouvert'));
     bouton.addEventListener('click', function () {
       var ouvert = !s.classList.contains('sous-theme--ouvert');
-      ouvrir(s, ouvert);
-      if (ouvert) choisir(s.id);
+      var avant = bouton.getBoundingClientRect().top;
+      if (ouvert) { ouvrirSeul(s); choisir(s.id); } else ouvrir(s, false);
+      // Une section refermée plus haut ferait sauter la page : le titre touché reste à sa place à l’écran.
+      window.scrollBy({ top: bouton.getBoundingClientRect().top - avant, behavior: 'instant' });
     });
   });
 
@@ -38,7 +44,7 @@
       e.preventDefault();
       var id = a.getAttribute('href').slice(1);
       choisir(id);
-      ouvrir(document.getElementById(id), true);
+      ouvrirSeul(document.getElementById(id));
       history.replaceState(null, '', location.pathname + location.search + '#' + id);
       // Si le début du sous-thème est caché plus haut, on y remonte.
       var haut = document.querySelector('.theme-choix');
@@ -50,7 +56,7 @@
   function selonAdresse() {
     var cible = document.getElementById(location.hash.slice(1));
     if (!cible || sections.indexOf(cible) < 0) return;
-    sections.forEach(function (s) { ouvrir(s, s === cible); });
+    ouvrirSeul(cible);
     choisir(cible.id);
     cible.scrollIntoView();
   }
