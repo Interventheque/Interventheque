@@ -19,12 +19,16 @@
 
 /* À propos : « Envie de vous impliquer » surligné environ 3 s, seulement à l’arrivée par « Rejoindre l’équipe » (pied de page). L’ombre agrandit le fond sans déplacer le texte. */
 #rejoindre-equipe:target ~ .page-legale__equipe { border-radius: 4px; animation: surlignage 4s ease forwards; }
+/* À propos : même surlignage pour la section des organismes, à l’arrivée par « Pour les organismes » (pied de page) */
+.page-legale__organismes { margin-top: 32px; }
+.page-legale__organismes:target { border-radius: 4px; animation: surlignage 4s ease forwards; }
 @keyframes surlignage {
   0%, 75% { background-color: #E3EFE6; box-shadow: 0 0 0 8px #E3EFE6; }
   100% { background-color: transparent; box-shadow: 0 0 0 8px transparent; }
 }
 @media (prefers-reduced-motion: reduce) {
   #rejoindre-equipe:target ~ .page-legale__equipe { animation: none; background-color: #E3EFE6; box-shadow: 0 0 0 8px #E3EFE6; }
+  .page-legale__organismes:target { animation: none; background-color: #E3EFE6; box-shadow: 0 0 0 8px #E3EFE6; }
 }
 
 /* Haut de page vert foncé (à charger après theme.css) : titre, date, courte description et illustration */
