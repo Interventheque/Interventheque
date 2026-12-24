@@ -5,6 +5,7 @@
     tant qu'il reste d'autres ateliers.
   - Équipe (fiche avec « equipe ») : environ un atelier sur cinq, jusqu'à épuisement.
   - Communauté (fiche sans « auteur » ni « equipe ») : environ un sur huit, jusqu'à épuisement, dont un dans les 10 premiers.
+    Dans une liste courte (pages de thème), dans la première moitié, pour rester visible sur téléphone (4 cartes).
   - Autres organismes : les places qui restent.
   - Dans chaque groupe, du plus récent au plus ancien, sans répéter la notion de la carte d'avant si possible.
   Un petit décalage (« ecart ») évite un motif régulier; la communauté n'en a pas, pour ne pas suivre l'équipe pas à pas.
@@ -15,7 +16,7 @@
 {% assign part_hp = 0 %}{% if total > 0 %}{% assign part_hp = q_hp.size | times: 1000 | divided_by: total %}{% endif %}
 {% assign debut_hp = part_hp | at_most: 300 %}
 {% assign etendue_equipe = q_equipe.size | times: 5 | at_most: total | at_least: 1 %}
-{% assign etendue_communaute = q_communaute.size | times: 8 | at_most: total | at_least: 1 %}
+{% assign moitie = total | divided_by: 2 %}{% assign etendue_communaute = q_communaute.size | times: 8 | at_most: moitie | at_least: 1 %}
 {% for rang in (1..total) %}
 {% assign ecart = rang | times: 4 | plus: 9 | times: rang | modulo: 11 | minus: 5 | times: 140 %}
 {% assign vise_hp = part_hp | minus: debut_hp | times: rang | divided_by: total | plus: debut_hp | times: rang | plus: ecart %}
