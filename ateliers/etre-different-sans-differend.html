@@ -1,0 +1,122 @@
+---
+# Fiche de l'atelier : remplit l'accueil et la page de thème
+type_page: atelier
+titre: "Être différent sans différend"
+theme: communication-relations
+sous_theme: respect
+age: "10 à 11"
+duree: "30 à 45 min"
+apercu: "etre-different-sans-differend-apercu.webp?v=1"
+apercu_vertical: true
+publie: "2026-12-24 00:47"
+type_ressource: atelier
+texte: "Les jeunes portent dans le dos une étiquette qu’ils ne voient pas et cherchent des partenaires de voyage, puis discutent de l’effet des préjugés."
+competence: "Respecter les différences et combattre les préjugés."
+niveau: "5<sup>e</sup>&nbsp;année"
+groupe: "Grand groupe (11 jeunes et plus)"
+materiel: "Trente étiquettes autocollantes à préparer (liste dans le PDF), vidéo sur les stéréotypes et les préjugés, jusqu’à 1 min 55."
+pdf: "Etre-different-sans-differend_10-11-ans_HORS-PISTE.pdf"
+auteur: "Programme HORS-PISTE, Centre RBC, Université de Sherbrooke"
+publication: "août 2023"
+licence: "Diffusion non commerciale permise, avec mention de la source"
+# Mots-clés de la recherche : jamais affichés, mais visibles dans le code (rien de privé)
+mots_cles: "préjugés, stéréotypes, étiquettes, différences, discrimination, racisme, sexisme, rejet, exclusion, tolérance, jeu, HORS-PISTE"
+---
+<!doctype html>
+<html lang="fr-CA">
+<head>
+  <meta charset="utf-8">
+  <base href="../">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Interventhèque&nbsp;: Être différent sans différend</title>
+  <meta name="description" content="Les jeunes portent dans le dos une étiquette qu’ils ne voient pas et cherchent des partenaires de voyage, puis discutent de l’effet des préjugés. 10 à 11 ans, 30 à 45 min.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#134530">
+
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="assets/favicon-16.png" sizes="16x16" type="image/png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+
+  <link rel="stylesheet" href="styles.css?v=67">
+  <link rel="stylesheet" href="bientot.css?v=3">
+  <link rel="stylesheet" href="theme.css?v=16">
+  <link rel="stylesheet" href="atelier.css?v=13">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <a class="lien-evitement" href="ateliers/etre-different-sans-differend.html#contenu">Aller au contenu</a>
+
+{% include entete.html %}
+
+  <main id="contenu">
+    <section class="theme-haut atelier-haut" aria-labelledby="titre-atelier">
+      <div class="conteneur">
+        <nav class="fil" aria-label="Fil d’Ariane">
+          <ol>
+            <li><a href="./">Accueil</a></li>
+            <li><a href="communication-relations.html">Communication et relations</a></li>
+            <li><a href="communication-relations.html#respect">Le respect</a></li>
+          </ol>
+        </nav>
+        <div class="atelier-haut__grille">
+          <div class="atelier-haut__texte">
+{% include titre-atelier.html %}
+            <p class="theme-haut__texte">{{ page.texte }}</p>
+            <p class="atelier-haut__actions"><a class="bouton bouton--principal bouton--grand" href="ateliers/{{ page.pdf }}" target="_blank" rel="noopener">Ouvrir le PDF</a>{% include bouton-courriel.html atelier=page %}</p>
+          </div>
+          <a class="atelier-haut__apercu atelier-haut__apercu--vertical" href="ateliers/{{ page.pdf }}" target="_blank" rel="noopener">
+          <img src="images/ateliers/{{ page.apercu }}" width="1000" height="1294" alt="Aperçu de la première page de l’atelier&nbsp;: Être différent sans différend." loading="eager">
+        </a>
+        </div>
+        <div class="atelier-haut__bas">
+          <p class="atelier__signature"><span class="atelier__signature-texte"><span class="atelier__auteur">Par le Programme HORS-PISTE, Université de Sherbrooke</span><span class="atelier__revision">{% include date-externe.html %}</span></span></p>
+          {% include infos-atelier.html age=page.age niveau=page.niveau groupe=page.groupe duree=page.duree %}
+        </div>
+      </div>
+    </section>
+
+    <div class="conteneur animer">
+      <section aria-labelledby="titre-bref">
+        <h2 id="titre-bref">L’atelier en bref</h2>
+        <dl class="animer__liste">
+          <div><dt>Compétence</dt><dd>{{ page.competence }}</dd></div>
+          <div><dt>Objectifs</dt><dd><ul><li>Expliquer ce qu’est un préjugé.</li><li>Décrire l’effet des étiquettes sur les personnes.</li><li>Nommer des façons d’agir contre les préjugés.</li></ul></dd></div>
+          <div><dt>Évaluation</dt><dd>Échanges en groupe avant et après le jeu.</dd></div>
+          <div><dt>Matériel requis</dt><dd>{{ page.materiel | replace: "vidéo sur les stéréotypes et les préjugés", '<a class="lien lien--souligne" href="https://www.youtube.com/watch?v=798q8o_Y-cc" target="_blank" rel="noopener">vidéo sur les stéréotypes et les préjugés</a>' }}</dd></div>
+          {% include credits-externe.html intro="PDF original, sans modification, de" titre="Être différent sans différend (atelier 5.4)" lien="https://sante-mentale-jeunesse.usherbrooke.ca/wp-content/uploads/2024/07/HPp1_5.4_etre_different_sans_differend_2024-2025.pdf" auteur="Programme HORS-PISTE, Centre RBC d’expertise universitaire en santé mentale, Université de Sherbrooke" sous="dont" licence="l’avis aux lecteurs" lien_licence="https://sante-mentale-jeunesse.usherbrooke.ca/" suite="permet la diffusion non commerciale, avec mention de la source" %}
+        </dl>
+      </section>
+      <section aria-labelledby="titre-deroulement">
+        <h2 id="titre-deroulement">Déroulement</h2>
+        <ol class="animer__etapes">
+          <li>Lire l’histoire&nbsp;: William a dit que les filles étaient nulles au baseball. Si l’atelier est animé seul, laisser de côté le retour sur l’atelier précédent.</li>
+          <li>Demander ce que sont un préjugé et un stéréotype, puis compléter avec la vidéo. Les jeunes donnent des exemples de préjugés observés autour d’eux.</li>
+          <li>Présenter le jeu&nbsp;: à l’aéroport, chacun cherche un ou deux partenaires de voyage, en se fiant seulement aux étiquettes. Coller une étiquette dans le dos de chaque jeune, sans dire ce qui est écrit (environ 20 min avec la discussion).</li>
+          <li>Le jeu peut créer un inconfort. Choisir à qui donner les étiquettes négatives, prévenir ces jeunes que l’étiquette ne parle pas d’eux, ou jouer en silence avec un signe de tête.</li>
+          <li>Discuter&nbsp;: pourquoi certaines personnes ont-elles été mises de côté&nbsp;? Est-ce leur faute&nbsp;? T’arrive-t-il de poser des étiquettes sans connaître la personne&nbsp;?</li>
+          <li>Chercher comment agir devant un préjugé&nbsp;: ne pas rire des blagues, exprimer son désaccord, en parler à un adulte de confiance. Lancer le défi&nbsp;: aller vers une nouvelle personne à la récréation.</li>
+        </ol>
+        {% include avis-atelier.html %}
+      </section>
+    </div>
+
+{% include autres-ateliers.html %}
+
+    <section class="conteneur" aria-labelledby="titre-partage">
+      <div class="bandeau">
+        <a class="bandeau__lien-illu" href="https://forms.gle/kcJ83u1S3pxpbQCv7" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img class="bandeau__illu" src="images/partage-idees.svg?v=1" width="900" height="857" alt=""></a>
+        <div class="bandeau__texte">
+          <h2 id="titre-partage">Vous avez un atelier qui fonctionne&nbsp;?</h2>
+          <p>Interventhèque mise sur l’entraide entre collègues. Partagez vos fiches ou vos idées, nous les rendrons accessibles gratuitement à toute la communauté.</p>
+        </div>
+        <a class="bouton bouton--clair" href="https://forms.gle/kcJ83u1S3pxpbQCv7" target="_blank" rel="noopener">Partager un atelier</a>
+      </div>
+    </section>
+  </main>
+
+{% include pied-plan.html %}
+
+  <script src="menu.js?v=19"></script>
+</body>
+</html>

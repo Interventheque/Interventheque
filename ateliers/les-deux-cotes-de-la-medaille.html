@@ -1,0 +1,124 @@
+---
+# Fiche de l'atelier : remplit l'accueil et la page de thème
+type_page: atelier
+titre: "Les deux côtés de la médaille"
+theme: communication-relations
+sous_theme: respect
+theme_2: emotions
+sous_theme_2: pleine-conscience
+age: "8 à 9"
+duree: "30 à 45 min"
+apercu: "les-deux-cotes-de-la-medaille-apercu.webp?v=1"
+apercu_vertical: true
+publie: "2026-12-24 00:42"
+type_ressource: atelier
+texte: "Les jeunes parlent de ce qu’on ressent quand on se sent jugé, puis essaient une marche en pleine conscience et une méditation de la bonté."
+competence: "Cultiver le non-jugement envers les autres."
+niveau: "3<sup>e</sup>&nbsp;année"
+groupe: "Grand groupe (11 jeunes et plus)"
+materiel: "Textes «&nbsp;Traverse consciente du pont&nbsp;» et «&nbsp;Méditation de la bonté&nbsp;», fiche «&nbsp;La méditation&nbsp;», une par jeune (dans le PDF), version audio de la méditation au choix, couvertures au choix."
+pdf: "Les-deux-cotes-de-la-medaille_8-9-ans_HORS-PISTE.pdf"
+auteur: "Programme HORS-PISTE, Centre RBC, Université de Sherbrooke"
+publication: "août 2024"
+licence: "Diffusion non commerciale permise, avec mention de la source"
+# Mots-clés de la recherche : jamais affichés, mais visibles dans le code (rien de privé)
+mots_cles: "jugement, non-jugement, méditation, pleine conscience, bonté, bienveillance, rumeurs, rejet, amis, marche, calme, HORS-PISTE"
+---
+<!doctype html>
+<html lang="fr-CA">
+<head>
+  <meta charset="utf-8">
+  <base href="../">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Interventhèque&nbsp;: Les deux côtés de la médaille</title>
+  <meta name="description" content="Les jeunes parlent de ce qu’on ressent quand on se sent jugé, puis essaient une marche en pleine conscience et une méditation de la bonté. 8 à 9 ans, 30 à 45 min.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#134530">
+
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="assets/favicon-16.png" sizes="16x16" type="image/png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+
+  <link rel="stylesheet" href="styles.css?v=67">
+  <link rel="stylesheet" href="bientot.css?v=3">
+  <link rel="stylesheet" href="theme.css?v=16">
+  <link rel="stylesheet" href="atelier.css?v=13">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <a class="lien-evitement" href="ateliers/les-deux-cotes-de-la-medaille.html#contenu">Aller au contenu</a>
+
+{% include entete.html %}
+
+  <main id="contenu">
+    <section class="theme-haut atelier-haut" aria-labelledby="titre-atelier">
+      <div class="conteneur">
+        <nav class="fil" aria-label="Fil d’Ariane">
+          <ol>
+            <li><a href="./">Accueil</a></li>
+            <li><a href="communication-relations.html">Communication et relations</a></li>
+            <li><a href="communication-relations.html#respect">Le respect</a></li>
+          </ol>
+        </nav>
+        <div class="atelier-haut__grille">
+          <div class="atelier-haut__texte">
+{% include titre-atelier.html %}
+            <p class="theme-haut__texte">{{ page.texte }}</p>
+            <p class="atelier-haut__actions"><a class="bouton bouton--principal bouton--grand" href="ateliers/{{ page.pdf }}" target="_blank" rel="noopener">Ouvrir le PDF</a>{% include bouton-courriel.html atelier=page %}</p>
+          </div>
+          <a class="atelier-haut__apercu atelier-haut__apercu--vertical" href="ateliers/{{ page.pdf }}" target="_blank" rel="noopener">
+          <img src="images/ateliers/{{ page.apercu }}" width="1000" height="1294" alt="Aperçu de la première page de l’atelier&nbsp;: Les deux côtés de la médaille." loading="eager">
+        </a>
+        </div>
+        <div class="atelier-haut__bas">
+          <p class="atelier__signature"><span class="atelier__signature-texte"><span class="atelier__auteur">Par le Programme HORS-PISTE, Université de Sherbrooke</span><span class="atelier__revision">{% include date-externe.html %}</span></span></p>
+          {% include infos-atelier.html age=page.age niveau=page.niveau groupe=page.groupe duree=page.duree %}
+        </div>
+      </div>
+    </section>
+
+    <div class="conteneur animer">
+      <section aria-labelledby="titre-bref">
+        <h2 id="titre-bref">L’atelier en bref</h2>
+        <dl class="animer__liste">
+          <div><dt>Compétence</dt><dd>{{ page.competence }}</dd></div>
+          <div><dt>Objectifs</dt><dd><ul><li>Nommer des émotions liées au jugement des autres.</li><li>Essayer la pleine conscience et la méditation pour s’apaiser.</li><li>Expliquer ce que la méditation apprend sur le jugement.</li></ul></dd></div>
+          <div><dt>Évaluation</dt><dd>Échanges en groupe avant et après les méditations.</dd></div>
+          <div><dt>Matériel requis</dt><dd>{{ page.materiel | replace: "version audio de la méditation", '<a class="lien lien--souligne" href="https://sante-mentale-jeunesse.usherbrooke.ca/wp-content/uploads/2024/07/Meditation_bonte_atelier_3.2_2024-2025.mp3" target="_blank" rel="noopener">version audio de la méditation</a>' }}</dd></div>
+          {% include credits-externe.html intro="PDF original, sans modification, de" titre="Les deux côtés de la médaille (atelier 3.2)" lien="https://sante-mentale-jeunesse.usherbrooke.ca/wp-content/uploads/2024/07/HPp1_3.2_Les_deux_cotes_de_la-medaille_2024-2025.pdf" auteur="Programme HORS-PISTE, Centre RBC d’expertise universitaire en santé mentale, Université de Sherbrooke" sous="dont" licence="l’avis aux lecteurs" lien_licence="https://sante-mentale-jeunesse.usherbrooke.ca/" suite="permet la diffusion non commerciale, avec mention de la source" %}
+        </dl>
+      </section>
+      <section aria-labelledby="titre-deroulement">
+        <h2 id="titre-deroulement">Déroulement</h2>
+        <ol class="animer__etapes">
+          <li>Lire l’histoire&nbsp;: Léo est déçu que Charlie ne l’ait pas choisi et parle contre elle. Si l’atelier est animé seul, laisser de côté le retour sur l’atelier précédent.</li>
+          <li>Discuter&nbsp;: t’est-il déjà arrivé de te sentir comme Léo ou Charlie&nbsp;? de te sentir jugé&nbsp;? de juger les autres sans les connaître&nbsp;? As-tu des trucs pour ces moments-là&nbsp;?</li>
+          <li>Expliquer que la pleine conscience aide à porter attention à ce qui se passe en soi et autour de soi. Lire la «&nbsp;Traverse consciente du pont&nbsp;» pendant que les jeunes marchent lentement autour de leur bureau.</li>
+          <li>Inviter chacun à s’installer confortablement, couché, assis ou debout, les yeux fermés ou ouverts. Lire la «&nbsp;Méditation de la bonté&nbsp;» ou faire jouer la version audio.</li>
+          <li>Discuter&nbsp;: comment te sens-tu après chaque activité&nbsp;? As-tu appris des choses sur le jugement des autres&nbsp;? Remettre la fiche «&nbsp;La méditation&nbsp;».</li>
+          <li>Lancer le défi&nbsp;: prendre une pause avant de juger quelqu’un et se poser des questions pour mieux comprendre cette personne.</li>
+        </ol>
+        {% include avis-atelier.html %}
+      </section>
+    </div>
+
+{% include autres-ateliers.html %}
+
+    <section class="conteneur" aria-labelledby="titre-partage">
+      <div class="bandeau">
+        <a class="bandeau__lien-illu" href="https://forms.gle/kcJ83u1S3pxpbQCv7" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img class="bandeau__illu" src="images/partage-idees.svg?v=1" width="900" height="857" alt=""></a>
+        <div class="bandeau__texte">
+          <h2 id="titre-partage">Vous avez un atelier qui fonctionne&nbsp;?</h2>
+          <p>Interventhèque mise sur l’entraide entre collègues. Partagez vos fiches ou vos idées, nous les rendrons accessibles gratuitement à toute la communauté.</p>
+        </div>
+        <a class="bouton bouton--clair" href="https://forms.gle/kcJ83u1S3pxpbQCv7" target="_blank" rel="noopener">Partager un atelier</a>
+      </div>
+    </section>
+  </main>
+
+{% include pied-plan.html %}
+
+  <script src="menu.js?v=19"></script>
+</body>
+</html>

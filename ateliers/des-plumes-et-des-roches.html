@@ -1,0 +1,124 @@
+---
+# Fiche de l'atelier : remplit l'accueil et la page de thème
+type_page: atelier
+titre: "Des plumes et des roches"
+theme: communication-relations
+sous_theme: habiletes-sociales
+theme_2: communication-relations
+sous_theme_2: respect
+age: "4 à 5"
+duree: "30 à 45 min"
+apercu: "des-plumes-et-des-roches-apercu.webp?v=1"
+apercu_vertical: true
+publie: "2026-12-24 00:37"
+type_ressource: atelier
+texte: "Les enfants touchent une plume et une roche pour découvrir les mots doux et les mots qui font mal, puis disent un « mot plume » à un autre enfant."
+competence: "Communiquer avec respect."
+niveau: "maternelle 4&nbsp;ans"
+groupe: "Grand groupe (11 jeunes et plus)"
+materiel: "Plume et roche rugueuse (une de chaque, ou une par enfant), fiche à colorier (dans le PDF), une par enfant, crayons de couleur."
+pdf: "Des-plumes-et-des-roches_4-5-ans_HORS-PISTE.pdf"
+auteur: "Programme HORS-PISTE, Centre RBC, Université de Sherbrooke"
+publication: "août 2023"
+licence: "Diffusion non commerciale permise, avec mention de la source"
+# Mots-clés de la recherche : jamais affichés, mais visibles dans le code (rien de privé)
+mots_cles: "mots gentils, mots blessants, empathie, gentillesse, compliments, insultes, paroles, coloriage, manipuler, garderie, effet sur les autres, HORS-PISTE"
+---
+<!doctype html>
+<html lang="fr-CA">
+<head>
+  <meta charset="utf-8">
+  <base href="../">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Interventhèque&nbsp;: Des plumes et des roches</title>
+  <meta name="description" content="Les enfants touchent une plume et une roche pour découvrir les mots doux et les mots qui font mal, puis disent un «&nbsp;mot plume&nbsp;» à un autre enfant. 4 à 5 ans, 30 à 45 min.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#134530">
+
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="assets/favicon-16.png" sizes="16x16" type="image/png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+
+  <link rel="stylesheet" href="styles.css?v=67">
+  <link rel="stylesheet" href="bientot.css?v=3">
+  <link rel="stylesheet" href="theme.css?v=16">
+  <link rel="stylesheet" href="atelier.css?v=13">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <a class="lien-evitement" href="ateliers/des-plumes-et-des-roches.html#contenu">Aller au contenu</a>
+
+{% include entete.html %}
+
+  <main id="contenu">
+    <section class="theme-haut atelier-haut" aria-labelledby="titre-atelier">
+      <div class="conteneur">
+        <nav class="fil" aria-label="Fil d’Ariane">
+          <ol>
+            <li><a href="./">Accueil</a></li>
+            <li><a href="communication-relations.html">Communication et relations</a></li>
+            <li><a href="communication-relations.html#habiletes-sociales">Les habiletés sociales</a></li>
+          </ol>
+        </nav>
+        <div class="atelier-haut__grille">
+          <div class="atelier-haut__texte">
+{% include titre-atelier.html %}
+            <p class="theme-haut__texte">{{ page.texte }}</p>
+            <p class="atelier-haut__actions"><a class="bouton bouton--principal bouton--grand" href="ateliers/{{ page.pdf }}" target="_blank" rel="noopener">Ouvrir le PDF</a>{% include bouton-courriel.html atelier=page %}</p>
+          </div>
+          <a class="atelier-haut__apercu atelier-haut__apercu--vertical" href="ateliers/{{ page.pdf }}" target="_blank" rel="noopener">
+          <img src="images/ateliers/{{ page.apercu }}" width="1000" height="1294" alt="Aperçu de la première page de l’atelier&nbsp;: Des plumes et des roches." loading="eager">
+        </a>
+        </div>
+        <div class="atelier-haut__bas">
+          <p class="atelier__signature"><span class="atelier__signature-texte"><span class="atelier__auteur">Par le Programme HORS-PISTE, Université de Sherbrooke</span><span class="atelier__revision">{% include date-externe.html %}</span></span></p>
+          {% include infos-atelier.html age=page.age niveau=page.niveau groupe=page.groupe duree=page.duree %}
+        </div>
+      </div>
+    </section>
+
+    <div class="conteneur animer">
+      <section aria-labelledby="titre-bref">
+        <h2 id="titre-bref">L’atelier en bref</h2>
+        <dl class="animer__liste">
+          <div><dt>Compétence</dt><dd>{{ page.competence }}</dd></div>
+          <div><dt>Objectifs</dt><dd><ul><li>Distinguer un mot doux d’un mot qui fait mal.</li><li>Donner des exemples de «&nbsp;mots plumes&nbsp;» et de «&nbsp;mots roches&nbsp;».</li><li>Dire un mot gentil à un autre enfant.</li></ul></dd></div>
+          <div><dt>Évaluation</dt><dd>Échanges en groupe et « mot plume » dit à un autre enfant.</dd></div>
+          <div><dt>Matériel requis</dt><dd>{{ page.materiel }}</dd></div>
+          {% include credits-externe.html intro="PDF original, sans modification, de" titre="Des plumes et des roches (atelier M4.5, activité adaptée de Danie Beaulieu, Académie Impact)" lien="https://sante-mentale-jeunesse.usherbrooke.ca/wp-content/uploads/2023/08/M4.5_ROCHES_ET_PLUMES_2023-2024.pdf" auteur="Programme HORS-PISTE, Centre RBC d’expertise universitaire en santé mentale, Université de Sherbrooke" sous="dont" licence="l’avis aux lecteurs" lien_licence="https://sante-mentale-jeunesse.usherbrooke.ca/" suite="permet la diffusion non commerciale, avec mention de la source" %}
+        </dl>
+      </section>
+      <section aria-labelledby="titre-deroulement">
+        <h2 id="titre-deroulement">Déroulement</h2>
+        <ol class="animer__etapes">
+          <li>Lire l’histoire&nbsp;: Léo et Charlie se disent des mots gentils avant de rentrer à la maison. Si l’atelier est animé seul, laisser de côté le retour sur l’atelier précédent.</li>
+          <li>Faire toucher la plume&nbsp;: est-elle douce ou dure&nbsp;? Qu’est-ce qu’on entend si elle tombe&nbsp;? Est-ce que ça ferait mal si on nous la lançait&nbsp;? Poser les mêmes questions avec la roche.</li>
+          <li>Expliquer que les «&nbsp;mots plumes&nbsp;» sont doux et font sourire, et que les «&nbsp;mots roches&nbsp;» sont durs et peuvent faire mal. Demander des exemples de chacun.</li>
+          <li>Demander à chaque enfant de dire un «&nbsp;mot plume&nbsp;» à un autre enfant du groupe.</li>
+          <li>Donner une image&nbsp;: les «&nbsp;mots roches&nbsp;», c’est comme remplir son oreiller de roches. On risque de moins bien dormir que sur un oreiller de plumes.</li>
+          <li>Remettre la fiche à colorier «&nbsp;Les mots plumes et les mots roches&nbsp;».</li>
+        </ol>
+        {% include avis-atelier.html %}
+      </section>
+    </div>
+
+{% include autres-ateliers.html %}
+
+    <section class="conteneur" aria-labelledby="titre-partage">
+      <div class="bandeau">
+        <a class="bandeau__lien-illu" href="https://forms.gle/kcJ83u1S3pxpbQCv7" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img class="bandeau__illu" src="images/partage-idees.svg?v=1" width="900" height="857" alt=""></a>
+        <div class="bandeau__texte">
+          <h2 id="titre-partage">Vous avez un atelier qui fonctionne&nbsp;?</h2>
+          <p>Interventhèque mise sur l’entraide entre collègues. Partagez vos fiches ou vos idées, nous les rendrons accessibles gratuitement à toute la communauté.</p>
+        </div>
+        <a class="bouton bouton--clair" href="https://forms.gle/kcJ83u1S3pxpbQCv7" target="_blank" rel="noopener">Partager un atelier</a>
+      </div>
+    </section>
+  </main>
+
+{% include pied-plan.html %}
+
+  <script src="menu.js?v=19"></script>
+</body>
+</html>
