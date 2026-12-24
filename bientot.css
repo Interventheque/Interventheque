@@ -31,13 +31,13 @@
 }
 
 /* Pied de page du même vert foncé que le haut de page; le mot Interventhèque en blanc pur pour ressortir */
-/* Aucun blanc sous le pied de page : le fond de la fenêtre (visible quand on tire la page au-delà de sa fin sur iPhone
-   ou tablette) est vert foncé, et le corps de la page garde son fond pâle sur toute la hauteur de l’écran. */
-html { background: var(--vert-fonce); }
+/* Aucun blanc sous le pied de page. Sur iPhone, Safari (iOS 26) colore la zone de sa barre d’adresse flottante d’après
+   le fond de `body` : `html` et `body` sont donc vert foncé, et c’est `main` qui porte le fond pâle du contenu. */
+html, body { background: var(--vert-fonce); }
 body { display: flex; flex-direction: column; min-height: 100vh; min-height: 100dvh; }
-body > main { flex: 1 0 auto; }
+body > main { flex: 1 0 auto; background: var(--fond); }
 /* Pages courtes (404, « Bientôt ») : le vert descend jusqu’au pied de page. */
-main:has(> .attente) { background: var(--vert-fonce); }
+body > main:has(> .attente) { background: var(--vert-fonce); }
 .pied { background: var(--vert-fonce); color: var(--creme); border-top: 1px solid rgba(246, 243, 236, .16); margin-top: 0; }
 .pied__slogan { color: var(--creme); }
 /* Titres de section du même crème atténué que le petit texte du bas */
