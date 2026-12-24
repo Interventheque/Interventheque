@@ -15,6 +15,7 @@ Le site est fait en HTML et CSS tout simples (palette Pousse), publié avec GitH
 - `_includes/entete.html` : le menu du haut, commun à toutes les pages
 - `_includes/pied.html` : le pied de page, commun à toutes les pages
 - `styles.css` : les couleurs, les polices et la mise en page
+- `_includes/partage.html` : l'aperçu des liens partagés. L'adresse du site est dans `_config.yml` (`url_site`)
 - `menu.js` : le menu déroulant Thèmes et les boutons qui se déplient
 - `assets/` : le logo et les icônes
 - `polices/` : les polices Young Serif et Instrument Sans, hébergées sur le site (licence OFL), pour ne pas passer par Google Fonts
@@ -26,6 +27,7 @@ Pour changer le menu ou le pied de page, il suffit de modifier le fichier dans `
 1. Mettre le PDF et la page de l'atelier dans `ateliers/` (copier `japprends-les-emotions.html`), et l'aperçu dans `images/ateliers/`.
    - Nom du PDF : `Titre-de-latelier_6-8-ans_Interventheque.pdf` (majuscule au début, sans accents, espaces ni apostrophes). C'est le nom que reçoit la personne qui le télécharge.
    - Titre inscrit dans le PDF : `Titre de l'atelier (6 à 8 ans) - Interventhèque`, avec les accents.
+   - Image du lien partagé (Messenger, Teams, Facebook) : après avoir ajouté ou changé un aperçu, lancer `python3 outils/images-partage.py` (demande Pillow) et publier le nouveau fichier de `images/partage/`. Sans lui, le lien montre l'image générale du site. Garder `{% include partage.html %}` dans le `<head>`.
 2. Remplir la fiche en tête de la page :
    - `type_page: atelier`, `titre`, `theme` (`emotions`, `connaissance-de-soi`, `sante` ou `communication-relations`)
    - `titre` : viser 60 caractères au plus. Sa taille diminue seule pour qu'il tienne sur 3 lignes (`_includes/titre-atelier.html`), mais au-delà il devient petit et peut prendre 4 lignes sur un petit téléphone

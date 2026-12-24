@@ -1,0 +1,32 @@
+{% comment %}
+  Aperçu d'un lien partagé (Messenger, Teams, Facebook…). À garder dans le <head> de toute page publique.
+  Page d'atelier : tout vient de la fiche ; l'image est produite par outils/images-partage.py.
+  Autre page : {% include partage.html titre="…" description="…" %} ; image commune.
+{% endcomment %}
+{%- assign image = "/images/partage/interventheque.jpg" -%}
+{%- assign version = "" -%}
+{%- if page.type_page == "atelier" -%}
+  {%- assign titre = page.titre | escape -%}
+  {%- assign texte = page.texte | default: page.versions.first.texte | escape -%}
+  {%- capture description %}{{ texte }} {{ page.age }} ans, {{ page.duree }}.{% endcapture -%}
+  {%- assign nom = page.apercu | split: "?" | first | replace: "-apercu.webp", ".jpg" -%}
+  {%- capture chemin %}/images/partage/{{ nom }}{% endcapture -%}
+  {%- assign fichier = site.static_files | where: "path", chemin | first -%}
+  {%- if fichier -%}
+    {%- assign image = chemin -%}
+    {%- if page.apercu contains "?" %}{% assign version = page.apercu | split: "?" | last | prepend: "?" %}{% endif -%}
+  {%- endif -%}
+{%- else -%}
+  {%- assign titre = include.titre | default: "Interventhèque" -%}
+  {%- assign description = include.description | default: "Des ateliers prêts à animer, partagés entre intervenant·es." -%}
+{%- endif -%}
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Interventhèque">
+  <meta property="og:locale" content="fr_CA">
+  <meta property="og:title" content="{{ titre }}">
+  <meta property="og:description" content="{{ description }}">
+  <meta property="og:url" content="{{ site.url_site }}{{ page.url | replace: '/index.html', '/' }}">
+  <meta property="og:image" content="{{ site.url_site }}{{ image }}{{ version }}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">

@@ -2,6 +2,11 @@
 # Les pages HTML utilisent _includes/entete.html et _includes/pied.html.
 exclude:
   - README.md
+  - outils
 
 # Nom de la page Ateliers (menu, titre et onglet du navigateur) : le changer ici suffit.
 nom_page_ateliers: "Ateliers et outils"
+
+# Adresse du site, sans « / » à la fin : sert aux aperçus des liens partagés.
+# Seul endroit à changer avec le futur domaine.
+url_site: "https://interventheque.github.io/Interventheque"
