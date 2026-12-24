@@ -13,6 +13,27 @@
   function ouvrirSeul(section) {
     sections.forEach(function (s) { ouvrir(s, s === section); });
   }
+  // Glissement d’un peu moins d’une demi-seconde, avec un ralenti à la fin. Un toucher de l’écran l’arrête.
+  var glisse = 0;
+  function arreter() { cancelAnimationFrame(glisse); }
+  ['touchstart', 'wheel'].forEach(function (type) { window.addEventListener(type, arreter, { passive: true }); });
+  function glisserVers(section) {
+    arreter();
+    var depart = window.scrollY;
+    var marge = parseFloat(getComputedStyle(section).scrollMarginTop) || 0;
+    var trajet = section.getBoundingClientRect().top - marge;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      window.scrollTo({ top: depart + trajet, behavior: 'instant' });
+      return;
+    }
+    var debut = null;
+    glisse = requestAnimationFrame(function avancer(temps) {
+      if (debut === null) debut = temps;
+      var t = Math.min((temps - debut) / 450, 1);
+      window.scrollTo({ top: depart + trajet * (1 - Math.pow(1 - t, 3)), behavior: 'instant' });
+      if (t < 1) glisse = requestAnimationFrame(avancer);
+    });
+  }
   function choisir(id) {
     sections.forEach(function (s) { s.classList.toggle('sous-theme--actif', s.id === id); });
     liens.forEach(function (a) {
@@ -32,9 +53,20 @@
     bouton.addEventListener('click', function () {
       var ouvert = !s.classList.contains('sous-theme--ouvert');
       var avant = bouton.getBoundingClientRect().top;
-      if (ouvert) { ouvrirSeul(s); choisir(s.id); } else ouvrir(s, false);
-      // Une section refermée plus haut ferait sauter la page : le titre touché reste à sa place à l’écran.
+      if (ouvert) {
+        // Les autres notions se referment, « En savoir plus » compris, pour se rouvrir courtes.
+        sections.forEach(function (autre) {
+          var plus = autre !== s && autre.querySelector('.bouton-depli[aria-expanded="true"]');
+          if (plus) plus.click();
+        });
+        s.classList.add('sous-theme--anime');
+        ouvrirSeul(s);
+        choisir(s.id);
+      } else ouvrir(s, false);
+      // Une section refermée plus haut ferait sauter la page : on garde d’abord le titre touché à sa place,
       window.scrollBy({ top: bouton.getBoundingClientRect().top - avant, behavior: 'instant' });
+      // puis on le fait glisser en haut de l’écran, sous l’en-tête (scroll-margin-top, styles.css).
+      if (ouvert) glisserVers(s);
     });
   });
 
