@@ -9,6 +9,9 @@
 {% assign c = include.atelier %}
 {% capture courriel_titre %}{{ page.titre }}{% if include.id %} ({{ c.age }} ans){% endif %}{% endcapture %}
 {% capture courriel_sujet %}Atelier Interventhèque : {{ courriel_titre }}{% endcapture %}
+{% comment %} Atelier hébergé ailleurs : nommer le site sous le lien. {% endcomment %}
+{% assign lien_externe = c.lien_web | default: c.lien_pdf %}
+{% if lien_externe contains "canada.ca/" %}{% assign site_externe = "de Santé Canada" %}{% elsif lien_externe contains "fondation-lamap.org" %}{% assign site_externe = "de la Fondation La main à la pâte" %}{% elsif lien_externe contains "eduscol.education.gouv.fr" %}{% assign site_externe = "d’éduscol" %}{% elsif lien_externe contains "lpnc.univ-grenoble-alpes.fr" %}{% assign site_externe = "du laboratoire LPNC" %}{% else %}{% assign site_externe = "de l’organisme" %}{% endif %}
 {% capture courriel_corps %}Bonjour,
 
 Voici l’atelier que vous avez demandé sur Interventhèque.
@@ -22,8 +25,10 @@ Durée : {{ c.duree }}
 Matériel : {{ c.materiel }}
 
 {% if c.lien_web %}Atelier complet :
-{{ c.lien_web }}{% else %}PDF à imprimer :
-{% if c.lien_pdf %}{{ c.lien_pdf }}{% else %}https://interventheque.github.io/Interventheque/ateliers/{{ c.pdf }}{% endif %}{% endif %}
+{{ c.lien_web }}
+Cet atelier se trouve sur le site {{ site_externe }}.{% else %}PDF à imprimer :
+{% if c.lien_pdf %}{{ c.lien_pdf }}{% else %}https://interventheque.github.io/Interventheque/ateliers/{{ c.pdf }}{% endif %}{% if c.lien_pdf %}
+Ce document se trouve sur le site {{ site_externe }}.{% endif %}{% endif %}
 
 Page de l’atelier (objectifs et déroulement) :
 https://interventheque.github.io/Interventheque{{ page.url }}{% if include.id %}#{{ include.id }}{% endif %}
