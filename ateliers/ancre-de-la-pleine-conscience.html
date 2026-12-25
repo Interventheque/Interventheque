@@ -1,0 +1,119 @@
+---
+# Fiche de l'atelier : remplit l'accueil et la page de thème
+type_page: atelier
+titre: "L’ancre de la pleine conscience"
+theme: emotions
+sous_theme: pleine-conscience
+age: "8 à 12"
+duree: "15 à 30 min"
+apercu: "ancre-de-la-pleine-conscience-apercu.webp?v=1"
+apercu_vertical: true
+publie: "2026-12-25 03:08"
+type_ressource: atelier
+avatar: 2
+texte: "Les jeunes utilisent leurs cinq sens pour revenir au moment présent, avec l’exercice 5-4-3-2-1, puis le notent sur une fiche à garder."
+competence: "Porter attention au moment présent à l’aide de ses sens."
+niveau: "3<sup>e</sup> à 6<sup>e</sup>&nbsp;année"
+groupe: "Petit ou grand groupe"
+materiel: "Fiche explicative (p. 2), fiche d’exercice (p. 3), crayons et crayons de couleur."
+pdf: "L-ancre-de-la-pleine-conscience_8-12-ans_Interventheque.pdf"
+# Mots-clés de la recherche : jamais affichés, mais visibles dans le code (rien de privé)
+mots_cles: "ancrage, cinq sens, 5-4-3-2-1, mindfulness, moment présent, rumination, attention, anxiété, retour au calme, exercice guidé"
+---
+<!doctype html>
+<html lang="fr-CA">
+<head>
+  <meta charset="utf-8">
+  <base href="../">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Interventhèque&nbsp;: L’ancre de la pleine conscience</title>
+  {% include partage.html %}
+  <meta name="description" content="Les jeunes utilisent leurs cinq sens pour revenir au moment présent, avec l’exercice 5-4-3-2-1, puis le notent sur une fiche à garder. 8 à 12 ans, 15 à 30 min.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#134530">
+
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="assets/favicon-16.png" sizes="16x16" type="image/png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+
+  <link rel="stylesheet" href="styles.css?v=67">
+  <link rel="stylesheet" href="bientot.css?v=5">
+  <link rel="stylesheet" href="theme.css?v=16">
+  <link rel="stylesheet" href="atelier.css?v=16">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <a class="lien-evitement" href="ateliers/ancre-de-la-pleine-conscience.html#contenu">Aller au contenu</a>
+
+{% include entete.html %}
+
+  <main id="contenu">
+    <section class="theme-haut atelier-haut" aria-labelledby="titre-atelier">
+      <div class="conteneur">
+        <nav class="fil" aria-label="Fil d’Ariane">
+          <ol>
+            <li><a href="./">Accueil</a></li>
+            <li><a href="emotions.html">Émotions</a></li>
+            <li><a href="emotions.html#pleine-conscience">La pleine conscience</a></li>
+          </ol>
+        </nav>
+        <div class="atelier-haut__grille">
+          <div class="atelier-haut__texte">
+{% include titre-atelier.html %}
+            <p class="theme-haut__texte">{{ page.texte }}</p>
+            <div class="atelier-haut__actions"><a class="bouton bouton--principal bouton--grand" href="ateliers/{{ page.pdf }}" target="_blank" rel="noopener">Ouvrir le PDF</a>{% include bouton-partage.html %}</div>
+          </div>
+          <a class="atelier-haut__apercu atelier-haut__apercu--vertical" href="ateliers/{{ page.pdf }}" target="_blank" rel="noopener">
+          <img src="images/ateliers/ancre-de-la-pleine-conscience-apercu.webp?v=1" width="1190" height="1540" alt="Aperçu de la première page du PDF : objectifs, déroulement et matériel, avec une illustration d’une adulte et de deux enfants assis au sol." loading="eager">
+        </a>
+        </div>
+        <div class="atelier-haut__bas">
+          {% include signature-communaute.html %}
+          {% include infos-atelier.html age=page.age niveau=page.niveau groupe=page.groupe duree=page.duree %}
+        </div>
+      </div>
+    </section>
+
+    <div class="conteneur animer">
+      <section aria-labelledby="titre-bref">
+        <h2 id="titre-bref">L’atelier en bref</h2>
+        <dl class="animer__liste">
+          <div><dt>Compétence</dt><dd>{{ page.competence }}</dd></div>
+          <div><dt>Objectifs</dt><dd><ul><li>Essayer la technique d’ancrage des cinq sens.</li><li>Ramener son attention sur le présent quand les pensées tournent en rond.</li></ul></dd></div>
+          <div><dt>Évaluation</dt><dd>Fiche d’exercice complétée.</dd></div>
+          <div><dt>Matériel requis</dt><dd>{{ page.materiel }}</dd></div>
+          {% include credits-communaute.html %}
+        </dl>
+      </section>
+      <section aria-labelledby="titre-deroulement">
+        <h2 id="titre-deroulement">Déroulement</h2>
+        <ol class="animer__etapes">
+          <li>Présenter l’idée d’ancrage à l’aide de la fiche explicative.</li>
+          <li>Guider l’exercice des cinq sens dans le local&nbsp;: 5 choses à voir, 4 à toucher, 3 à entendre, 2 à sentir et 1 à goûter.</li>
+          <li>Chaque jeune remplit sa fiche d’exercice, par écrit ou en dessin.</li>
+          <li>Variante&nbsp;: donner à chaque jeune un petit objet à tenir dans sa main comme point d’ancrage.</li>
+        </ol>
+        {% include avis-atelier.html %}
+      </section>
+    </div>
+
+{% include autres-ateliers.html %}
+
+    <section class="conteneur" aria-labelledby="titre-partage">
+      <div class="bandeau">
+        <a class="bandeau__lien-illu" href="https://forms.gle/kcJ83u1S3pxpbQCv7" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img class="bandeau__illu" src="images/partage-idees.svg?v=1" width="900" height="857" alt=""></a>
+        <div class="bandeau__texte">
+          <h2 id="titre-partage">Vous avez un atelier qui fonctionne&nbsp;?</h2>
+          <p>Envoyez-nous une fiche ou une idée. Si nous la publions, toute la communauté pourra s’en servir gratuitement.</p>
+        </div>
+        <a class="bouton bouton--clair" href="https://forms.gle/kcJ83u1S3pxpbQCv7" target="_blank" rel="noopener">Proposer un atelier</a>
+      </div>
+    </section>
+  </main>
+
+{% include pied-plan.html %}
+
+  <script src="menu.js?v=21"></script>
+</body>
+</html>
