@@ -1,0 +1,124 @@
+---
+# Fiche de l'atelier : remplit l'accueil et la page de thème
+type_page: atelier
+titre: "Apprivoiser la colère"
+theme: emotions
+sous_theme: colere
+theme_2: emotions
+sous_theme_2: strategies
+age: "10 à 12"
+duree: "30 à 45 min"
+apercu: "apprivoiser-la-colere-apercu.webp?v=1"
+apercu_vertical: true
+publie: "2026-12-26 06:07"
+type_ressource: atelier
+equipe: true
+texte: "Un dessin, deux exercices pour ralentir et une histoire, pour apprendre à reconnaître sa colère et à dire ce qu’on aimerait changer."
+competence: "Reconnaître sa colère et l’exprimer avec respect."
+niveau: "5<sup>e</sup> et 6<sup>e</sup>&nbsp;année"
+groupe: "Petit ou grand groupe"
+materiel: "Fiche du jeune (p.&nbsp;3&nbsp;et&nbsp;4), crayons à mine et crayons de couleur, tableau."
+pdf: "Apprivoiser-la-colere_10-12-ans_Interventheque.pdf"
+auteur: "SupAgro (Florac), adapté par l’équipe d’Interventhèque"
+licence: "CC BY-SA 4.0"
+# Mots-clés de la recherche : jamais affichés, mais visibles dans le code (rien de privé)
+mots_cles: "fâché, frustration, se calmer, respiration, relaxation, émotion cachée, besoin, message au je, silhouette, signes physiques, chicane, réparer son geste"
+---
+<!doctype html>
+<html lang="fr-CA">
+<head>
+  <meta charset="utf-8">
+  <base href="../">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Interventhèque&nbsp;: Apprivoiser la colère</title>
+  {% include partage.html %}
+  <meta name="description" content="Un dessin, deux exercices pour ralentir et une histoire, pour apprendre à reconnaître sa colère et à dire ce qu’on aimerait changer. 10 à 12 ans, 30 à 45 min.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#134530">
+
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="assets/favicon-16.png" sizes="16x16" type="image/png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+
+  <link rel="stylesheet" href="styles.css?v=67">
+  <link rel="stylesheet" href="bientot.css?v=5">
+  <link rel="stylesheet" href="theme.css?v=16">
+  <link rel="stylesheet" href="atelier.css?v=16">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <a class="lien-evitement" href="ateliers/apprivoiser-la-colere.html#contenu">Aller au contenu</a>
+
+{% include entete.html %}
+
+  <main id="contenu">
+    <section class="theme-haut atelier-haut" aria-labelledby="titre-atelier">
+      <div class="conteneur">
+        <nav class="fil" aria-label="Fil d’Ariane">
+          <ol>
+            <li><a href="./">Accueil</a></li>
+            <li><a href="emotions.html">Émotions</a></li>
+            <li><a href="emotions.html#colere">La colère</a></li>
+          </ol>
+        </nav>
+        <div class="atelier-haut__grille">
+          <div class="atelier-haut__texte">
+{% include titre-atelier.html %}
+            <p class="theme-haut__texte">{{ page.texte }}</p>
+            <div class="atelier-haut__actions"><a class="bouton bouton--principal bouton--grand" href="ateliers/{{ page.pdf }}" target="_blank" rel="noopener">Ouvrir le PDF</a>{% include bouton-partage.html %}</div>
+          </div>
+          <a class="atelier-haut__apercu atelier-haut__apercu--vertical" href="ateliers/{{ page.pdf }}" target="_blank" rel="noopener">
+          <img src="images/ateliers/{{ page.apercu }}" width="1190" height="1540" alt="Aperçu de la première page de la fiche Apprivoiser la colère." loading="eager">
+        </a>
+        </div>
+        <div class="atelier-haut__bas">
+          <p class="atelier__signature"><img class="atelier__avatar" src="images/avatars/equipe.webp" width="40" height="40" alt=""><span class="atelier__signature-texte"><span class="atelier__auteur">Atelier de SupAgro (Florac), adapté par l’équipe d’Interventhèque</span><span class="atelier__revision">Publié le 26&nbsp;décembre&nbsp;2026</span></span></p>
+          {% include infos-atelier.html age=page.age niveau=page.niveau groupe=page.groupe duree=page.duree %}
+        </div>
+      </div>
+    </section>
+
+    <div class="conteneur animer">
+      <section aria-labelledby="titre-bref">
+        <h2 id="titre-bref">L’atelier en bref</h2>
+        <dl class="animer__liste">
+          <div><dt>Compétence</dt><dd>{{ page.competence }}</dd></div>
+          <div><dt>Objectifs</dt><dd><ul><li>Reconnaître les signes de la colère dans son corps.</li><li>Chercher ce qui peut se cacher sous la colère.</li><li>Dire ce qu’on ressent et ce qu’on aimerait.</li></ul></dd></div>
+          <div><dt>Évaluation</dt><dd>Fiche du jeune, dessinée et écrite.</dd></div>
+          <div><dt>Matériel requis</dt><dd>{{ page.materiel }}</dd></div>
+          <div class="credits-licence"><dt>Crédits et licence</dt><dd>Adapté de <a class="lien lien--souligne" href="ateliers/la-gestion-de-la-colere.html">La gestion de la colère</a>, dans <a class="lien lien--souligne" href="https://portaileduc.net/website/wp-content/uploads/2024/01/livret_pedagogique_gestion_de_conflit.compressed.pdf#page=18" target="_blank" rel="noopener">Aborder la gestion de conflit</a>, d’Anne Saubusse et Alain Manuel (SupAgro, Institut de Florac), sous <a class="lien lien--souligne" href="https://creativecommons.org/licenses/by-sa/3.0/fr/" target="_blank" rel="noopener">CC&nbsp;BY-SA&nbsp;3.0&nbsp;France</a>. Notre version est sous <a class="lien lien--souligne" href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr" target="_blank" rel="noopener">CC&nbsp;BY-SA&nbsp;4.0</a>. Notre licence exclut le logo et l’illustration. Les changements sont décrits à la page&nbsp;1 du PDF. L’auteur n’a pas participé à cette publication.</dd></div>
+        </dl>
+      </section>
+      <section aria-labelledby="titre-deroulement">
+        <h2 id="titre-deroulement">Déroulement</h2>
+        <ol class="animer__etapes">
+          <li>Le groupe parle d’un personnage qui s’est fâché dans un film ou un jeu, puis nomme des mots qui font penser à la colère. L’intervenant·e les note au tableau et demande à quoi la colère peut servir.</li>
+          <li>Chaque jeune colorie, sur une silhouette (page&nbsp;3), les endroits où il sent la colère, et décrit ses sensations (question&nbsp;1).</li>
+          <li>Le groupe essaie deux façons de ralentir&nbsp;: souffler longtemps, puis serrer et relâcher les poings et les épaules. Chaque jeune répond à la question&nbsp;2.</li>
+          <li>Le groupe lit l’histoire d’Élif (page&nbsp;4). En équipes de deux, les jeunes répondent aux questions&nbsp;3&nbsp;et&nbsp;4. Les équipes qui le veulent jouent leur réponse.</li>
+          <li>Chaque jeune répond à la question&nbsp;5, sans avoir à partager sa réponse. L’intervenant·e rappelle qu’on a le droit de se fâcher, mais pas de frapper, d’insulter ou de briser des choses.</li>
+        </ol>
+        {% include avis-atelier.html %}
+      </section>
+    </div>
+
+{% include autres-ateliers.html %}
+
+    <section class="conteneur" aria-labelledby="titre-partage">
+      <div class="bandeau">
+        <a class="bandeau__lien-illu" href="https://forms.gle/kcJ83u1S3pxpbQCv7" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img class="bandeau__illu" src="images/partage-idees.svg?v=1" width="900" height="857" alt=""></a>
+        <div class="bandeau__texte">
+          <h2 id="titre-partage">Vous avez un atelier qui fonctionne&nbsp;?</h2>
+          <p>Envoyez-nous une fiche ou une idée. Si nous la publions, toute la communauté pourra s’en servir gratuitement.</p>
+        </div>
+        <a class="bouton bouton--clair" href="https://forms.gle/kcJ83u1S3pxpbQCv7" target="_blank" rel="noopener">Proposer un atelier</a>
+      </div>
+    </section>
+  </main>
+
+{% include pied-plan.html %}
+
+  <script src="menu.js?v=21"></script>
+</body>
+</html>

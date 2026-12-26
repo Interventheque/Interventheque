@@ -1,0 +1,123 @@
+---
+# Fiche de l'atelier : remplit l'accueil et la page de thème
+type_page: atelier
+titre: "Dépasser les stéréotypes de genre"
+theme: connaissance-de-soi
+sous_theme: identite-genre
+theme_2: communication-relations
+sous_theme_2: respect
+age: "12 à 14"
+duree: "45 à 60 min"
+apercu: "depasser-les-stereotypes-de-genre-12-14-ans-apercu.webp?v=1"
+apercu_vertical: true
+publie: "2026-12-26 06:01"
+type_ressource: atelier
+equipe: true
+texte: "Un cadeau à choisir, une circulaire à décoder et un détour par l’histoire du rose et du bleu, pour repérer les stéréotypes et ce qu’ils nous font manquer."
+competence: "Exercer son jugement critique."
+niveau: "secondaire 1 et 2"
+groupe: "Petit ou grand groupe"
+materiel: "Fiche du jeune (p.&nbsp;3&nbsp;et&nbsp;4), crayons ou stylos, tableau, circulaire ou page de magasin en ligne, image du tableau <a class='lien lien--souligne' href='https://pop.culture.gouv.fr/notice/mnr/MNR00591' target='_blank' rel='noopener'>«&nbsp;Les enfants Habert de Montmor&nbsp;»</a> à projeter."
+pdf: "Depasser-les-stereotypes-de-genre_12-14-ans_Interventheque.pdf"
+auteur: "éduscol, adapté par l’équipe d’Interventhèque"
+# Mots-clés de la recherche : jamais affichés, mais visibles dans le code (rien de privé)
+mots_cles: "fille, garçon, rose et bleu, préjugés, sexisme, égalité, cadeau, publicité, circulaire, magasin, métier, moqueries, prénom, éduscol"
+---
+<!doctype html>
+<html lang="fr-CA">
+<head>
+  <meta charset="utf-8">
+  <base href="../">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Interventhèque&nbsp;: Dépasser les stéréotypes de genre</title>
+  {% include partage.html %}
+  <meta name="description" content="Un cadeau à choisir, une circulaire à décoder et un détour par l’histoire du rose et du bleu, pour repérer les stéréotypes et ce qu’ils nous font manquer. 12 à 14 ans, 45 à 60 min.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#134530">
+
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="assets/favicon-16.png" sizes="16x16" type="image/png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+
+  <link rel="stylesheet" href="styles.css?v=67">
+  <link rel="stylesheet" href="bientot.css?v=5">
+  <link rel="stylesheet" href="theme.css?v=16">
+  <link rel="stylesheet" href="atelier.css?v=16">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <a class="lien-evitement" href="ateliers/depasser-les-stereotypes-de-genre-12-14-ans.html#contenu">Aller au contenu</a>
+
+{% include entete.html %}
+
+  <main id="contenu">
+    <section class="theme-haut atelier-haut" aria-labelledby="titre-atelier">
+      <div class="conteneur">
+        <nav class="fil" aria-label="Fil d’Ariane">
+          <ol>
+            <li><a href="./">Accueil</a></li>
+            <li><a href="connaissance-de-soi.html">Connaissance de soi</a></li>
+            <li><a href="connaissance-de-soi.html#identite-genre">L’identité de genre</a></li>
+          </ol>
+        </nav>
+        <div class="atelier-haut__grille">
+          <div class="atelier-haut__texte">
+{% include titre-atelier.html %}
+            <p class="theme-haut__texte">{{ page.texte }}</p>
+            <div class="atelier-haut__actions"><a class="bouton bouton--principal bouton--grand" href="ateliers/{{ page.pdf }}" target="_blank" rel="noopener">Ouvrir le PDF</a>{% include bouton-partage.html %}</div>
+          </div>
+          <a class="atelier-haut__apercu atelier-haut__apercu--vertical" href="ateliers/{{ page.pdf }}" target="_blank" rel="noopener">
+          <img src="images/ateliers/{{ page.apercu }}" width="1190" height="1540" alt="Aperçu de la première page de la fiche Dépasser les stéréotypes de genre." loading="eager">
+        </a>
+        </div>
+        <div class="atelier-haut__bas">
+          <p class="atelier__signature"><img class="atelier__avatar" src="images/avatars/equipe.webp" width="40" height="40" alt=""><span class="atelier__signature-texte"><span class="atelier__auteur">Atelier d’éduscol, adapté par l’équipe d’Interventhèque</span><span class="atelier__revision">Publié le 26&nbsp;décembre&nbsp;2026</span></span></p>
+          {% include infos-atelier.html age=page.age niveau=page.niveau groupe=page.groupe duree=page.duree %}
+        </div>
+      </div>
+    </section>
+
+    <div class="conteneur animer">
+      <section aria-labelledby="titre-bref">
+        <h2 id="titre-bref">L’atelier en bref</h2>
+        <dl class="animer__liste">
+          <div><dt>Compétence</dt><dd>{{ page.competence }}</dd></div>
+          <div><dt>Objectifs</dt><dd><ul><li>Définir un stéréotype de genre.</li><li>Repérer un stéréotype dans une circulaire ou un magasin.</li><li>Expliquer comment un stéréotype peut limiter un choix.</li></ul></dd></div>
+          <div><dt>Évaluation</dt><dd>Fiche du jeune, avec réponses écrites.</dd></div>
+          <div><dt>Matériel requis</dt><dd>{{ page.materiel }}</dd></div>
+          <div class="credits-licence"><dt>Crédits et licence</dt><dd>Adapté de <a class="lien lien--souligne" href="ateliers/depasser-les-stereotypes-de-genre.html">l’atelier original, pour les 7&nbsp;à&nbsp;8 ans</a> (séance de l’axe 3, p.&nbsp;31&nbsp;à&nbsp;42), <a class="lien lien--souligne" href="https://eduscol.education.gouv.fr/sites/default/files/document/2026livretaccompagnementevarce1-127397.pdf" target="_blank" rel="noopener">Livret d’accompagnement en éducation à la vie affective et relationnelle, CE1</a> (éduscol, juin 2026), sous <a class="lien lien--souligne" href="https://www.data.gouv.fr/pages/legal/licences/etalab-2.0" target="_blank" rel="noopener">Licence Ouverte&nbsp;2.0</a>. Notre adaptation est sous <a class="lien lien--souligne" href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.fr" target="_blank" rel="noopener">CC&nbsp;BY-NC-SA&nbsp;4.0</a>. Notre licence exclut le logo et l’illustration. Les changements sont décrits à la page&nbsp;1 du PDF. L’auteur n’a pas participé à cette publication.</dd></div>
+        </dl>
+      </section>
+      <section aria-labelledby="titre-deroulement">
+        <h2 id="titre-deroulement">Déroulement</h2>
+        <ol class="animer__etapes">
+          <li>Les équipes choisissent un cadeau pour une personne de 13 ans dont elles connaissent seulement le prénom&nbsp;: Élisa ou Tarek (question&nbsp;1).</li>
+          <li>Le groupe compare les deux listes au tableau. L’intervenant·e introduit le mot stéréotype.</li>
+          <li>Le groupe regarde une circulaire ou une page de magasin, puis chaque jeune répond à la question&nbsp;2 et lit le court texte sur le rose et le bleu. L’intervenant·e montre le tableau de 1649.</li>
+          <li>Les jeunes lisent les portraits d’Élisa et de Tarek (page&nbsp;4), puis choisissent un nouveau cadeau pour la même personne (question&nbsp;3).</li>
+          <li>Les jeunes répondent à la question&nbsp;4, puis le groupe discute de ce qui aide à faire un choix malgré un stéréotype.</li>
+        </ol>
+        {% include avis-atelier.html %}
+      </section>
+    </div>
+
+{% include autres-ateliers.html %}
+
+    <section class="conteneur" aria-labelledby="titre-partage">
+      <div class="bandeau">
+        <a class="bandeau__lien-illu" href="https://forms.gle/kcJ83u1S3pxpbQCv7" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img class="bandeau__illu" src="images/partage-idees.svg?v=1" width="900" height="857" alt=""></a>
+        <div class="bandeau__texte">
+          <h2 id="titre-partage">Vous avez un atelier qui fonctionne&nbsp;?</h2>
+          <p>Envoyez-nous une fiche ou une idée. Si nous la publions, toute la communauté pourra s’en servir gratuitement.</p>
+        </div>
+        <a class="bouton bouton--clair" href="https://forms.gle/kcJ83u1S3pxpbQCv7" target="_blank" rel="noopener">Proposer un atelier</a>
+      </div>
+    </section>
+  </main>
+
+{% include pied-plan.html %}
+
+  <script src="menu.js?v=21"></script>
+</body>
+</html>
