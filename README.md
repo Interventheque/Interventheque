@@ -56,7 +56,7 @@ Pour changer le menu ou le pied de page, il suffit de modifier le fichier dans `
    - `publication` : pour une ressource externe, le mois et l'année de publication par l'organisme (ex. `août 2025`) ; affichés sous l'auteur et dans « Crédits et licence »
    - `equipe: true` : atelier créé ou adapté par l’équipe d’Interventhèque ; le plus récent a toujours sa place dans « Ajoutés récemment »
    - `licence` : seulement si ce n'est pas CC BY-NC-SA 4.0
-   - `type_ressource` : `atelier`, ou `outil` pour un petit outil, comme un questionnaire. Pas encore affiché
+   - `type_ressource` : `atelier`, ou `outil` pour un petit outil, comme une fiche à remplir. Avec `outil`, les boutons et la ligne d’avis disent « cet outil ». Dans la page, écrire « L’outil en bref », « Quand l’utiliser » (au lieu d’Évaluation) et « Comment l’utiliser » (au lieu de Déroulement) : copier `apres-la-vague.html`
 3. Atelier offert à plusieurs âges : copier plutôt `prendre-soin-de-soi.html` et remplir `versions` (une entrée par tranche d'âge). `age` et `duree` donnent alors l'étendue complète, et la carte affiche le nombre de versions.
 
 Le bouton « Partager cet atelier » (`{% include bouton-partage.html %}`, juste après le bouton « Ouvrir » ; avec `versions`, ajouter `atelier=v id=v.id`) est à garder dans toute nouvelle page. Sur téléphone et tablette, il ouvre le menu de partage de l'appareil. Sur ordinateur, il ouvre un petit menu : Copier le lien, Envoyer par courriel et, si le navigateur le permet, Autres applications. Aucun traceur ni script externe.

@@ -1,0 +1,166 @@
+---
+# Fiche de l'outil : remplit la page, l'accueil et la page de thème
+type_page: atelier
+titre: "Après la vague"
+theme: emotions
+sous_theme: strategies
+age: "10 à 14"
+duree: "15 à 30 min"
+apercu: "apres-la-vague-10-12-apercu.webp?v=1"
+apercu_vertical: true
+publie: "2026-12-27 05:21"
+revise: "27&nbsp;décembre&nbsp;2026"
+competence: "Comprendre ses réactions et en tirer des apprentissages."
+type_ressource: outil
+equipe: true
+auteur: "l’équipe d’Interventhèque"
+# Mots-clés de la recherche : jamais affichés, mais visibles dans le code (rien de privé)
+mots_cles: "crise, désorganisation, retour au calme, retour sur la situation, réflexion, débordement, excitation, colère, réparation, empathie, mentalisation, outil"
+# Une version par tranche d'âge, de la plus jeune à la plus vieille. Le lien d'une version finit par #10-a-12-ans.
+versions:
+  - age: "10 à 12"
+    id: "10-a-12-ans"
+    niveau: "5<sup>e</sup> et 6<sup>e</sup>&nbsp;année"
+    groupe: "Individuel"
+    duree: "15 à 30 min"
+    pdf: "Apres-la-vague_10-12-ans_Interventheque.pdf"
+    apercu: "apres-la-vague-10-12-apercu.webp?v=1"
+    texte: "Après une émotion intense, le jeune revient sur ce qui s’est passé, sur ses réactions et sur ce que l’autre personne a vécu, puis choisit quoi essayer la prochaine fois."
+    objectifs:
+      - "Reconnaître ses réactions&nbsp;: corps, pensées, émotions et actions."
+      - "Imaginer ce que l’autre personne a vécu."
+      - "Nommer un moyen à essayer la prochaine fois."
+    quand: "Une fois le calme revenu, jamais comme punition. Les deux pages peuvent se remplir à deux moments différents."
+    materiel: "Fiche du jeune (2&nbsp;pages) et un crayon."
+    etapes:
+      - "La première fois, remplir la fiche avec le jeune, une question à la fois, pour s’assurer qu’il comprend bien."
+      - "Les fois suivantes, ajuster l’accompagnement à ses besoins&nbsp;: écrire à sa place, rester à côté ou le laisser remplir la fiche seul."
+      - "Revenir ensemble sur la fiche, à l’oral. Partir de ce que le jeune a compris, puis préciser ce qu’il peut essayer la prochaine fois et qui peut l’aider."
+  - age: "12 à 14"
+    id: "12-a-14-ans"
+    niveau: "secondaire 1 et 2"
+    groupe: "Individuel"
+    duree: "15 à 30 min"
+    pdf: "Apres-la-vague_12-14-ans_Interventheque.pdf"
+    apercu: "apres-la-vague-12-14-apercu.webp?v=1"
+    texte: "Après une émotion intense, le jeune démêle ses pensées, ses émotions et ses actions, imagine le point de vue de l’autre personne et prévoit quoi essayer la prochaine fois."
+    objectifs:
+      - "Faire des liens entre son corps, ses pensées, ses émotions et ses actions."
+      - "Imaginer ce que l’autre personne a vécu et ce qu’elle ne savait peut-être pas."
+      - "Prévoir un moyen à essayer la prochaine fois."
+    quand: "Une fois le calme revenu, jamais comme punition. Les deux pages peuvent se remplir à deux moments différents."
+    materiel: "Fiche du jeune (2&nbsp;pages) et un crayon."
+    etapes:
+      - "La première fois, remplir la fiche avec le jeune, une question à la fois, pour s’assurer qu’il comprend bien."
+      - "Les fois suivantes, ajuster l’accompagnement à ses besoins&nbsp;: écrire à sa place, rester à côté ou le laisser remplir la fiche seul."
+      - "Revenir ensemble sur la fiche, à l’oral. Partir de ce que le jeune a compris, puis préciser ce qu’il peut essayer la prochaine fois et qui peut l’aider."
+---
+<!doctype html>
+<html lang="fr-CA">
+<head>
+  <meta charset="utf-8">
+  <base href="../">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Interventhèque&nbsp;: Après la vague</title>
+  {% include partage.html %}
+  <meta name="description" content="Une fiche pour aider les jeunes à comprendre ce qu’ils ont vécu après une émotion intense et à en tirer des apprentissages. Deux versions, de 10 à 14 ans, 15 à 30 min.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#134530">
+
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="assets/favicon-16.png" sizes="16x16" type="image/png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+
+  <link rel="stylesheet" href="styles.css?v=67">
+  <link rel="stylesheet" href="bientot.css?v=5">
+  <link rel="stylesheet" href="theme.css?v=16">
+  <link rel="stylesheet" href="atelier.css?v=16">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <a class="lien-evitement" href="ateliers/apres-la-vague.html#contenu">Aller au contenu</a>
+
+{% include entete.html %}
+
+  <main id="contenu">
+    <section class="theme-haut atelier-haut" aria-labelledby="titre-atelier">
+      <div class="conteneur">
+        <nav class="fil" aria-label="Fil d’Ariane">
+          <ol>
+            <li><a href="./">Accueil</a></li>
+            <li><a href="emotions.html">Émotions</a></li>
+            <li><a href="emotions.html#strategies">Les stratégies pour réguler ses émotions</a></li>
+          </ol>
+        </nav>
+        <div class="atelier-haut__grille">
+          <div class="atelier-haut__texte">
+{% include titre-atelier.html %}
+{% for v in page.versions %}
+            <p class="theme-haut__texte" data-age="{{ v.id }}"{% unless forloop.first %} hidden{% endunless %}>{{ v.texte }}</p>
+            <div class="atelier-haut__actions" data-age="{{ v.id }}"{% unless forloop.first %} hidden{% endunless %}><a class="bouton bouton--principal bouton--grand" href="ateliers/{{ v.pdf }}" target="_blank" rel="noopener">Ouvrir le PDF<span class="visuellement-cache"> ({{ v.age }} ans)</span></a>{% include bouton-partage.html atelier=v id=v.id %}</div>
+{% endfor %}
+          </div>
+          <div class="versions{% if page.versions.size > 3 %} versions--serrees{% endif %}">
+            <nav class="versions__ages" aria-label="Âge du groupe">
+{% for v in page.versions %}
+              <a href="{{ page.url | remove_first: "/" }}#{{ v.id }}"{% if forloop.first %} aria-current="true"{% endif %}>{{ v.age | replace: " ", "&nbsp;" }}<span class="versions__ans">&nbsp;ans</span></a>
+{% endfor %}
+            </nav>
+{% for v in page.versions %}
+            <a class="atelier-haut__apercu atelier-haut__apercu--vertical" href="ateliers/{{ v.pdf }}" target="_blank" rel="noopener" data-age="{{ v.id }}"{% unless forloop.first %} hidden{% endunless %}><img src="images/ateliers/{{ v.apercu }}" width="1190" height="1540" alt="Aperçu de la première page de la fiche, version {{ v.age }} ans." loading="{% if forloop.first %}eager{% else %}lazy{% endif %}"></a>
+{% endfor %}
+          </div>
+        </div>
+        <div class="atelier-haut__bas">
+          <p class="atelier__signature"><img class="atelier__avatar" src="images/avatars/equipe.webp" width="40" height="40" alt=""><span class="atelier__signature-texte"><span class="atelier__auteur">Créé par l’équipe d’Interventhèque</span><span class="atelier__revision">Révisé le {{ page.revise }}</span></span></p>
+{% for v in page.versions %}
+          <div data-age="{{ v.id }}"{% unless forloop.first %} hidden{% endunless %}>{% include infos-atelier.html age=v.age niveau=v.niveau groupe=v.groupe duree=v.duree %}</div>
+{% endfor %}
+        </div>
+      </div>
+    </section>
+
+{% for v in page.versions %}
+    <div class="conteneur animer" data-age="{{ v.id }}"{% unless forloop.first %} hidden{% endunless %}>
+      <section aria-labelledby="titre-bref-{{ v.id }}">
+        <h2 id="titre-bref-{{ v.id }}">L’outil en bref</h2>
+        <dl class="animer__liste">
+          <div><dt>Compétence</dt><dd>{{ page.competence }}</dd></div>
+          <div><dt>Objectifs</dt><dd><ul>{% for o in v.objectifs %}<li>{{ o }}</li>{% endfor %}</ul></dd></div>
+          <div><dt>Quand l’utiliser</dt><dd>{{ v.quand }}</dd></div>
+          <div><dt>Matériel requis</dt><dd>{{ v.materiel }}</dd></div>
+        </dl>
+      </section>
+      <section aria-labelledby="titre-etapes-{{ v.id }}">
+        <h2 id="titre-etapes-{{ v.id }}">Comment l’utiliser</h2>
+        <ol class="animer__etapes">
+{% for e in v.etapes %}
+          <li>{{ e }}</li>
+{% endfor %}
+        </ol>
+        {% include avis-atelier.html id=v.id age=v.age %}
+      </section>
+    </div>
+{% endfor %}
+
+{% include autres-ateliers.html %}
+
+    <section class="conteneur" aria-labelledby="titre-partage">
+      <div class="bandeau">
+        <a class="bandeau__lien-illu" href="https://forms.gle/kcJ83u1S3pxpbQCv7" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img class="bandeau__illu" src="images/partage-idees.svg?v=1" width="900" height="857" alt=""></a>
+        <div class="bandeau__texte">
+          <h2 id="titre-partage">Vous avez un atelier qui fonctionne&nbsp;?</h2>
+          <p>Envoyez-nous une fiche ou une idée. Si nous la publions, toute la communauté pourra s’en servir gratuitement.</p>
+        </div>
+        <a class="bouton bouton--clair" href="https://forms.gle/kcJ83u1S3pxpbQCv7" target="_blank" rel="noopener">Proposer un atelier</a>
+      </div>
+    </section>
+  </main>
+
+{% include pied-plan.html %}
+
+  <script src="menu.js?v=21"></script>
+  <script src="atelier.js?v=1"></script>
+</body>
+</html>
