@@ -1,0 +1,125 @@
+---
+# Fiche de l'atelier : remplit l'accueil et la page de thème
+type_page: atelier
+titre: "Mon corps et les photos retouchées"
+theme: connaissance-de-soi
+sous_theme: image-corporelle
+theme_2: sante
+sous_theme_2: ecrans
+age: "14 à 17"
+duree: "45 à 60 min"
+apercu: "mon-corps-et-les-photos-retouchees-apercu.webp?v=1"
+apercu_vertical: true
+publie: "2026-12-27 04:32"
+type_ressource: atelier
+equipe: true
+texte: "Une photo de boutique trop parfaite et une amie qui ne s’aime plus en photo, pour réfléchir à ce que les images nous font."
+competence: "Garder un regard critique sur les images."
+niveau: "secondaire 3 à 5"
+groupe: "Petit ou grand groupe"
+materiel: "Fiche du jeune (p.&nbsp;3&nbsp;et&nbsp;4), crayons ou stylos, tableau."
+pdf: "Mon-corps-et-les-photos-retouchees_14-17-ans_Interventheque.pdf"
+auteur: "AMAZE, traduit et adapté par l’équipe d’Interventhèque"
+licence: "CC BY-SA 4.0"
+# Mots-clés de la recherche : jamais affichés, mais visibles dans le code (rien de privé)
+mots_cles: "retouche, filtre, selfie, IA, comparaison, publicité, influenceur, beauté, boutons, pression, esprit critique, AMAZE"
+---
+<!doctype html>
+<html lang="fr-CA">
+<head>
+  <meta charset="utf-8">
+  <base href="../">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Interventhèque&nbsp;: Mon corps et les photos retouchées</title>
+  {% include partage.html %}
+  <meta name="description" content="Une photo de boutique trop parfaite et une amie qui ne s’aime plus en photo, pour réfléchir à ce que les images nous font. 14 à 17 ans, 45 à 60 min.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#134530">
+
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="assets/favicon-16.png" sizes="16x16" type="image/png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+
+  <link rel="stylesheet" href="styles.css?v=67">
+  <link rel="stylesheet" href="bientot.css?v=5">
+  <link rel="stylesheet" href="theme.css?v=16">
+  <link rel="stylesheet" href="atelier.css?v=16">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <a class="lien-evitement" href="ateliers/mon-corps-et-les-photos-retouchees.html#contenu">Aller au contenu</a>
+
+{% include entete.html %}
+
+  <main id="contenu">
+    <section class="theme-haut atelier-haut" aria-labelledby="titre-atelier">
+      <div class="conteneur">
+        <nav class="fil" aria-label="Fil d’Ariane">
+          <ol>
+            <li><a href="./">Accueil</a></li>
+            <li><a href="connaissance-de-soi.html">Connaissance de soi</a></li>
+            <li><a href="connaissance-de-soi.html#image-corporelle">L’image corporelle</a></li>
+          </ol>
+        </nav>
+        <div class="atelier-haut__grille">
+          <div class="atelier-haut__texte">
+{% include titre-atelier.html %}
+            <p class="theme-haut__texte">{{ page.texte }}</p>
+            <div class="atelier-haut__actions"><a class="bouton bouton--principal bouton--grand" href="ateliers/{{ page.pdf }}" target="_blank" rel="noopener">Ouvrir le PDF</a>{% include bouton-partage.html %}</div>
+          </div>
+          <a class="atelier-haut__apercu atelier-haut__apercu--vertical" href="ateliers/{{ page.pdf }}" target="_blank" rel="noopener">
+          <img src="images/ateliers/{{ page.apercu }}" width="1190" height="1540" alt="Aperçu de la première page de la fiche Mon corps et les photos retouchées." loading="eager">
+        </a>
+        </div>
+        <div class="atelier-haut__bas">
+          <p class="atelier__signature"><img class="atelier__avatar" src="images/avatars/equipe.webp" width="40" height="40" alt=""><span class="atelier__signature-texte"><span class="atelier__auteur">Atelier d’AMAZE, traduit et adapté par l’équipe d’Interventhèque</span><span class="atelier__revision">Publié le 26&nbsp;décembre&nbsp;2026</span></span></p>
+          {% include infos-atelier.html age=page.age niveau=page.niveau groupe=page.groupe duree=page.duree %}
+        </div>
+      </div>
+    </section>
+
+    <div class="conteneur animer">
+      <section aria-labelledby="titre-bref">
+        <h2 id="titre-bref">L’atelier en bref</h2>
+        <dl class="animer__liste">
+          <div><dt>Compétence</dt><dd>{{ page.competence }}</dd></div>
+          <div><dt>Objectifs</dt><dd><ul><li>Repérer ce qui est arrangé dans une image.</li><li>Nommer l’effet d’une image sur soi.</li><li>Soutenir quelqu’un qui n’aime pas son apparence.</li></ul></dd></div>
+          <div><dt>Évaluation</dt><dd>Fiche du jeune, avec réponses écrites.</dd></div>
+          <div><dt>Matériel requis</dt><dd>{{ page.materiel }}</dd></div>
+          <div><dt>Ressources d’aide</dt><dd>Consultez <a class="lien lien--souligne" href="ressources-aide.html#image-corporelle">nos ressources sur l’image corporelle et les troubles alimentaires</a>.</dd></div>
+          <div class="credits-licence"><dt>Crédits et licence</dt><dd>Traduit et adapté de <a class="lien lien--souligne" href="https://amaze.org/wp-content/uploads/2026/02/LP_Bodies_2C_Different_Shapes_and_Sizes.pdf" target="_blank" rel="noopener"><span lang="en">Bodies, Different Shapes and Sizes</span></a> (© 2023 Amaze (I) LLC), sous <a class="lien lien--souligne" href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr" target="_blank" rel="noopener">CC&nbsp;BY-SA&nbsp;4.0</a>. Notre version garde la même licence. Notre licence exclut le logo et l’illustration. Les changements sont décrits à la page&nbsp;1 du PDF. L’auteur n’a pas participé à cette publication.</dd></div>
+        </dl>
+      </section>
+      <section aria-labelledby="titre-deroulement">
+        <h2 id="titre-deroulement">Déroulement</h2>
+        <ol class="animer__etapes">
+          <li>Le groupe nomme ce qu’on fait avant de publier une photo de soi&nbsp;: choisir l’angle, recadrer, ajouter un filtre.</li>
+          <li>Les jeunes lisent «&nbsp;La photo de Nathaël&nbsp;» (page&nbsp;3) et répondent à la question&nbsp;1.</li>
+          <li>En équipes de deux ou trois, les jeunes écrivent une légende honnête pour la photo (question&nbsp;2).</li>
+          <li>Le groupe lit le message de Clara (page&nbsp;4). Chaque jeune cherche quoi lui répondre sans parler de son apparence (question&nbsp;3).</li>
+          <li>Chaque jeune répond aux questions&nbsp;4&nbsp;et&nbsp;5, sans avoir à partager ses réponses. Pour finir, le groupe discute&nbsp;: qui profite du fait qu’on n’aime pas notre apparence&nbsp;?</li>
+        </ol>
+        {% include avis-atelier.html %}
+      </section>
+    </div>
+
+{% include autres-ateliers.html %}
+
+    <section class="conteneur" aria-labelledby="titre-partage">
+      <div class="bandeau">
+        <a class="bandeau__lien-illu" href="https://forms.gle/kcJ83u1S3pxpbQCv7" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img class="bandeau__illu" src="images/partage-idees.svg?v=1" width="900" height="857" alt=""></a>
+        <div class="bandeau__texte">
+          <h2 id="titre-partage">Vous avez un atelier qui fonctionne&nbsp;?</h2>
+          <p>Envoyez-nous une fiche ou une idée. Si nous la publions, toute la communauté pourra s’en servir gratuitement.</p>
+        </div>
+        <a class="bouton bouton--clair" href="https://forms.gle/kcJ83u1S3pxpbQCv7" target="_blank" rel="noopener">Proposer un atelier</a>
+      </div>
+    </section>
+  </main>
+
+{% include pied-plan.html %}
+
+  <script src="menu.js?v=21"></script>
+</body>
+</html>
