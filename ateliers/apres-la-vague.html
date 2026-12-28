@@ -6,7 +6,7 @@ theme: emotions
 sous_theme: strategies
 age: "8 à 17"
 duree: "Moins de 15 min"
-apercu: "apres-la-vague-8-10-apercu.webp?v=1"
+apercu: "apres-la-vague-8-10-apercu.webp?v=2"
 apercu_vertical: true
 publie: "2026-12-27 05:21"
 revise: "27&nbsp;décembre&nbsp;2026"
@@ -24,7 +24,7 @@ versions:
     groupe: "Individuel"
     duree: "Moins de 15 min"
     pdf: "Apres-la-vague_8-10-ans_Interventheque.pdf"
-    apercu: "apres-la-vague-8-10-apercu.webp?v=1"
+    apercu: "apres-la-vague-8-10-apercu.webp?v=2"
     texte: "Après une émotion intense, l’enfant dessine et raconte ce qui s’est passé, repère ses réactions et son besoin, puis choisit quoi essayer la prochaine fois."
     objectifs:
       - "Nommer ses émotions, ses pensées, les signes de son corps et son besoin."
@@ -32,6 +32,8 @@ versions:
       - "Choisir un moyen à essayer la prochaine fois."
     quand: "Une fois le calme revenu, pour le jeune comme pour l’adulte, jamais comme punition. Les deux pages peuvent se remplir à deux moments différents."
     materiel: "Fiche du jeune (2&nbsp;pages), crayon à mine et crayons de couleur."
+    # Seulement pour cette version : ses pictogrammes viennent d’OpenMoji
+    credits: "Outil offert sous licence <a class='lien lien--souligne' href='https://creativecommons.org/licenses/by-nc-sa/4.0/deed.fr' target='_blank' rel='noopener'>CC&nbsp;BY-NC-SA&nbsp;4.0</a>. Pictogrammes adaptés d’<a class='lien lien--souligne' href='https://openmoji.org/' target='_blank' rel='noopener'>OpenMoji</a>, sous licence <a class='lien lien--souligne' href='https://creativecommons.org/licenses/by-sa/4.0/deed.fr' target='_blank' rel='noopener'>CC&nbsp;BY-SA&nbsp;4.0</a>."
     etapes:
       - "La première fois, remplir la fiche avec l’enfant, une question à la fois. Il dessine, entoure un ou deux choix, colorie la silhouette et remplit la bulle de pensée. Lui dire qui lira sa fiche et où elle sera rangée."
       - "Les fois suivantes, ajuster l’accompagnement à ses besoins&nbsp;: écrire les phrases à sa place ou le laisser avancer seul dans les images."
@@ -172,6 +174,7 @@ versions:
           <div><dt>Objectifs</dt><dd><ul>{% for o in v.objectifs %}<li>{{ o }}</li>{% endfor %}</ul></dd></div>
           <div><dt>Quand l’utiliser</dt><dd>{{ v.quand }}</dd></div>
           <div><dt>Matériel requis</dt><dd>{{ v.materiel }}</dd></div>
+          {% if v.credits %}<div class="credits-licence"><dt>Crédits et licence</dt><dd>{{ v.credits }}</dd></div>{% endif %}
         </dl>
       </section>
       <section aria-labelledby="titre-etapes-{{ v.id }}">
