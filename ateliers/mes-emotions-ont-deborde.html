@@ -40,7 +40,7 @@ mots_cles: "retour au calme, fiche de réflexion, crise, désorganisation, colè
   <link rel="stylesheet" href="styles.css?v=67">
   <link rel="stylesheet" href="bientot.css?v=5">
   <link rel="stylesheet" href="theme.css?v=16">
-  <link rel="stylesheet" href="atelier.css?v=16">
+  <link rel="stylesheet" href="atelier.css?v=17">
   <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
@@ -62,7 +62,7 @@ mots_cles: "retour au calme, fiche de réflexion, crise, désorganisation, colè
           <div class="atelier-haut__texte">
 {% include titre-atelier.html %}
             <p class="theme-haut__texte">{{ page.texte }}</p>
-            <div class="atelier-haut__actions"><a class="bouton bouton--principal bouton--grand" href="ateliers/{{ page.pdf }}" target="_blank" rel="noopener">Ouvrir le PDF</a>{% include bouton-partage.html %}</div>
+            <div class="atelier-haut__actions"><a class="bouton bouton--principal bouton--grand" href="ateliers/{{ page.pdf }}" target="_blank" rel="noopener">Ouvrir<span class="bouton__suite"> le PDF</span></a>{% include bouton-partage.html %}</div>
           </div>
           <a class="atelier-haut__apercu atelier-haut__apercu--vertical" href="ateliers/{{ page.pdf }}" target="_blank" rel="noopener">
           <img src="images/ateliers/mes-emotions-ont-deborde-apercu.webp?v=1" width="1190" height="1540" alt="Aperçu de la fiche de réflexion d’une page : cinq questions, des émojis à entourer et des cases à cocher." loading="eager">
