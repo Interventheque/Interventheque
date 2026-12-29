@@ -5,7 +5,7 @@
 {% endcomment %}
 {%- assign image = "/images/partage/interventheque.jpg" -%}
 {%- assign version = "" -%}
-{%- if page.type_page == "atelier" -%}
+{%- if page.type_page == "atelier" or page.type_page == "atelier-masque" -%}
   {%- assign titre = page.titre | escape -%}
   {%- assign texte = page.texte | default: page.versions.first.texte | escape -%}
   {%- capture description %}{{ texte }} {{ page.age }} ans, {{ page.duree }}.{% endcapture -%}

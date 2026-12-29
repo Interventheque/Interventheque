@@ -29,7 +29,7 @@ Pour changer le menu ou le pied de page, il suffit de modifier le fichier dans `
    - Titre inscrit dans le PDF : `Titre de l'atelier (6 à 8 ans) - Interventhèque`, avec les accents.
    - Image du lien partagé (Messenger, Teams, Facebook) : après avoir ajouté ou changé un aperçu, lancer `python3 outils/images-partage.py` (demande Pillow) et publier le nouveau fichier de `images/partage/`. Sans lui, le lien montre l'image générale du site. Garder `{% include partage.html %}` dans le `<head>`.
 2. Remplir la fiche en tête de la page :
-   - `type_page: atelier`, `titre`, `theme` (`emotions`, `connaissance-de-soi`, `sante` ou `communication-relations`)
+   - `type_page: atelier`, `titre`, `theme` (`emotions`, `connaissance-de-soi`, `sante` ou `communication-relations`). Pour masquer un atelier sans le supprimer : `type_page: atelier-masque` (la page reste en ligne, mais aucune carte ni la recherche n’y mène)
    - `titre` : viser 60 caractères au plus. Sa taille diminue seule pour qu'il tienne sur 3 lignes (`_includes/titre-atelier.html`), mais au-delà il devient petit et peut prendre 4 lignes sur un petit téléphone
    - `sous_theme` : l'ancre du sous-thème dans la page du thème (ex. `nommer`)
    - `theme_2` et `sous_theme_2` : une deuxième notion, seulement si les jeunes la travaillent vraiment dans une étape ou un objectif (une au plus). L'atelier apparaît alors aussi dans cette notion, dans le filtre Thème et dans la recherche ; si le deuxième thème est différent, sa carte montre les deux bulles.
