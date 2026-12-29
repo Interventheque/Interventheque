@@ -3,4 +3,4 @@
   site_bouton : « Ouvrir sur … ».
   Nouvel organisme : ajouter une ligne ici.
 {% endcomment %}
-{% if include.adresse contains "canada.ca/" %}{% assign site_bouton = "Santé Canada" %}{% elsif include.adresse contains "fondation-lamap.org" %}{% assign site_bouton = "La main à la pâte" %}{% elsif include.adresse contains "eduscol.education.gouv.fr" %}{% assign site_bouton = "éduscol" %}{% elsif include.adresse contains "lpnc.univ-grenoble-alpes.fr" %}{% assign site_bouton = "le site du LPNC" %}{% else %}{% assign site_bouton = "le site de l’organisme" %}{% endif %}
+{% if include.adresse contains "canada.ca/" %}{% assign site_bouton = "Santé Canada" %}{% elsif include.adresse contains "fondation-lamap.org" %}{% assign site_bouton = "La main à la pâte" %}{% elsif include.adresse contains "eduscol.education.gouv.fr" %}{% assign site_bouton = "éduscol" %}{% elsif include.adresse contains "lpnc.univ-grenoble-alpes.fr" %}{% assign site_bouton = "le site du LPNC" %}{% elsif include.adresse contains "tremplinsante.ca" %}{% assign site_bouton = "Tremplin Santé" %}{% else %}{% assign site_bouton = "le site de l’organisme" %}{% endif %}

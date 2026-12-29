@@ -1,0 +1,123 @@
+---
+# Fiche de l'atelier : remplit l'accueil et la page de thème
+type_page: atelier
+titre: "Derrière l’écran"
+theme: sante
+sous_theme: ecrans
+age: "5 à 12"
+duree: "Plus de 60 min"
+apercu: "derriere-lecran-apercu.webp?v=1"
+apercu_vertical: true
+publie: "2026-12-29 07:00"
+type_ressource: atelier
+texte: "Les jeunes discutent de leurs habitudes en cercle, comme autour d’un feu, puis partent à la chasse aux effets positifs et négatifs des écrans."
+competence: "Développer une utilisation équilibrée des écrans."
+niveau: "maternelle 5&nbsp;ans à 6<sup>e</sup>&nbsp;année"
+groupe: "Petit ou grand groupe"
+materiel: "Cartes Scénarios et liste d’impacts à imprimer (annexes&nbsp;1 et&nbsp;2), cinq petits papiers rouges, cinq petits papiers bleus, crayon."
+pdf: "Derriere-lecran_5-12-ans_Tremplin-Sante.pdf"
+auteur: "Camp Le Manoir et Tremplin Santé"
+publication: "mars 2026"
+licence: "CC BY-NC-ND 4.0"
+# Mots-clés de la recherche : jamais affichés, mais visibles dans le code (rien de privé)
+mots_cles: "équilibre numérique, tablette, jeux vidéo, réseaux sociaux, temps d’écran, habitudes, chasse au trésor, camp de jour, discussion, sommeil"
+---
+<!doctype html>
+<html lang="fr-CA">
+<head>
+  <meta charset="utf-8">
+  <base href="../">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Interventhèque&nbsp;: Derrière l’écran</title>
+  {% include partage.html %}
+  <meta name="description" content="Les jeunes discutent de leurs habitudes en cercle, comme autour d’un feu, puis partent à la chasse aux effets positifs et négatifs des écrans. 5 à 12 ans, Plus de 60 min.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#134530">
+
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="assets/favicon-16.png" sizes="16x16" type="image/png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+
+  <link rel="stylesheet" href="styles.css?v=67">
+  <link rel="stylesheet" href="bientot.css?v=5">
+  <link rel="stylesheet" href="theme.css?v=16">
+  <link rel="stylesheet" href="atelier.css?v=17">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <a class="lien-evitement" href="ateliers/derriere-lecran.html#contenu">Aller au contenu</a>
+
+{% include entete.html %}
+
+  <main id="contenu">
+    <section class="theme-haut atelier-haut" aria-labelledby="titre-atelier">
+      <div class="conteneur">
+        <nav class="fil" aria-label="Fil d’Ariane">
+          <ol>
+            <li><a href="./">Accueil</a></li>
+            <li><a href="sante.html">Santé</a></li>
+            <li><a href="sante.html#ecrans">Les écrans</a></li>
+          </ol>
+        </nav>
+        <div class="atelier-haut__grille">
+          <div class="atelier-haut__texte">
+{% include titre-atelier.html %}
+            <p class="theme-haut__texte">{{ page.texte }}</p>
+            <div class="atelier-haut__actions"><a class="bouton bouton--principal bouton--grand" href="ateliers/{{ page.pdf }}" target="_blank" rel="noopener">Ouvrir<span class="bouton__suite"> le PDF</span></a>{% include bouton-partage.html %}</div>
+          </div>
+          <a class="atelier-haut__apercu atelier-haut__apercu--vertical" href="ateliers/{{ page.pdf }}" target="_blank" rel="noopener">
+          <img src="images/ateliers/{{ page.apercu }}" width="1000" height="1294" alt="Aperçu de la première page de l’atelier&nbsp;: Derrière l’écran." loading="eager">
+        </a>
+        </div>
+        <div class="atelier-haut__bas">
+          <p class="atelier__signature"><span class="atelier__signature-texte"><span class="atelier__auteur">Par le Camp Le Manoir et Tremplin Santé</span><span class="atelier__revision">{% include date-externe.html %}</span></span></p>
+          {% include infos-atelier.html age=page.age niveau=page.niveau groupe=page.groupe duree=page.duree %}
+        </div>
+      </div>
+    </section>
+
+    <div class="conteneur animer">
+      <section aria-labelledby="titre-bref">
+        <h2 id="titre-bref">L’atelier en bref</h2>
+        <dl class="animer__liste">
+          <div><dt>Compétence</dt><dd>{{ page.competence }}</dd></div>
+          <div><dt>Objectifs</dt><dd><ul><li>Décrire ses habitudes avec les écrans.</li><li>Nommer un effet positif et un effet négatif des écrans.</li></ul></dd></div>
+          <div><dt>Évaluation</dt><dd>Participation volontaire à la discussion et retour en groupe, à partir des questions du PDF.</dd></div>
+          <div><dt>Matériel requis</dt><dd>{{ page.materiel }}</dd></div>
+          {% include credits-externe.html intro="PDF original, sans modification, de" titre="Derrière l’écran (atelier&nbsp;8, trousse TOUPIE)" lien="https://portail.tremplinsante.ca/wp-content/uploads/2026/03/Atelier-8-Utilisation-des-ecrans-et-equilibre-numerique.pdf" auteur="Camp Le Manoir, avec Tremplin Santé" licence="CC&nbsp;BY-NC-ND&nbsp;4.0" lien_licence="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.fr" %}
+        </dl>
+      </section>
+      <section aria-labelledby="titre-deroulement">
+        <h2 id="titre-deroulement">Déroulement</h2>
+        <ol class="animer__etapes">
+          <li>Écrire les impacts du PDF sur les papiers rouges et bleus, puis les cacher dans le lieu de l’activité.</li>
+          <li>Établir les règles de respect avec le groupe, puis présenter l’objectif&nbsp;: discuter de notre utilisation des écrans, sans être contre.</li>
+          <li>Partie 1&nbsp;: en cercle, à tour de rôle, piger une carte adaptée à l’âge (5 à 8&nbsp;ans, ou 9&nbsp;ans et plus), la lire et en discuter. La participation reste volontaire.</li>
+          <li>Partie 2&nbsp;: nommer des impacts positifs et négatifs des écrans. Former deux équipes, une rouge et une bleue&nbsp;: chacune cherche ses cinq papiers et laisse en place ceux de l’autre.</li>
+          <li>Lire les papiers ensemble et décider si chaque impact est positif ou négatif.</li>
+          <li>Discuter en groupe&nbsp;: quel impact t’a le plus marqué&nbsp;? Que retiens-tu de l’activité&nbsp;?</li>
+        </ol>
+        {% include avis-atelier.html %}
+      </section>
+    </div>
+
+{% include autres-ateliers.html %}
+
+    <section class="conteneur" aria-labelledby="titre-partage">
+      <div class="bandeau">
+        <a class="bandeau__lien-illu" href="https://forms.gle/kcJ83u1S3pxpbQCv7" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img class="bandeau__illu" src="images/partage-idees.svg?v=1" width="900" height="857" alt=""></a>
+        <div class="bandeau__texte">
+          <h2 id="titre-partage">Vous avez un atelier qui fonctionne&nbsp;?</h2>
+          <p>Envoyez-nous une fiche ou une idée. Si nous la publions, toute la communauté pourra s’en servir gratuitement.</p>
+        </div>
+        <a class="bouton bouton--clair" href="https://forms.gle/kcJ83u1S3pxpbQCv7" target="_blank" rel="noopener">Proposer un atelier</a>
+      </div>
+    </section>
+  </main>
+
+{% include pied-plan.html %}
+
+  <script src="menu.js?v=21"></script>
+</body>
+</html>

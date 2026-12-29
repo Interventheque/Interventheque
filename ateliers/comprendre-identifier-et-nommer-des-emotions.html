@@ -1,0 +1,123 @@
+---
+# Fiche de l'atelier : remplit l'accueil et la page de thème
+type_page: atelier
+titre: "Comprendre, identifier et nommer des émotions"
+theme: emotions
+sous_theme: nommer
+age: "6 à 7"
+duree: "Plus de 60 min"
+apercu: "comprendre-identifier-et-nommer-des-emotions-apercu.webp?v=1"
+apercu_vertical: true
+publie: "2026-12-29 07:01"
+type_ressource: atelier
+texte: "Les jeunes cherchent des indices d’émotions dans des œuvres d’art, inventent ce qui s’est passé avant la scène, puis parlent de situations du quotidien."
+competence: "Reconnaître et exprimer ses émotions."
+niveau: "1<sup>re</sup>&nbsp;année"
+groupe: "Grand groupe (11 jeunes et plus)"
+materiel: "Reproductions d’œuvres d’art à trouver (suggestions p.&nbsp;21 du PDF), écran, tableau, feuilles, crayons."
+lien_pdf: "https://eduscol.education.gouv.fr/sites/default/files/document/2026livretaccompagnementevarcp-126299.pdf#page=19"
+auteur: "ministère de l’Éducation nationale (France), éduscol"
+publication: "juin 2026"
+licence: "Licence Ouverte&nbsp;2.0"
+# Mots-clés de la recherche : jamais affichés, mais visibles dans le code (rien de privé)
+mots_cles: "art, peinture, tableau, visage, posture, joie, tristesse, peur, colère, surprise, dégoût, musique, sentiment, vocabulaire"
+---
+<!doctype html>
+<html lang="fr-CA">
+<head>
+  <meta charset="utf-8">
+  <base href="../">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Interventhèque&nbsp;: Comprendre, identifier et nommer des émotions</title>
+  {% include partage.html %}
+  <meta name="description" content="Les jeunes cherchent des indices d’émotions dans des œuvres d’art, inventent ce qui s’est passé avant la scène, puis parlent de situations du quotidien. 6 à 7 ans, Plus de 60 min.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#134530">
+
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="assets/favicon-16.png" sizes="16x16" type="image/png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+
+  <link rel="stylesheet" href="styles.css?v=67">
+  <link rel="stylesheet" href="bientot.css?v=5">
+  <link rel="stylesheet" href="theme.css?v=16">
+  <link rel="stylesheet" href="atelier.css?v=17">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <a class="lien-evitement" href="ateliers/comprendre-identifier-et-nommer-des-emotions.html#contenu">Aller au contenu</a>
+
+{% include entete.html %}
+
+  <main id="contenu">
+    <section class="theme-haut atelier-haut" aria-labelledby="titre-atelier">
+      <div class="conteneur">
+        <nav class="fil" aria-label="Fil d’Ariane">
+          <ol>
+            <li><a href="./">Accueil</a></li>
+            <li><a href="emotions.html">Émotions</a></li>
+            <li><a href="emotions.html#nommer">Nommer ses émotions</a></li>
+          </ol>
+        </nav>
+        <div class="atelier-haut__grille">
+          <div class="atelier-haut__texte">
+{% include titre-atelier.html %}
+            <p class="theme-haut__texte">{{ page.texte }}</p>
+            <div class="atelier-haut__actions">{% include bouton-externe.html %}{% include bouton-partage.html %}</div>
+          </div>
+          <a class="atelier-haut__apercu atelier-haut__apercu--vertical" href="{{ page.lien_pdf }}" target="_blank" rel="noopener">
+          <img src="images/ateliers/{{ page.apercu }}" width="1000" height="1413" alt="Aperçu de la première page de la séance «&nbsp;Comprendre, identifier et nommer des émotions&nbsp;» d’éduscol." loading="eager">
+        </a>
+        </div>
+        <div class="atelier-haut__bas">
+          <p class="atelier__signature"><span class="atelier__signature-texte"><span class="atelier__auteur">Par le ministère de l’Éducation nationale (France), éduscol</span><span class="atelier__revision">{% include date-externe.html %}</span></span></p>
+          {% include infos-atelier.html age=page.age niveau=page.niveau groupe=page.groupe duree=page.duree %}
+        </div>
+      </div>
+    </section>
+
+    <div class="conteneur animer">
+      <section aria-labelledby="titre-bref">
+        <h2 id="titre-bref">L’atelier en bref</h2>
+        <dl class="animer__liste">
+          <div><dt>Compétence</dt><dd>{{ page.competence }}</dd></div>
+          <div><dt>Objectifs</dt><dd><ul><li>Nommer l’émotion d’un personnage à partir d’indices visibles.</li><li>Imaginer ce qui a pu provoquer cette émotion.</li><li>Dire ce qu’on peut ressentir dans une situation du quotidien, et pourquoi.</li></ul></dd></div>
+          <div><dt>Évaluation</dt><dd>Histoire inventée (racontée, dessinée ou écrite) et phrases sur des situations du quotidien.</dd></div>
+          <div><dt>Matériel requis</dt><dd>{{ page.materiel }}</dd></div>
+          {% include credits-externe.html intro="Séance de l’axe&nbsp;2 (p.&nbsp;19 à 30) du" titre="Livret d’accompagnement en éducation à la vie affective et relationnelle, CP" lien="https://eduscol.education.gouv.fr/sites/default/files/document/2026livretaccompagnementevarcp-126299.pdf" auteur="éduscol" licence="Licence Ouverte&nbsp;2.0" lien_licence="https://www.data.gouv.fr/pages/legal/licences/etalab-2.0" original="Le PDF s’ouvre sur le site de l’organisme." %}
+        </dl>
+      </section>
+      <section aria-labelledby="titre-deroulement">
+        <h2 id="titre-deroulement">Déroulement</h2>
+        <ol class="animer__etapes">
+          <li>Convenir des règles d’échange&nbsp;: respect, écoute et droit de ne pas parler. On parle en général, sans demander aux jeunes de raconter leur vie privée.</li>
+          <li>Temps 1 (30 min)&nbsp;: demander ce qu’est une émotion. En équipes de quatre, observer des œuvres et trouver l’émotion du personnage grâce à son regard, à sa bouche et à sa posture. Mettre les réponses en commun.</li>
+          <li>Temps 2 (40 min)&nbsp;: chaque jeune choisit une œuvre et invente ce qui s’est passé juste avant, à l’oral, en dessin ou par écrit. Rappeler que les filles et les garçons peuvent ressentir et exprimer toutes les émotions.</li>
+          <li>Temps 3 (30 min)&nbsp;: à partir de situations de la journée, compléter la phrase «&nbsp;Dans cette situation, je peux me sentir… parce que…&nbsp;».</li>
+          <li>Temps 4 (10 min)&nbsp;: formuler ensemble ce qu’on retient&nbsp;: ce qu’est une émotion, comment la reconnaître, ce qui la provoque et ce qui la distingue d’un sentiment.</li>
+          <li>Au choix (30 min)&nbsp;: écouter des extraits de musique et les associer à une œuvre. Il n’y a pas de mauvaise réponse.</li>
+        </ol>
+        {% include avis-atelier.html %}
+      </section>
+    </div>
+
+{% include autres-ateliers.html %}
+
+    <section class="conteneur" aria-labelledby="titre-partage">
+      <div class="bandeau">
+        <a class="bandeau__lien-illu" href="https://forms.gle/kcJ83u1S3pxpbQCv7" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img class="bandeau__illu" src="images/partage-idees.svg?v=1" width="900" height="857" alt=""></a>
+        <div class="bandeau__texte">
+          <h2 id="titre-partage">Vous avez un atelier qui fonctionne&nbsp;?</h2>
+          <p>Envoyez-nous une fiche ou une idée. Si nous la publions, toute la communauté pourra s’en servir gratuitement.</p>
+        </div>
+        <a class="bouton bouton--clair" href="https://forms.gle/kcJ83u1S3pxpbQCv7" target="_blank" rel="noopener">Proposer un atelier</a>
+      </div>
+    </section>
+  </main>
+
+{% include pied-plan.html %}
+
+  <script src="menu.js?v=21"></script>
+</body>
+</html>

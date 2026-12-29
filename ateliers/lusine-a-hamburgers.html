@@ -1,0 +1,126 @@
+---
+# Fiche de l'atelier : remplit l'accueil et la page de thème
+type_page: atelier
+titre: "L’usine à hamburgers"
+theme: communication-relations
+sous_theme: resolution-conflits
+theme_2: communication-relations
+sous_theme_2: habiletes-sociales
+age: "5 à 12"
+duree: "Plus de 60 min"
+apercu: "lusine-a-hamburgers-apercu.webp?v=1"
+apercu_vertical: true
+publie: "2026-12-29 06:58"
+type_ressource: atelier
+texte: "En équipes de deux, les jeunes négocient et échangent des cartes d’aliments pour compléter le plus de hamburgers possible, puis essaient des stratégies."
+competence: "Résoudre des désaccords de façon respectueuse."
+niveau: "maternelle 5&nbsp;ans à 6<sup>e</sup>&nbsp;année"
+groupe: "Petit ou grand groupe"
+materiel: "Cartes Hamburgers, cartes Aliments et carte Roi du hamburger à imprimer (30&nbsp;pages, annexes&nbsp;1 à&nbsp;3), cinq cerceaux."
+lien_pdf: "https://portail.tremplinsante.ca/wp-content/uploads/2026/03/Atelier-5-Prise-de-decision-et-resolution-de-conflits.pdf"
+auteur: "Camp Le Manoir et Tremplin Santé"
+publication: "mars 2026"
+licence: "CC BY-NC-ND 4.0"
+# Mots-clés de la recherche : jamais affichés, mais visibles dans le code (rien de privé)
+mots_cles: "négociation, échange, frustration, compromis, message au je, excuses, écoute, jeu de cartes, coopération, camp de jour, prise de décision"
+---
+<!doctype html>
+<html lang="fr-CA">
+<head>
+  <meta charset="utf-8">
+  <base href="../">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Interventhèque&nbsp;: L’usine à hamburgers</title>
+  {% include partage.html %}
+  <meta name="description" content="En équipes de deux, les jeunes négocient et échangent des cartes d’aliments pour compléter le plus de hamburgers possible, puis essaient des stratégies. 5 à 12 ans, Plus de 60 min.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#134530">
+
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="assets/favicon-16.png" sizes="16x16" type="image/png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+
+  <link rel="stylesheet" href="styles.css?v=67">
+  <link rel="stylesheet" href="bientot.css?v=5">
+  <link rel="stylesheet" href="theme.css?v=16">
+  <link rel="stylesheet" href="atelier.css?v=17">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <a class="lien-evitement" href="ateliers/lusine-a-hamburgers.html#contenu">Aller au contenu</a>
+
+{% include entete.html %}
+
+  <main id="contenu">
+    <section class="theme-haut atelier-haut" aria-labelledby="titre-atelier">
+      <div class="conteneur">
+        <nav class="fil" aria-label="Fil d’Ariane">
+          <ol>
+            <li><a href="./">Accueil</a></li>
+            <li><a href="communication-relations.html">Communication et relations</a></li>
+            <li><a href="communication-relations.html#resolution-conflits">La résolution de conflits</a></li>
+          </ol>
+        </nav>
+        <div class="atelier-haut__grille">
+          <div class="atelier-haut__texte">
+{% include titre-atelier.html %}
+            <p class="theme-haut__texte">{{ page.texte }}</p>
+            <div class="atelier-haut__actions">{% include bouton-externe.html %}{% include bouton-partage.html %}</div>
+          </div>
+          <a class="atelier-haut__apercu atelier-haut__apercu--vertical" href="{{ page.lien_pdf }}" target="_blank" rel="noopener">
+          <img src="images/ateliers/{{ page.apercu }}" width="1000" height="1294" alt="Aperçu de la première page de l’atelier&nbsp;: L’usine à hamburgers." loading="eager">
+        </a>
+        </div>
+        <div class="atelier-haut__bas">
+          <p class="atelier__signature"><span class="atelier__signature-texte"><span class="atelier__auteur">Par le Camp Le Manoir et Tremplin Santé</span><span class="atelier__revision">{% include date-externe.html %}</span></span></p>
+          {% include infos-atelier.html age=page.age niveau=page.niveau groupe=page.groupe duree=page.duree %}
+        </div>
+      </div>
+    </section>
+
+    <div class="conteneur animer">
+      <section aria-labelledby="titre-bref">
+        <h2 id="titre-bref">L’atelier en bref</h2>
+        <dl class="animer__liste">
+          <div><dt>Compétence</dt><dd>{{ page.competence }}</dd></div>
+          <div><dt>Objectifs</dt><dd><ul><li>Négocier un échange avec une autre équipe.</li><li>Nommer une stratégie pour diminuer la frustration ou régler un conflit.</li><li>Essayer une de ces stratégies pendant la deuxième partie.</li></ul></dd></div>
+          <div><dt>Évaluation</dt><dd>Observation pendant la deuxième partie et retour en groupe, à partir des questions du PDF.</dd></div>
+          <div><dt>Matériel requis</dt><dd>{{ page.materiel }}</dd></div>
+          {% include credits-externe.html intro="PDF original, de" titre="L’usine à hamburgers (atelier&nbsp;5, trousse TOUPIE)" lien="https://portail.tremplinsante.ca/wp-content/uploads/2026/03/Atelier-5-Prise-de-decision-et-resolution-de-conflits.pdf" auteur="Camp Le Manoir, avec Tremplin Santé" licence="CC&nbsp;BY-NC-ND&nbsp;4.0" lien_licence="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.fr" original="Le PDF s’ouvre sur le site de l’organisme." %}
+        </dl>
+      </section>
+      <section aria-labelledby="titre-deroulement">
+        <h2 id="titre-deroulement">Déroulement</h2>
+        <ol class="animer__etapes">
+          <li>Imprimer les cartes et placer les cerceaux, qui servent de zones d’échange. Sous le titre, le PDF répète par erreur l’objectif de l’atelier «&nbsp;Ma bulle, ta bulle&nbsp;».</li>
+          <li>Établir les règles de respect avec le groupe, puis présenter la mission&nbsp;: réaliser le plus de hamburgers possible, en négociant au besoin des aliments avec les autres équipes.</li>
+          <li>Former des équipes de deux et leur remettre au hasard une carte Hamburgers et quatre cartes Aliments.</li>
+          <li>Au signal, les équipes se rencontrent et échangent des cartes. Une commande terminée donne droit à une nouvelle carte Hamburgers. Ajouter d’autres aliments et la carte Roi du hamburger en cours de jeu.</li>
+          <li>Faire une pause&nbsp;: qu’as-tu ressenti&nbsp;? Présenter les stratégies du PDF, comme prendre une pause, parler au «&nbsp;je&nbsp;», écouter l’autre, s’excuser ou demander de l’aide.</li>
+          <li>Jouer une deuxième fois en essayant ces stratégies.</li>
+          <li>Discuter en groupe&nbsp;: quelle stratégie as-tu utilisée&nbsp;? Qu’as-tu ressenti quand on refusait ton échange&nbsp;? Quand négocies-tu dans ton quotidien&nbsp;? Rappeler que la frustration est normale.</li>
+        </ol>
+        {% include avis-atelier.html %}
+      </section>
+    </div>
+
+{% include autres-ateliers.html %}
+
+    <section class="conteneur" aria-labelledby="titre-partage">
+      <div class="bandeau">
+        <a class="bandeau__lien-illu" href="https://forms.gle/kcJ83u1S3pxpbQCv7" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img class="bandeau__illu" src="images/partage-idees.svg?v=1" width="900" height="857" alt=""></a>
+        <div class="bandeau__texte">
+          <h2 id="titre-partage">Vous avez un atelier qui fonctionne&nbsp;?</h2>
+          <p>Envoyez-nous une fiche ou une idée. Si nous la publions, toute la communauté pourra s’en servir gratuitement.</p>
+        </div>
+        <a class="bouton bouton--clair" href="https://forms.gle/kcJ83u1S3pxpbQCv7" target="_blank" rel="noopener">Proposer un atelier</a>
+      </div>
+    </section>
+  </main>
+
+{% include pied-plan.html %}
+
+  <script src="menu.js?v=21"></script>
+</body>
+</html>

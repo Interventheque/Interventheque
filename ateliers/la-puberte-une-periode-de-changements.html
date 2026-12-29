@@ -1,0 +1,123 @@
+---
+# Fiche de l'atelier : remplit l'accueil et la page de thème
+type_page: atelier
+titre: "La puberté&nbsp;: une période de changements"
+theme: connaissance-de-soi
+sous_theme: image-corporelle
+age: "11 à 12"
+duree: "Plus de 60 min"
+apercu: "la-puberte-une-periode-de-changements-apercu.webp?v=1"
+apercu_vertical: true
+publie: "2026-12-29 07:03"
+type_ressource: atelier
+texte: "Les jeunes notent les changements de la puberté sur des papiers autocollants, les placent sur une ligne d’âge, puis cherchent comment les vivre sereinement."
+competence: "Comprendre et accepter les changements de son corps."
+niveau: "6<sup>e</sup>&nbsp;année"
+groupe: "Grand groupe (11 jeunes et plus)"
+materiel: "Papiers autocollants, crayons, tableau. Au choix&nbsp;: planches anatomiques et vidéos (suggestions p.&nbsp;5 et 6 du PDF)."
+pdf: "La-puberte-une-periode-de-changements_11-12-ans_eduscol.pdf"
+auteur: "ministère de l’Éducation nationale (France), éduscol"
+publication: "mars 2026"
+licence: "Licence Ouverte&nbsp;2.0"
+# Mots-clés de la recherche : jamais affichés, mais visibles dans le code (rien de privé)
+mots_cles: "règles, menstruations, mue de la voix, acné, transpiration, poils, hormones, adolescence, corps, changements, sexualité, éjaculation"
+---
+<!doctype html>
+<html lang="fr-CA">
+<head>
+  <meta charset="utf-8">
+  <base href="../">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Interventhèque&nbsp;: La puberté&nbsp;: une période de changements</title>
+  {% include partage.html %}
+  <meta name="description" content="Les jeunes notent les changements de la puberté sur des papiers autocollants, les placent sur une ligne d’âge, puis cherchent comment les vivre sereinement. 11 à 12 ans, Plus de 60 min.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#134530">
+
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="assets/favicon-16.png" sizes="16x16" type="image/png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+
+  <link rel="stylesheet" href="styles.css?v=67">
+  <link rel="stylesheet" href="bientot.css?v=5">
+  <link rel="stylesheet" href="theme.css?v=16">
+  <link rel="stylesheet" href="atelier.css?v=17">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <a class="lien-evitement" href="ateliers/la-puberte-une-periode-de-changements.html#contenu">Aller au contenu</a>
+
+{% include entete.html %}
+
+  <main id="contenu">
+    <section class="theme-haut atelier-haut" aria-labelledby="titre-atelier">
+      <div class="conteneur">
+        <nav class="fil" aria-label="Fil d’Ariane">
+          <ol>
+            <li><a href="./">Accueil</a></li>
+            <li><a href="connaissance-de-soi.html">Connaissance de soi</a></li>
+            <li><a href="connaissance-de-soi.html#image-corporelle">L’image corporelle</a></li>
+          </ol>
+        </nav>
+        <div class="atelier-haut__grille">
+          <div class="atelier-haut__texte">
+{% include titre-atelier.html %}
+            <p class="theme-haut__texte">{{ page.texte }}</p>
+            <div class="atelier-haut__actions"><a class="bouton bouton--principal bouton--grand" href="ateliers/{{ page.pdf }}" target="_blank" rel="noopener">Ouvrir<span class="bouton__suite"> le PDF</span></a>{% include bouton-partage.html %}</div>
+          </div>
+          <a class="atelier-haut__apercu atelier-haut__apercu--vertical" href="ateliers/{{ page.pdf }}" target="_blank" rel="noopener">
+          <img src="images/ateliers/{{ page.apercu }}" width="1000" height="1413" alt="Aperçu de la première page de la séance «&nbsp;La puberté&nbsp;: une période de changements&nbsp;» d’éduscol." loading="eager">
+        </a>
+        </div>
+        <div class="atelier-haut__bas">
+          <p class="atelier__signature"><span class="atelier__signature-texte"><span class="atelier__auteur">Par le ministère de l’Éducation nationale (France), éduscol</span><span class="atelier__revision">{% include date-externe.html %}</span></span></p>
+          {% include infos-atelier.html age=page.age niveau=page.niveau groupe=page.groupe duree=page.duree %}
+        </div>
+      </div>
+    </section>
+
+    <div class="conteneur animer">
+      <section aria-labelledby="titre-bref">
+        <h2 id="titre-bref">L’atelier en bref</h2>
+        <dl class="animer__liste">
+          <div><dt>Compétence</dt><dd>{{ page.competence }}</dd></div>
+          <div><dt>Objectifs</dt><dd><ul><li>Nommer des changements du corps, des émotions et des relations à la puberté.</li><li>Expliquer que chaque personne se développe à son propre rythme.</li><li>Nommer une personne ou un lieu où trouver de l’aide.</li></ul></dd></div>
+          <div><dt>Évaluation</dt><dd>Papiers autocollants placés au tableau et bilan de groupe.</dd></div>
+          <div><dt>Matériel requis</dt><dd>{{ page.materiel }}</dd></div>
+          {% include credits-externe.html intro="Extrait (p.&nbsp;7 à 17), sans modification, du" titre="Livret d’accompagnement en éducation à la vie affective et relationnelle, et à la sexualité, 6<sup>e</sup>" lien="https://eduscol.education.gouv.fr/sites/default/files/document/2026livretaccompagnementevars6e-126215.pdf" auteur="éduscol" licence="Licence Ouverte&nbsp;2.0" lien_licence="https://www.data.gouv.fr/pages/legal/licences/etalab-2.0" %}
+        </dl>
+      </section>
+      <section aria-labelledby="titre-deroulement">
+        <h2 id="titre-deroulement">Déroulement</h2>
+        <ol class="animer__etapes">
+          <li>Convenir des règles d’échange&nbsp;: respect, écoute et droit de se retirer de la discussion. On parle en général, sans récit personnel ni prénom.</li>
+          <li>Temps 1 (20 min)&nbsp;: revoir ce que les jeunes savent de la puberté et accueillir leurs questions et leurs inquiétudes. Se demander comment vivre ces changements sereinement.</li>
+          <li>Temps 2 (40 min)&nbsp;: en équipes de trois à cinq, écrire des changements sur des papiers autocollants&nbsp;: ceux qu’on voit, ceux du fonctionnement du corps, puis ceux des pensées, des émotions et des relations.</li>
+          <li>Temps 3 (30 min)&nbsp;: tracer une ligne d’âge au tableau et y coller les papiers, les filles d’un côté et les garçons de l’autre. Commencer par les points communs, préciser le vocabulaire et corriger les idées fausses.</li>
+          <li>Rappeler que le rythme varie d’une personne à l’autre et que des règles très douloureuses doivent mener à une consultation médicale.</li>
+          <li>Temps 4 (10 min)&nbsp;: formuler ce qu’on retient, puis noter en deux colonnes ce qui est agréable et ce qui est difficile dans la puberté. Une question délicate peut recevoir une réponse plus tard ou en privé.</li>
+        </ol>
+        {% include avis-atelier.html %}
+      </section>
+    </div>
+
+{% include autres-ateliers.html %}
+
+    <section class="conteneur" aria-labelledby="titre-partage">
+      <div class="bandeau">
+        <a class="bandeau__lien-illu" href="https://forms.gle/kcJ83u1S3pxpbQCv7" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img class="bandeau__illu" src="images/partage-idees.svg?v=1" width="900" height="857" alt=""></a>
+        <div class="bandeau__texte">
+          <h2 id="titre-partage">Vous avez un atelier qui fonctionne&nbsp;?</h2>
+          <p>Envoyez-nous une fiche ou une idée. Si nous la publions, toute la communauté pourra s’en servir gratuitement.</p>
+        </div>
+        <a class="bouton bouton--clair" href="https://forms.gle/kcJ83u1S3pxpbQCv7" target="_blank" rel="noopener">Proposer un atelier</a>
+      </div>
+    </section>
+  </main>
+
+{% include pied-plan.html %}
+
+  <script src="menu.js?v=21"></script>
+</body>
+</html>

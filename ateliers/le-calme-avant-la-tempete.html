@@ -1,0 +1,125 @@
+---
+# Fiche de l'atelier : remplit l'accueil et la page de thème
+type_page: atelier
+titre: "Le calme avant la tempête"
+theme: emotions
+sous_theme: anxiete
+theme_2: emotions
+sous_theme_2: strategies
+age: "5 à 12"
+duree: "Plus de 60 min"
+apercu: "le-calme-avant-la-tempete-apercu.webp?v=1"
+apercu_vertical: true
+publie: "2026-12-29 06:59"
+type_ressource: atelier
+texte: "Les jeunes cherchent ce que le corps ressent dans des situations stressantes, tournent très vite en cercle, puis essaient des façons de revenir au calme."
+competence: "Reconnaître et apaiser son stress et son anxiété."
+niveau: "maternelle 5&nbsp;ans à 6<sup>e</sup>&nbsp;année"
+groupe: "Petit ou grand groupe"
+materiel: "Tableau ou carton blanc, crayons, un objet au choix, annexes à imprimer (scénarios, exemples de manifestations, techniques de retour au calme)."
+pdf: "Le-calme-avant-la-tempete_5-12-ans_Tremplin-Sante.pdf"
+auteur: "Camp Le Manoir et Tremplin Santé"
+publication: "mars 2026"
+licence: "CC BY-NC-ND 4.0"
+# Mots-clés de la recherche : jamais affichés, mais visibles dans le code (rien de privé)
+mots_cles: "inquiétude, peur, stress, respiration, étirements, massage des mains, retour au calme, zone de confort, camp de jour, symptômes, panique"
+---
+<!doctype html>
+<html lang="fr-CA">
+<head>
+  <meta charset="utf-8">
+  <base href="../">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Interventhèque&nbsp;: Le calme avant la tempête</title>
+  {% include partage.html %}
+  <meta name="description" content="Les jeunes cherchent ce que le corps ressent dans des situations stressantes, tournent très vite en cercle, puis essaient des façons de revenir au calme. 5 à 12 ans, Plus de 60 min.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#134530">
+
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="assets/favicon-16.png" sizes="16x16" type="image/png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+
+  <link rel="stylesheet" href="styles.css?v=67">
+  <link rel="stylesheet" href="bientot.css?v=5">
+  <link rel="stylesheet" href="theme.css?v=16">
+  <link rel="stylesheet" href="atelier.css?v=17">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <a class="lien-evitement" href="ateliers/le-calme-avant-la-tempete.html#contenu">Aller au contenu</a>
+
+{% include entete.html %}
+
+  <main id="contenu">
+    <section class="theme-haut atelier-haut" aria-labelledby="titre-atelier">
+      <div class="conteneur">
+        <nav class="fil" aria-label="Fil d’Ariane">
+          <ol>
+            <li><a href="./">Accueil</a></li>
+            <li><a href="emotions.html">Émotions</a></li>
+            <li><a href="emotions.html#anxiete">L’anxiété</a></li>
+          </ol>
+        </nav>
+        <div class="atelier-haut__grille">
+          <div class="atelier-haut__texte">
+{% include titre-atelier.html %}
+            <p class="theme-haut__texte">{{ page.texte }}</p>
+            <div class="atelier-haut__actions"><a class="bouton bouton--principal bouton--grand" href="ateliers/{{ page.pdf }}" target="_blank" rel="noopener">Ouvrir<span class="bouton__suite"> le PDF</span></a>{% include bouton-partage.html %}</div>
+          </div>
+          <a class="atelier-haut__apercu atelier-haut__apercu--vertical" href="ateliers/{{ page.pdf }}" target="_blank" rel="noopener">
+          <img src="images/ateliers/{{ page.apercu }}" width="1000" height="1294" alt="Aperçu de la première page de l’atelier&nbsp;: Le calme avant la tempête." loading="eager">
+        </a>
+        </div>
+        <div class="atelier-haut__bas">
+          <p class="atelier__signature"><span class="atelier__signature-texte"><span class="atelier__auteur">Par le Camp Le Manoir et Tremplin Santé</span><span class="atelier__revision">{% include date-externe.html %}</span></span></p>
+          {% include infos-atelier.html age=page.age niveau=page.niveau groupe=page.groupe duree=page.duree %}
+        </div>
+      </div>
+    </section>
+
+    <div class="conteneur animer">
+      <section aria-labelledby="titre-bref">
+        <h2 id="titre-bref">L’atelier en bref</h2>
+        <dl class="animer__liste">
+          <div><dt>Compétence</dt><dd>{{ page.competence }}</dd></div>
+          <div><dt>Objectifs</dt><dd><ul><li>Nommer des signes de stress ou d’anxiété dans le corps.</li><li>Essayer différentes techniques de retour au calme.</li><li>Choisir la technique qui nous convient le mieux.</li></ul></dd></div>
+          <div><dt>Évaluation</dt><dd>Retour en groupe à la fin, à partir des questions du PDF.</dd></div>
+          <div><dt>Matériel requis</dt><dd>{{ page.materiel }}</dd></div>
+          <div><dt>Ressources d’aide</dt><dd>Consultez <a class="lien lien--souligne" href="ressources-aide.html#detresse">nos ressources sur l’anxiété, la détresse et l’intimidation</a>.</dd></div>
+          {% include credits-externe.html intro="PDF original, sans modification, de" titre="Le calme avant la tempête (atelier&nbsp;6, trousse TOUPIE)" lien="https://portail.tremplinsante.ca/wp-content/uploads/2026/03/Atelier-6-Resilience-et-gestion-du-stress-et-de-lanxiete.pdf" auteur="Camp Le Manoir, avec Tremplin Santé" licence="CC&nbsp;BY-NC-ND&nbsp;4.0" lien_licence="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.fr" %}
+        </dl>
+      </section>
+      <section aria-labelledby="titre-deroulement">
+        <h2 id="titre-deroulement">Déroulement</h2>
+        <ol class="animer__etapes">
+          <li>Établir les règles de respect avec le groupe, puis présenter l’objectif et distinguer la peur, le stress et l’anxiété à l’aide des exemples du PDF.</li>
+          <li>Partie 1&nbsp;: lire un scénario adapté à l’âge (5 à 8&nbsp;ans, ou 9&nbsp;ans et plus). Demander ce que la personne pourrait ressentir dans son corps et noter les réponses. Répéter avec les autres scénarios, puis chercher ce qui les relie&nbsp;: sortir de sa zone de confort.</li>
+          <li>Partie 2&nbsp;: en cercle, main dans la main, faire dix fois le tour d’un objet le plus vite possible. Comparer avec le stress&nbsp;: quand tout va vite, il devient difficile de réfléchir.</li>
+          <li>Partie 3&nbsp;: essayer les techniques de retour au calme&nbsp;: respiration en carré, étirements, massage des mains, respiration à cinq doigts.</li>
+          <li>Discuter en groupe&nbsp;: comment ton corps réagit-il au stress&nbsp;? Comment fais-tu pour te calmer&nbsp;? Quelle technique préfères-tu&nbsp;?</li>
+        </ol>
+        {% include avis-atelier.html %}
+      </section>
+    </div>
+
+{% include autres-ateliers.html %}
+
+    <section class="conteneur" aria-labelledby="titre-partage">
+      <div class="bandeau">
+        <a class="bandeau__lien-illu" href="https://forms.gle/kcJ83u1S3pxpbQCv7" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img class="bandeau__illu" src="images/partage-idees.svg?v=1" width="900" height="857" alt=""></a>
+        <div class="bandeau__texte">
+          <h2 id="titre-partage">Vous avez un atelier qui fonctionne&nbsp;?</h2>
+          <p>Envoyez-nous une fiche ou une idée. Si nous la publions, toute la communauté pourra s’en servir gratuitement.</p>
+        </div>
+        <a class="bouton bouton--clair" href="https://forms.gle/kcJ83u1S3pxpbQCv7" target="_blank" rel="noopener">Proposer un atelier</a>
+      </div>
+    </section>
+  </main>
+
+{% include pied-plan.html %}
+
+  <script src="menu.js?v=21"></script>
+</body>
+</html>
