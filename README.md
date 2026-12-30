@@ -53,7 +53,7 @@ Pour changer le menu ou le pied de page, il suffit de modifier le fichier dans `
      - `partage_par` : le nom ou le pseudonyme choisi. À omettre pour « Partagé par un·e membre de la communauté »
      - `partage_domaine` : le domaine de travail ou d'études, en minuscules (ex. `éducation spécialisée`), affiché entre parenthèses. À omettre sans réponse
      - `avatar` : le numéro choisi. À omettre pour la plante (7)
-   - `publication` : pour une ressource externe, le mois et l'année de publication par l'organisme (ex. `août 2025`) ; affichés sous l'auteur et dans « Crédits et licence »
+   - `publication` : pour une ressource externe, le mois et l'année de publication par l'organisme (ex. `août 2025`) ; affichés sous l'auteur et dans « Crédits et licence ». À omettre si l’organisme n’indique aucune date : la page affiche « sans date indiquée »
    - `equipe: true` : atelier créé ou adapté par l’équipe d’Interventhèque ; le plus récent a toujours sa place dans « Ajoutés récemment »
    - `licence` : seulement si ce n'est pas CC BY-NC-SA 4.0
    - `type_ressource` : `atelier`, ou `outil` pour un petit outil, comme une fiche à remplir. Avec `outil`, les boutons et la ligne d’avis disent « cet outil ». Dans la page, écrire « L’outil en bref », « Quand l’utiliser » (au lieu d’Évaluation) et « Comment l’utiliser » (au lieu de Déroulement) : copier `apres-la-vague.html`

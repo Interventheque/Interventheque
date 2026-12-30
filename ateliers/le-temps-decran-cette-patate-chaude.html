@@ -1,0 +1,126 @@
+---
+# Fiche de l'atelier : remplit l'accueil et la page de thème
+type_page: atelier
+titre: "Le temps d’écran, cette patate chaude"
+theme: sante
+sous_theme: ecrans
+theme_2: communication-relations
+sous_theme_2: resolution-conflits
+age: "14 à 17"
+duree: "Plus de 60 min"
+apercu: "le-temps-decran-cette-patate-chaude-apercu.webp?v=1"
+apercu_vertical: true
+publie: "2026-12-30 05:13"
+type_ressource: atelier
+texte: "Les jeunes regardent une mise en scène sur les conflits liés au cellulaire, comparent les points de vue, puis proposent une piste de solution à une famille."
+competence: "Résoudre un conflit en tenant compte des points de vue de chaque personne."
+niveau: "secondaire 3 à 5"
+groupe: "Petit ou grand groupe"
+materiel: "Écran et haut-parleurs pour la vidéo, questions à imprimer (page prof), appareil pour chercher des sources."
+lien_web: "https://tempsdecran.recitdp.qc.ca/"
+auteur: "RÉCIT, domaine du développement de la personne"
+# Pas de `publication` : le RÉCIT n'indique aucune date sur cette activité
+licence: "CC BY 4.0"
+# Mots-clés de la recherche : jamais affichés, mais visibles dans le code (rien de privé)
+mots_cles: "cellulaire, téléphone, temps d’écran, parents, famille, dispute, règles à la maison, école, isolement, points de vue, compromis, sources fiables, RÉCIT"
+---
+<!doctype html>
+<html lang="fr-CA">
+<head>
+  <meta charset="utf-8">
+  <base href="../">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Interventhèque&nbsp;: Le temps d’écran, cette patate chaude</title>
+  {% include partage.html %}
+  <meta name="description" content="Les jeunes regardent une mise en scène sur les conflits liés au cellulaire, comparent les points de vue, puis proposent une piste de solution à une famille. 14 à 17 ans, Plus de 60 min.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#134530">
+
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="assets/favicon-16.png" sizes="16x16" type="image/png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+
+  <link rel="stylesheet" href="styles.css?v=67">
+  <link rel="stylesheet" href="bientot.css?v=5">
+  <link rel="stylesheet" href="theme.css?v=16">
+  <link rel="stylesheet" href="atelier.css?v=17">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <a class="lien-evitement" href="ateliers/le-temps-decran-cette-patate-chaude.html#contenu">Aller au contenu</a>
+
+{% include entete.html %}
+
+  <main id="contenu">
+    <section class="theme-haut atelier-haut" aria-labelledby="titre-atelier">
+      <div class="conteneur">
+        <nav class="fil" aria-label="Fil d’Ariane">
+          <ol>
+            <li><a href="./">Accueil</a></li>
+            <li><a href="sante.html">Santé</a></li>
+            <li><a href="sante.html#ecrans">Les écrans</a></li>
+          </ol>
+        </nav>
+        <div class="atelier-haut__grille">
+          <div class="atelier-haut__texte">
+{% include titre-atelier.html %}
+            <p class="theme-haut__texte">{{ page.texte }}</p>
+            <div class="atelier-haut__actions">{% include bouton-externe.html %}{% include bouton-partage.html %}</div>
+          </div>
+          <a class="atelier-haut__apercu atelier-haut__apercu--vertical" href="{{ page.lien_web }}" target="_blank" rel="noopener">
+          <img src="images/ateliers/{{ page.apercu }}" width="1000" height="1303" alt="Aperçu de la page prof de l’activité «&nbsp;Le temps d’écran, cette patate chaude&nbsp;», sur le site du RÉCIT." loading="eager">
+        </a>
+        </div>
+        <div class="atelier-haut__bas">
+          <p class="atelier__signature"><span class="atelier__signature-texte"><span class="atelier__auteur">Par le RÉCIT, domaine du développement de la personne</span><span class="atelier__revision">{% include date-externe.html %}</span></span></p>
+          {% include infos-atelier.html age=page.age niveau=page.niveau groupe=page.groupe duree=page.duree %}
+        </div>
+      </div>
+    </section>
+
+    <div class="conteneur animer">
+      <section aria-labelledby="titre-bref">
+        <h2 id="titre-bref">L’atelier en bref</h2>
+        <dl class="animer__liste">
+          <div><dt>Compétence</dt><dd>{{ page.competence }}</dd></div>
+          <div><dt>Objectifs</dt><dd><ul><li>Décrire un conflit lié aux écrans et les émotions des personnes concernées.</li><li>Comparer les points de vue des jeunes, de leurs ami·es et des parents.</li><li>Prévoir les effets de différentes options et en proposer une.</li></ul></dd></div>
+          <div><dt>Évaluation</dt><dd>Réponses aux questions sur la vidéo et piste de solution présentée au groupe.</dd></div>
+          <div><dt>Matériel requis</dt><dd>{{ page.materiel | replace: "page prof", '<a class="lien lien--souligne" href="https://tempsdecran.recitdp.qc.ca/page-prof" target="_blank" rel="noopener">page prof</a>' }}</dd></div>
+          {% include credits-externe.html intro="Activité originale&nbsp;:" titre="Le temps d’écran, cette patate chaude" lien=page.lien_web auteur="RÉCIT, domaine du développement de la personne, avec Mélissa Bricault" licence="CC&nbsp;BY&nbsp;4.0" lien_licence="https://creativecommons.org/licenses/by/4.0/deed.fr" original="L’activité s’ouvre sur le site du RÉCIT." %}
+        </dl>
+      </section>
+      <section aria-labelledby="titre-deroulement">
+        <h2 id="titre-deroulement">Déroulement</h2>
+        <ol class="animer__etapes">
+          <li>Regarder la vidéo d’avance&nbsp;: le RÉCIT avertit qu’elle contient un langage qui pourrait choquer.</li>
+          <li>Présenter la vidéo, une mise en scène créée par des élèves de 5<sup>e</sup>&nbsp;secondaire sur les appareils mobiles en classe et à la maison. Répondre aux questions&nbsp;: qui vit le conflit&nbsp;? Que ressent chaque personne&nbsp;?</li>
+          <li>Débattre&nbsp;: le temps d’écran isole-t-il les jeunes&nbsp;? Trouver des arguments pour et contre.</li>
+          <li>En équipe, trouver deux sources fiables sur le temps d’écran.</li>
+          <li>Imaginer les effets de cinq options pour une famille&nbsp;: interdire les appareils, chercher de l’information, tenir compte de l’avis de tout le monde, convenir de règles ou laisser chaque personne libre.</li>
+          <li>Chaque équipe propose une piste à une famille&nbsp;: une question à se poser, une phrase à dire, un conseil ou une source.</li>
+          <li>Mettre les pistes en commun dans le groupe. Le mur proposé par le RÉCIT est en ligne&nbsp;: on peut s’en passer.</li>
+        </ol>
+        {% include avis-atelier.html %}
+      </section>
+    </div>
+
+{% include autres-ateliers.html %}
+
+    <section class="conteneur" aria-labelledby="titre-partage">
+      <div class="bandeau">
+        <a class="bandeau__lien-illu" href="https://forms.gle/kcJ83u1S3pxpbQCv7" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img class="bandeau__illu" src="images/partage-idees.svg?v=1" width="900" height="857" alt=""></a>
+        <div class="bandeau__texte">
+          <h2 id="titre-partage">Vous avez un atelier qui fonctionne&nbsp;?</h2>
+          <p>Envoyez-nous une fiche ou une idée. Si nous la publions, toute la communauté pourra s’en servir gratuitement.</p>
+        </div>
+        <a class="bouton bouton--clair" href="https://forms.gle/kcJ83u1S3pxpbQCv7" target="_blank" rel="noopener">Proposer un atelier</a>
+      </div>
+    </section>
+  </main>
+
+{% include pied-plan.html %}
+
+  <script src="menu.js?v=21"></script>
+</body>
+</html>

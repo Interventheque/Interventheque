@@ -1,1 +1,1 @@
-Ressource externe, publiée en {{ page.publication | replace: " ", "&nbsp;" }}
+Ressource externe, {% if page.publication %}publiée en {{ page.publication | replace: " ", "&nbsp;" }}{% else %}sans date indiquée{% endif %}

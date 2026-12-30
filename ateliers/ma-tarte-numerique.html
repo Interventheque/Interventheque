@@ -1,0 +1,124 @@
+---
+# Fiche de l'atelier : remplit l'accueil et la page de thème
+type_page: atelier
+titre: "Ma tarte numérique"
+theme: sante
+sous_theme: ecrans
+age: "10 à 12"
+duree: "45 à 60 min"
+apercu: "ma-tarte-numerique-apercu.webp?v=1"
+apercu_vertical: true
+publie: "2026-12-30 05:10"
+type_ressource: atelier
+texte: "Les jeunes estiment leur temps d’écran par activité, en font un graphique en pointes de tarte, puis se fixent un objectif pour mieux le gérer."
+competence: "Développer une utilisation équilibrée des écrans."
+niveau: "5<sup>e</sup> et 6<sup>e</sup>&nbsp;année"
+groupe: "Individuel ou en groupe"
+materiel: "Cahier de l’élève à imprimer ou à remplir à l’écran (page prof), crayons. Pour faire le graphique à l’écran&nbsp;: ordinateur ou tablette et compte Google."
+lien_web: "https://tartenumerique.recitdp.qc.ca/"
+auteur: "RÉCIT, domaine du développement de la personne"
+# Pas de `publication` : le RÉCIT n'indique aucune date sur cette activité
+licence: "CC BY 4.0"
+# Mots-clés de la recherche : jamais affichés, mais visibles dans le code (rien de privé)
+mots_cles: "temps d’écran, cellulaire, tablette, jeux vidéo, réseaux sociaux, graphique, équilibre numérique, habitudes, objectif, conflits avec les parents, famille, RÉCIT"
+---
+<!doctype html>
+<html lang="fr-CA">
+<head>
+  <meta charset="utf-8">
+  <base href="../">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Interventhèque&nbsp;: Ma tarte numérique</title>
+  {% include partage.html %}
+  <meta name="description" content="Les jeunes estiment leur temps d’écran par activité, en font un graphique en pointes de tarte, puis se fixent un objectif pour mieux le gérer. 10 à 12 ans, 45 à 60 min.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#134530">
+
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="assets/favicon-16.png" sizes="16x16" type="image/png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+
+  <link rel="stylesheet" href="styles.css?v=67">
+  <link rel="stylesheet" href="bientot.css?v=5">
+  <link rel="stylesheet" href="theme.css?v=16">
+  <link rel="stylesheet" href="atelier.css?v=17">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <a class="lien-evitement" href="ateliers/ma-tarte-numerique.html#contenu">Aller au contenu</a>
+
+{% include entete.html %}
+
+  <main id="contenu">
+    <section class="theme-haut atelier-haut" aria-labelledby="titre-atelier">
+      <div class="conteneur">
+        <nav class="fil" aria-label="Fil d’Ariane">
+          <ol>
+            <li><a href="./">Accueil</a></li>
+            <li><a href="sante.html">Santé</a></li>
+            <li><a href="sante.html#ecrans">Les écrans</a></li>
+          </ol>
+        </nav>
+        <div class="atelier-haut__grille">
+          <div class="atelier-haut__texte">
+{% include titre-atelier.html %}
+            <p class="theme-haut__texte">{{ page.texte }}</p>
+            <div class="atelier-haut__actions">{% include bouton-externe.html %}{% include bouton-partage.html %}</div>
+          </div>
+          <a class="atelier-haut__apercu atelier-haut__apercu--vertical" href="{{ page.lien_web }}" target="_blank" rel="noopener">
+          <img src="images/ateliers/{{ page.apercu }}" width="1000" height="1303" alt="Aperçu du premier défi de l’activité «&nbsp;Ma tarte numérique&nbsp;», sur le site du RÉCIT." loading="eager">
+        </a>
+        </div>
+        <div class="atelier-haut__bas">
+          <p class="atelier__signature"><span class="atelier__signature-texte"><span class="atelier__auteur">Par le RÉCIT, domaine du développement de la personne</span><span class="atelier__revision">{% include date-externe.html %}</span></span></p>
+          {% include infos-atelier.html age=page.age niveau=page.niveau groupe=page.groupe duree=page.duree %}
+        </div>
+      </div>
+    </section>
+
+    <div class="conteneur animer">
+      <section aria-labelledby="titre-bref">
+        <h2 id="titre-bref">L’atelier en bref</h2>
+        <dl class="animer__liste">
+          <div><dt>Compétence</dt><dd>{{ page.competence }}</dd></div>
+          <div><dt>Objectifs</dt><dd><ul><li>Estimer le temps passé à différentes activités à l’écran.</li><li>Repérer ce qu’on aimerait diminuer ou augmenter.</li><li>Se fixer un objectif pour mieux gérer son temps d’écran.</li></ul></dd></div>
+          <div><dt>Évaluation</dt><dd>Graphique et questions du cahier, puis objectif personnel.</dd></div>
+          <div><dt>Matériel requis</dt><dd>{{ page.materiel | replace: "page prof", '<a class="lien lien--souligne" href="https://tartenumerique.recitdp.qc.ca/page-prof" target="_blank" rel="noopener">page prof</a>' }}</dd></div>
+          {% include credits-externe.html intro="Activité originale&nbsp;:" titre="Ma tarte numérique" lien=page.lien_web auteur="RÉCIT, domaine du développement de la personne, pour citnum.ca" licence="CC&nbsp;BY&nbsp;4.0" lien_licence="https://creativecommons.org/licenses/by/4.0/deed.fr" original="L’activité s’ouvre sur le site du RÉCIT." %}
+        </dl>
+      </section>
+      <section aria-labelledby="titre-deroulement">
+        <h2 id="titre-deroulement">Déroulement</h2>
+        <ol class="animer__etapes">
+          <li>Demander aux jeunes de nommer leurs activités à l’écran (jouer, regarder des vidéos, parler avec leurs proches, apprendre…) et d’estimer le nombre de minutes par jour pour chacune. Les réglages d’un appareil peuvent les aider.</li>
+          <li>Faire le graphique, à la main ou dans le tableur du RÉCIT. Chaque activité devient une pointe de la tarte.</li>
+          <li>Analyser le graphique&nbsp;: es-tu surpris·e du total&nbsp;? À quoi consacres-tu le plus de temps&nbsp;? Ton temps d’écran est-il bien réparti&nbsp;?</li>
+          <li>Discuter des conflits avec les parents au sujet des écrans&nbsp;: sur quoi êtes-vous d’accord, et en désaccord&nbsp;?</li>
+          <li>Inviter chaque jeune à choisir une pointe à changer et à se fixer un objectif.</li>
+          <li>Au besoin, prolonger l’activité&nbsp;: comparer sa tarte avec celle d’un·e ami·e ou d’un membre de la famille.</li>
+          <li>Utiliser le cahier de l’élève plutôt que les questionnaires en ligne&nbsp;: les réponses en ligne sont envoyées dans un formulaire du RÉCIT.</li>
+        </ol>
+        {% include avis-atelier.html %}
+      </section>
+    </div>
+
+{% include autres-ateliers.html %}
+
+    <section class="conteneur" aria-labelledby="titre-partage">
+      <div class="bandeau">
+        <a class="bandeau__lien-illu" href="https://forms.gle/kcJ83u1S3pxpbQCv7" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img class="bandeau__illu" src="images/partage-idees.svg?v=1" width="900" height="857" alt=""></a>
+        <div class="bandeau__texte">
+          <h2 id="titre-partage">Vous avez un atelier qui fonctionne&nbsp;?</h2>
+          <p>Envoyez-nous une fiche ou une idée. Si nous la publions, toute la communauté pourra s’en servir gratuitement.</p>
+        </div>
+        <a class="bouton bouton--clair" href="https://forms.gle/kcJ83u1S3pxpbQCv7" target="_blank" rel="noopener">Proposer un atelier</a>
+      </div>
+    </section>
+  </main>
+
+{% include pied-plan.html %}
+
+  <script src="menu.js?v=21"></script>
+</body>
+</html>
